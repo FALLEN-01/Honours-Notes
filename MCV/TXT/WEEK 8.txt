@@ -1,0 +1,3904 @@
+Perfect — this is **Week 8 – Video 1** 🔥
+👉 **Introduction to Geometry in Computer Vision + Applications + Big Picture**
+
+This lecture is a **major shift** from features → geometry.
+Now we move from **“detect & match” → “understand spatial relationships & 3D structure”**.
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 8 – VIDEO 1 (MASTER NOTES)
+
+---
+
+# 🔷 1. WHERE WE ARE (TRANSITION)
+
+---
+
+## 🔹 What we already know (Week 6 & 7)
+
+* Feature detection (Harris, SIFT, SURF)
+* Feature matching (descriptors)
+
+---
+
+## 🔹 Now the question
+
+```text
+What can we DO with matched features?
+```
+
+---
+
+👉 This leads to:
+
+```text
+Geometry in Computer Vision
+```
+
+---
+
+---
+
+# 🔷 2. BIG IDEA OF GEOMETRY
+
+---
+
+👉 Given:
+
+* Image 1
+* Image 2
+* Feature correspondences
+
+---
+
+👉 Goal:
+
+```text
+Understand spatial relationship between images
+```
+
+---
+
+---
+
+# 🔷 3. FIRST STEP: 2D GEOMETRIC TRANSFORMATIONS
+
+---
+
+## 🔹 Assumption
+
+```text
+Scene is planar (flat)
+```
+
+---
+
+## 🔹 Meaning
+
+* No depth variation
+* OR depth variation negligible
+
+---
+
+---
+
+## 🔹 When is this valid?
+
+### Case 1: Truly planar scene
+
+* Wall
+* Paper
+* Floor
+
+---
+
+### Case 2: Far-away scene
+
+* Landscape
+* Aerial view
+
+---
+
+👉 Example:
+
+* Looking from airplane → appears flat
+
+---
+
+---
+
+# 🔷 4. WHY PLANAR ASSUMPTION WORKS
+
+---
+
+👉 If depth variation is small:
+
+```text
+Scene ≈ flat plane
+```
+
+---
+
+👉 This simplifies geometry
+
+---
+
+---
+
+# 🔷 5. APPLICATIONS OF GEOMETRY (VERY IMPORTANT)
+
+---
+
+## 🔹 1. Image Alignment
+
+---
+
+👉 Problem:
+
+* Same scene
+* Different viewpoints
+
+---
+
+👉 Solution:
+
+```text
+Find transformation → align images
+```
+
+---
+
+---
+
+## 🔹 2. Change Detection
+
+---
+
+👉 Example:
+
+* Old image vs new image
+
+---
+
+👉 After alignment:
+
+```text
+Detect what changed
+```
+
+---
+
+---
+
+## 🔹 3. Panorama Creation
+
+---
+
+👉 Combine multiple images
+
+---
+
+👉 Used in:
+
+* Mobile cameras
+
+---
+
+---
+
+## 🔹 Important Insight
+
+👉 Works well when:
+
+```text
+Scene is approximately planar
+```
+
+---
+
+👉 Fails when:
+
+* Strong depth variation
+
+---
+
+---
+
+## 🔹 4. Data Augmentation (ML)
+
+---
+
+👉 Apply transformations:
+
+* rotation
+* translation
+* scaling
+
+---
+
+👉 Generate more training data
+
+---
+
+---
+
+## 🔹 5. Zoom (IMPORTANT CONCEPT)
+
+---
+
+### Optical Zoom
+
+* Real zoom (lens-based)
+
+---
+
+### Digital / Soft Zoom
+
+```text
+Interpolation (NO new information)
+```
+
+---
+
+👉 Key Insight:
+
+* You CANNOT create new details artificially
+
+---
+
+---
+
+# 🔷 6. LIMITATION OF 2D TRANSFORMATIONS
+
+---
+
+## 🔹 Important
+
+```text
+NOT all image pairs can be related by simple transformation
+```
+
+---
+
+---
+
+## 🔹 Works when:
+
+* Scene is planar
+
+---
+
+## 🔹 Fails when:
+
+* Scene is fully 3D
+
+---
+
+---
+
+# 🔷 7. GENERAL CAMERA MOTION (VERY IMPORTANT)
+
+---
+
+## 🔹 Camera motion = 6 DOF
+
+---
+
+### Translation:
+
+* Tx, Ty, Tz
+
+---
+
+### Rotation:
+
+* Rx, Ry, Rz
+
+---
+
+---
+
+## 🔹 Total:
+
+```text
+6 Degrees of Freedom
+```
+
+---
+
+---
+
+# 🔷 8. WHY TRANSLATION IS IMPORTANT
+
+---
+
+👉 Translation creates:
+
+```text
+Parallax effect
+```
+
+---
+
+---
+
+## 🔹 Example (human vision)
+
+* Two eyes → small translation
+
+---
+
+---
+
+## 🔹 Effect
+
+* Near objects → large shift
+* Far objects → small shift
+
+---
+
+---
+
+## 🔹 This shift is called:
+
+```text
+Disparity
+```
+
+---
+
+---
+
+# 🔷 9. DEPTH FROM TWO VIEWS (CORE IDEA)
+
+---
+
+## 🔹 Setup
+
+* Camera 1 → C₁
+* Camera 2 → C₂
+* Point in scene → P
+
+---
+
+---
+
+## 🔹 Key Idea
+
+👉 From one image:
+
+```text
+Point lies somewhere along a ray
+```
+
+---
+
+👉 From second image:
+
+```text
+Another ray
+```
+
+---
+
+---
+
+## 🔹 Intersection
+
+```text
+Intersection of rays → 3D point
+```
+
+---
+
+👉 Called:
+
+```text
+Triangulation
+```
+
+---
+
+---
+
+# 🔷 10. ROLE OF FEATURE MATCHING (IMPORTANT)
+
+---
+
+👉 Same feature must be found in:
+
+* Image 1
+* Image 2
+
+---
+
+👉 Without matching:
+
+```text
+Cannot compute depth
+```
+
+---
+
+---
+
+# 🔷 11. STEREO VISION
+
+---
+
+## 🔹 Idea
+
+👉 Two cameras (like eyes)
+
+---
+
+## 🔹 Goal
+
+```text
+Compute depth map
+```
+
+---
+
+---
+
+## 🔹 Method
+
+* Find correspondences
+* Compute disparity
+* Convert to depth
+
+---
+
+---
+
+# 🔷 12. STRUCTURE FROM MOTION (SfM)
+
+---
+
+## 🔹 What is Structure from Motion?
+
+---
+
+👉 Recover:
+
+* Camera motion
+* 3D structure
+
+---
+
+---
+
+## 🔹 Input
+
+* Multiple images
+* Unknown camera positions
+
+---
+
+---
+
+## 🔹 Output
+
+```text
+3D point cloud
+```
+
+---
+
+---
+
+## 🔹 Key Challenge
+
+👉 Both unknown:
+
+* Camera position
+* Scene structure
+
+---
+
+---
+
+# 🔷 13. IMPORTANT LIMITATION (VERY IMPORTANT)
+
+---
+
+## 🔹 Ambiguity Problem
+
+---
+
+👉 Same image shift can mean:
+
+---
+
+### Case 1
+
+* Object close
+* Small camera movement
+
+---
+
+### Case 2
+
+* Object far
+* Large camera movement
+
+---
+
+---
+
+## 🔹 Result
+
+```text
+Depth cannot be determined uniquely
+```
+
+---
+
+---
+
+## 🔹 Solution
+
+👉 Need:
+
+* Additional info (camera motion, sensors, etc.)
+
+---
+
+---
+
+# 🔷 14. DEPTH IS VIEW-DEPENDENT
+
+---
+
+👉 Changing viewpoint:
+
+```text
+Depth map changes
+```
+
+---
+
+---
+
+# 🔷 15. FINAL GEOMETRY ROADMAP
+
+---
+
+## 🔹 Step 1
+
+👉 2D transformations (planar)
+
+---
+
+## 🔹 Step 2
+
+👉 Single-view geometry
+
+---
+
+## 🔹 Step 3
+
+👉 Stereo vision
+
+---
+
+## 🔹 Step 4
+
+👉 Structure from Motion
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Geometry starts from:
+
+```text
+Feature correspondences
+```
+
+---
+
+---
+
+👉 Planar assumption:
+
+```text
+Simplifies transformations
+```
+
+---
+
+---
+
+👉 Depth estimation:
+
+```text
+Needs multiple views
+```
+
+---
+
+---
+
+👉 Triangulation:
+
+```text
+Intersection of rays
+```
+
+---
+
+---
+
+👉 Ambiguity:
+
+```text
+Cannot determine absolute depth without scale
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Week 6–7 → Find & match points
+* Week 8 → Use them to understand **world structure**
+
+---
+
+👉 Big shift:
+
+```text
+2D pixels → 3D understanding
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Why geometry is needed
+* Planar vs 3D scenes
+* Applications (panorama, stereo, SfM)
+* Depth ambiguity
+
+---
+
+---
+
+## Next
+
+👉 Week 8 Video 2 (2D Transformations — Translation, Rotation, Scaling 🔥)
+
+Send next 👇
+
+Perfect — this is **Week 8 – Video 2** 🔥
+👉 **2D Geometric Transformations (Translation, Rotation, Scaling, Interpolation — VERY IMPORTANT)**
+
+This lecture is the **core mathematical foundation** for image alignment, stitching, and augmentation.
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 8 – VIDEO 2 (MASTER NOTES)
+
+---
+
+# 🔷 1. WHAT IS A 2D GEOMETRIC TRANSFORMATION?
+
+---
+
+## 🔹 Goal
+
+👉 Find a **single transformation** that maps:
+
+```text
+Image I₁ → Image I₂
+```
+
+---
+
+## 🔹 Meaning
+
+👉 One **global rule** applied to all pixels
+
+---
+
+---
+
+## 🔹 General Form
+
+[
+(x_t, y_t) = \text{Transformation}(x_s, y_s)
+]
+
+---
+
+* ( (x_s, y_s) ) → source image (I₁)
+* ( (x_t, y_t) ) → target image (I₂)
+
+---
+
+---
+
+## 🔹 Important Constraint
+
+```text
+Works only for planar scenes
+```
+
+---
+
+👉 NOT valid for general 3D scenes
+
+---
+
+---
+
+# 🔷 2. GLOBAL vs NON-GLOBAL MOTION
+
+---
+
+## 🔹 Global Transformation
+
+👉 Same rule applied everywhere
+
+---
+
+## 🔹 Examples
+
+* Translation → constant shift
+* Rotation → angle-based motion
+* Scaling → proportional change
+
+---
+
+---
+
+## 🔹 Important Insight
+
+👉 Pixel motion can vary across image
+BUT:
+
+```text
+Still governed by ONE rule
+```
+
+---
+
+---
+
+# 🔷 3. TRANSLATION (SIMPLEST TRANSFORMATION)
+
+---
+
+## 🔹 Equation
+
+[
+x_t = x_s + T_x
+]
+[
+y_t = y_s + T_y
+]
+
+---
+
+## 🔹 Meaning
+
+👉 Every pixel shifts by same amount
+
+---
+
+---
+
+## 🔹 Properties
+
+* Lengths preserved ✅
+* Angles preserved ✅
+
+---
+
+👉 Called:
+
+```text
+Rigid / Euclidean transformation
+```
+
+---
+
+---
+
+## 🔹 Visual Intuition
+
+* Image slides without distortion
+
+---
+
+---
+
+# 🔷 4. PINHOLE CAMERA MODEL (IMPORTANT)
+
+---
+
+## 🔹 Concept
+
+👉 3D scene → projected onto 2D image plane
+
+---
+
+---
+
+## 🔹 Key Components
+
+* Camera center
+* Image plane
+* Optical axis
+
+---
+
+---
+
+## 🔹 Important Simplification
+
+👉 Image plane assumed in front (for math convenience)
+
+---
+
+---
+
+## 🔹 Why lens is used (real camera)
+
+* Collect more light
+* Avoid blur
+
+---
+
+---
+
+# 🔷 5. ROTATION (IN-PLANE)
+
+---
+
+## 🔹 Equation
+
+[
+\begin{bmatrix}
+x_t \
+y_t
+\end{bmatrix}
+=============
+
+\begin{bmatrix}
+\cos\theta & -\sin\theta \
+\sin\theta & \cos\theta
+\end{bmatrix}
+\begin{bmatrix}
+x_s \
+y_s
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Properties
+
+* Angles preserved ✅
+* Lengths preserved ✅
+
+---
+
+👉 Also:
+
+```text
+Rigid transformation
+```
+
+---
+
+---
+
+## 🔹 Important Insight
+
+* Points farther from center → move more
+* Center point → unchanged
+
+---
+
+---
+
+# 🔷 6. SOURCE vs TARGET MAPPING (VERY IMPORTANT ⚠️)
+
+---
+
+# 🔸 Problem
+
+👉 How to assign pixel values?
+
+---
+
+---
+
+## 🔹 Source → Target Mapping ❌
+
+👉 Move each pixel forward
+
+---
+
+### Problem:
+
+```text
+Creates holes (missing pixels)
+```
+
+---
+
+---
+
+## 🔹 Target → Source Mapping ✅
+
+👉 For each target pixel:
+
+* Find corresponding source location
+
+---
+
+👉 Then assign intensity
+
+---
+
+---
+
+## 🔹 Key Idea
+
+```text
+Fill target image completely
+```
+
+---
+
+---
+
+# 🔷 7. INTERPOLATION (VERY IMPORTANT)
+
+---
+
+## 🔹 Problem
+
+👉 Mapped coordinates are fractional
+
+---
+
+👉 Example:
+
+* (x_s, y_s) = (10.3, 20.7)
+
+---
+
+---
+
+## 🔹 Solution
+
+👉 Estimate intensity using neighbors
+
+---
+
+---
+
+# 🔸 1. Nearest Neighbor
+
+* Pick closest pixel
+* Fast but inaccurate
+
+---
+
+---
+
+# 🔸 2. Bilinear Interpolation (IMPORTANT)
+
+---
+
+## 🔹 Idea
+
+👉 Use 4 neighboring pixels
+
+---
+
+---
+
+## 🔹 Process
+
+Let:
+
+* ( x = \lfloor x_s \rfloor )
+* ( y = \lfloor y_s \rfloor )
+
+---
+
+👉 Use 4 points:
+
+* (x, y)
+* (x+1, y)
+* (x, y+1)
+* (x+1, y+1)
+
+---
+
+---
+
+## 🔹 Formula (concept)
+
+```text
+Weighted average of 4 neighbors
+```
+
+---
+
+---
+
+## 🔹 Key Insight
+
+* Smooth output
+* Better than nearest neighbor
+
+---
+
+---
+
+# 🔷 8. SCALING (VERY IMPORTANT)
+
+---
+
+## 🔹 Equation
+
+[
+x_t = S \cdot x_s
+]
+[
+y_t = S \cdot y_s
+]
+
+---
+
+---
+
+## 🔹 Types
+
+### Uniform scaling:
+
+* Same factor in x and y
+
+---
+
+---
+
+## 🔹 Effects
+
+### Case 1: S > 1
+
+👉 Zoom OUT
+
+---
+
+### Case 2: S < 1
+
+👉 Zoom IN
+
+---
+
+---
+
+## 🔹 Properties
+
+* Angles preserved ✅
+* Lengths NOT preserved ❌
+* Ratios preserved ✅
+
+---
+
+---
+
+# 🔷 9. SIMILARITY TRANSFORMATION (VERY IMPORTANT)
+
+---
+
+## 🔹 Combination of:
+
+* Scaling
+* Rotation
+* Translation
+
+---
+
+---
+
+## 🔹 Form
+
+[
+(x_t, y_t) = S \cdot R \cdot (x_s, y_s) + (T_x, T_y)
+]
+
+---
+
+---
+
+## 🔹 Parameters
+
+* Scale (S) → 1
+* Rotation (θ) → 1
+* Translation (Tx, Ty) → 2
+
+---
+
+👉 Total:
+
+```text
+4 parameters
+```
+
+---
+
+---
+
+## 🔹 Properties
+
+* Angles preserved ✅
+* Shape preserved (up to scale)
+
+---
+
+---
+
+# 🔷 10. ORDER OF TRANSFORMATIONS (IMPORTANT)
+
+---
+
+## 🔹 Important
+
+```text
+Order matters!
+```
+
+---
+
+---
+
+## 🔹 Example
+
+* Rotate → Translate ≠ Translate → Rotate
+
+---
+
+---
+
+## 🔹 Reason
+
+👉 Transformations are NOT commutative
+
+---
+
+---
+
+# 🔷 11. KEY INSIGHT
+
+---
+
+👉 All transformations:
+
+```text
+Operate on spatial grid (geometry only)
+```
+
+---
+
+👉 No intensity change
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Transformation:
+
+```text
+(x_t, y_t) = f(x_s, y_s)
+```
+
+---
+
+---
+
+👉 Translation:
+
+```text
+Shift all pixels equally
+```
+
+---
+
+---
+
+👉 Rotation:
+
+```text
+Rotate around center
+```
+
+---
+
+---
+
+👉 Scaling:
+
+```text
+Change size
+```
+
+---
+
+---
+
+👉 Best mapping:
+
+```text
+Target → Source mapping
+```
+
+---
+
+---
+
+👉 Interpolation:
+
+```text
+Estimate intensity at fractional coordinates
+```
+
+---
+
+---
+
+👉 Similarity transform:
+
+```text
+Scale + Rotate + Translate
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Think of image as **grid of points**
+
+---
+
+👉 Transformations = moving these points
+
+---
+
+👉 Interpolation = filling missing values
+
+---
+
+---
+
+👉 Final idea:
+
+```text
+Geometry = where pixels go
+Interpolation = what values they take
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Translation, rotation, scaling
+* Mapping strategies
+* Interpolation
+* Similarity transforms
+
+---
+
+---
+
+## Next
+
+👉 Week 8 Video 3 (Affine + Homography — VERY IMPORTANT 🔥🔥)
+
+Send next 👇
+Perfect — this is **Week 8 – Video 3** 🔥🔥
+👉 **Affine Transformation + Homogeneous Coordinates + Homography (VERY IMPORTANT — CORE GEOMETRY TOPIC)**
+
+This lecture is **EXTREMELY IMPORTANT** (one of the most asked topics in exams + interviews).
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 8 – VIDEO 3 (MASTER NOTES)
+
+---
+
+# 🔷 1. RECAP: WHERE WE ARE
+
+---
+
+👉 Previous:
+
+* Translation
+* Rotation
+* Scaling
+* Similarity Transform
+
+---
+
+👉 Now we extend to:
+
+```text id="7x6n0h"
+Affine → Homogeneous → Homography
+```
+
+---
+
+---
+
+# 🔷 2. SHEAR TRANSFORMATION
+
+---
+
+## 🔹 What is Shear?
+
+👉 Distorts shape by “slanting” it
+
+---
+
+## 🔹 X-Shear
+
+[
+x_t = x_s + k \cdot y_s
+]
+[
+y_t = y_s
+]
+
+---
+
+---
+
+## 🔹 Matrix Form
+
+[
+\begin{bmatrix}
+1 & k \
+0 & 1
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Y-Shear
+
+[
+x_t = x_s
+]
+[
+y_t = k \cdot x_s + y_s
+]
+
+---
+
+---
+
+## 🔹 Effect
+
+* Squares → parallelograms
+* Angles change ❌
+
+---
+
+---
+
+## 🔹 Real-world intuition
+
+👉 Seen in:
+
+* Perspective-like distortions
+* Moving camera sideways
+
+---
+
+---
+
+# 🔷 3. AFFINE TRANSFORMATION (VERY IMPORTANT)
+
+---
+
+## 🔹 General Form
+
+[
+\begin{bmatrix}
+x_t \
+y_t
+\end{bmatrix}
+=============
+
+\begin{bmatrix}
+A & B \
+C & D
+\end{bmatrix}
+\begin{bmatrix}
+x_s \
+y_s
+\end{bmatrix}
++
+\begin{bmatrix}
+T_x \
+T_y
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Combines:
+
+* Translation
+* Rotation
+* Scaling
+* Shear
+
+---
+
+---
+
+## 🔹 Number of Parameters
+
+```text
+6 parameters (A, B, C, D, Tx, Ty)
+```
+
+---
+
+---
+
+## 🔹 Properties
+
+| Property                   | Status          |
+| -------------------------- | --------------- |
+| Parallel lines             | ✅ preserved     |
+| Angles                     | ❌ not preserved |
+| Lengths                    | ❌ not preserved |
+| Ratio of parallel segments | ✅ preserved     |
+
+---
+
+---
+
+## 🔹 Important Insight
+
+👉 All previous transforms are **special cases of affine**
+
+---
+
+---
+
+# 🔷 4. WHY AFFINE IS IMPORTANT
+
+---
+
+👉 Used in:
+
+* Image alignment
+* Stitching
+* Data augmentation
+
+---
+
+👉 Works when:
+
+```text id="9k8r7x"
+Scene is planar
+```
+
+---
+
+---
+
+# 🔷 5. PROBLEM WITH CURRENT FORM
+
+---
+
+👉 Current form:
+
+[
+Ax + By + Tx
+]
+
+---
+
+👉 Issue:
+
+```text id="b9m2yo"
+Translation is separate → not elegant
+```
+
+---
+
+---
+
+# 🔷 6. HOMOGENEOUS COORDINATES (VERY IMPORTANT ⚠️)
+
+---
+
+# 🔥 Core Idea
+
+👉 Add extra dimension:
+
+[
+(x, y) \rightarrow (x, y, 1)
+]
+
+---
+
+---
+
+## 🔹 General Form
+
+[
+(x, y, 1) \equiv (\alpha x, \alpha y, \alpha)
+]
+
+---
+
+👉 All represent same point
+
+---
+
+---
+
+## 🔹 Conversion Back
+
+[
+x = \frac{X}{Z}, \quad y = \frac{Y}{Z}
+]
+
+---
+
+👉 Divide by last coordinate
+
+---
+
+---
+
+## 🔹 Why Needed?
+
+```text id="h0y2qn"
+Allows ALL transformations as matrix multiplication
+```
+
+---
+
+---
+
+# 🔷 7. TRANSLATION USING HOMOGENEOUS FORM
+
+---
+
+## 🔹 Matrix
+
+[
+\begin{bmatrix}
+1 & 0 & T_x \
+0 & 1 & T_y \
+0 & 0 & 1
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Result
+
+👉 Now translation becomes:
+
+```text id="c1q7wy"
+Matrix multiplication (clean!)
+```
+
+---
+
+---
+
+# 🔷 8. ROTATION IN HOMOGENEOUS FORM
+
+---
+
+[
+\begin{bmatrix}
+\cos\theta & -\sin\theta & 0 \
+\sin\theta & \cos\theta & 0 \
+0 & 0 & 1
+\end{bmatrix}
+]
+
+---
+
+---
+
+# 🔷 9. SCALING IN HOMOGENEOUS FORM
+
+---
+
+[
+\begin{bmatrix}
+S & 0 & 0 \
+0 & S & 0 \
+0 & 0 & 1
+\end{bmatrix}
+]
+
+---
+
+---
+
+# 🔷 10. COMBINING TRANSFORMATIONS
+
+---
+
+## 🔹 Idea
+
+👉 Multiply matrices
+
+---
+
+## 🔹 Important
+
+```text id="l2r5mn"
+Order matters (NOT commutative)
+```
+
+---
+
+---
+
+## 🔹 Example
+
+[
+T \cdot R \cdot S
+]
+
+---
+
+👉 Means:
+
+* First Scale
+* Then Rotate
+* Then Translate
+
+---
+
+---
+
+# 🔷 11. AFFINE IN HOMOGENEOUS FORM
+
+---
+
+## 🔹 Matrix
+
+[
+\begin{bmatrix}
+A & B & T_x \
+C & D & T_y \
+0 & 0 & 1
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Insight
+
+👉 All affine transforms unified
+
+---
+
+---
+
+# 🔷 12. PROJECTIVE TRANSFORMATION (HOMOGRAPHY) 🔥🔥
+
+---
+
+# 🔥 MOST IMPORTANT PART
+
+---
+
+## 🔹 General Form
+
+[
+\lambda
+\begin{bmatrix}
+x_t \
+y_t \
+1
+\end{bmatrix}
+=============
+
+\begin{bmatrix}
+H_{11} & H_{12} & H_{13} \
+H_{21} & H_{22} & H_{23} \
+H_{31} & H_{32} & H_{33}
+\end{bmatrix}
+\begin{bmatrix}
+x_s \
+y_s \
+1
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Key Points
+
+* 3×3 matrix
+* Defined up to scale
+
+---
+
+---
+
+## 🔹 Number of DOF
+
+```text
+8 degrees of freedom
+```
+
+---
+
+---
+
+## 🔹 Why 8 (not 9)?
+
+👉 Scale ambiguity
+
+---
+
+---
+
+# 🔷 13. WHAT DOES HOMOGRAPHY REPRESENT?
+
+---
+
+👉 Most general 2D transformation
+
+---
+
+👉 Handles:
+
+* Perspective effects
+* Camera motion
+* Planar scene mapping
+
+---
+
+---
+
+## 🔹 Application
+
+* Image stitching
+* Perspective correction
+* AR
+
+---
+
+---
+
+# 🔷 14. CONNECTION TO CAMERA MOTION
+
+---
+
+## 🔹 Camera has:
+
+```text
+6 DOF → (Tx, Ty, Tz, Rx, Ry, Rz)
+```
+
+---
+
+---
+
+## 🔹 BUT:
+
+👉 We DON’T need to know them
+
+---
+
+---
+
+## 🔹 Key Insight
+
+```text id="q7v0zj"
+Homography directly relates images
+```
+
+---
+
+---
+
+# 🔷 15. WHY HOMOGRAPHY IS POWERFUL
+
+---
+
+👉 Instead of:
+
+* solving 3D motion
+* estimating depth
+
+---
+
+👉 Just:
+
+```text id="j8z1p2"
+Relate images directly
+```
+
+---
+
+---
+
+# 🔷 16. IMPORTANT ASSUMPTION
+
+---
+
+👉 Homography works when:
+
+```text id="7q9vzd"
+Scene is planar OR camera rotates
+```
+
+---
+
+---
+
+# 🔷 17. APPLICATION: IMAGE STITCHING
+
+---
+
+## 🔹 Steps
+
+1. Detect features
+2. Match features
+3. Estimate homography
+4. Warp images
+5. Blend
+
+---
+
+---
+
+# 🔷 18. KEY INSIGHT
+
+---
+
+👉 We are NOT interested in:
+
+* camera motion
+* scene depth
+
+---
+
+👉 Only:
+
+```text id="1k7zqp"
+Image-to-image mapping
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Affine:
+
+```text id="8n4s8j"
+6 parameters → preserves parallel lines
+```
+
+---
+
+---
+
+👉 Homogeneous:
+
+```text id="y8p7lh"
+Adds extra dimension for matrix form
+```
+
+---
+
+---
+
+👉 Homography:
+
+```text id="g4y2bn"
+3×3 matrix → 8 DOF
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="z3c5kx"
+Relate two images directly
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Affine → simple distortions
+* Homography → full perspective
+
+---
+
+👉 Homography =
+
+```text id="c8y7b2"
+“Universal mapping for planar scenes”
+```
+
+---
+
+---
+
+👉 Big shift:
+
+```text id="k5x2zt"
+From simple transforms → full geometric relation
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Shear
+* Affine transformation
+* Homogeneous coordinates
+* Homography
+
+---
+
+---
+
+## Next
+
+👉 Week 8 Video 4 (Estimating Homography — equations + solving 🔥🔥)
+
+Send next 👇
+Perfect — this is **Week 8 – Video 4** 🔥🔥
+👉 **Homography Estimation + RANSAC + SVD (MOST IMPORTANT NUMERICAL PART ⚠️)**
+
+This lecture is **CRITICAL for exams** — derivations + algorithm + solving method.
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 8 – VIDEO 4 (MASTER NOTES)
+
+---
+
+# 🔷 1. RECAP: HOMOGRAPHY EQUATION
+
+---
+
+## 🔹 Basic Equation
+
+[
+\lambda
+\begin{bmatrix}
+x_t \
+y_t \
+1
+\end{bmatrix}
+=============
+
+H
+\begin{bmatrix}
+x_s \
+y_s \
+1
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Expanded Form
+
+[
+x_t = \frac{H_{11}x_s + H_{12}y_s + H_{13}}{H_{31}x_s + H_{32}y_s + H_{33}}
+]
+
+[
+y_t = \frac{H_{21}x_s + H_{22}y_s + H_{23}}{H_{31}x_s + H_{32}y_s + H_{33}}
+]
+
+---
+
+---
+
+# 🔷 2. CONVERT TO LINEAR FORM (VERY IMPORTANT)
+
+---
+
+## 🔹 Cross-multiply
+
+👉 Remove denominator
+
+---
+
+## 🔹 Final equations
+
+[
+H_{31}x_s x_t + H_{32}y_s x_t + H_{33}x_t = H_{11}x_s + H_{12}y_s + H_{13}
+]
+
+[
+H_{31}x_s y_t + H_{32}y_s y_t + H_{33}y_t = H_{21}x_s + H_{22}y_s + H_{23}
+]
+
+---
+
+---
+
+## 🔹 Key Insight
+
+👉 Each correspondence gives:
+
+```text id="c7p9qf"
+2 linear equations
+```
+
+---
+
+---
+
+# 🔷 3. MATRIX FORMULATION
+
+---
+
+## 🔹 Unknown vector
+
+[
+H =
+\begin{bmatrix}
+H_{11}, H_{12}, H_{13}, H_{21}, H_{22}, H_{23}, H_{31}, H_{32}, H_{33}
+\end{bmatrix}^T
+]
+
+---
+
+---
+
+## 🔹 Form
+
+[
+A H = 0
+]
+
+---
+
+---
+
+## 🔹 Dimensions
+
+* A → ( 2N × 9 )
+* H → ( 9 × 1 )
+
+---
+
+---
+
+# 🔷 4. MINIMUM POINTS REQUIRED
+
+---
+
+## 🔹 Key Fact
+
+👉 Homography has:
+
+```text id="9w3jv8"
+8 degrees of freedom
+```
+
+---
+
+---
+
+## 🔹 Therefore
+
+👉 Need:
+
+```text id="q2t8mk"
+4 point correspondences
+```
+
+---
+
+👉 (4 × 2 = 8 equations)
+
+---
+
+---
+
+# 🔷 5. IDEAL CASE
+
+---
+
+👉 If points are perfect:
+
+* Solve ( AH = 0 )
+* Unique solution (up to scale)
+
+---
+
+---
+
+## 🔹 Reality
+
+❌ Correspondences are noisy
+❌ Outliers present
+
+---
+
+---
+
+# 🔷 6. PROBLEM: OUTLIERS
+
+---
+
+👉 Example:
+
+* Wrong feature matches
+* Noise in detection
+
+---
+
+👉 Result:
+
+```text id="v3y8np"
+Direct solution fails
+```
+
+---
+
+---
+
+# 🔷 7. SOLUTION: RANSAC (VERY IMPORTANT)
+
+---
+
+## 🔹 What is RANSAC?
+
+👉 RANSAC
+
+---
+
+👉 Robust model fitting method
+
+---
+
+---
+
+# 🔷 8. RANSAC ALGORITHM (STEP-BY-STEP)
+
+---
+
+## 🔹 Step 1
+
+👉 Randomly pick:
+
+```text id="d6p3qz"
+4 point correspondences
+```
+
+---
+
+---
+
+## 🔹 Step 2
+
+👉 Compute homography ( H )
+
+---
+
+---
+
+## 🔹 Step 3
+
+👉 Apply H to all other points
+
+---
+
+---
+
+## 🔹 Step 4
+
+👉 Normalize coordinates
+
+```text id="r1x6zc"
+Divide by last coordinate
+```
+
+---
+
+---
+
+## 🔹 Step 5
+
+👉 Compute error:
+
+[
+\epsilon =
+\sqrt{(x' - x'')^2 + (y' - y'')^2}
+]
+
+---
+
+---
+
+## 🔹 Step 6
+
+👉 If error < threshold:
+
+```text id="k5v7dn"
+Add to consensus set (inliers)
+```
+
+---
+
+---
+
+## 🔹 Step 7
+
+👉 Repeat multiple times
+
+---
+
+---
+
+## 🔹 Step 8
+
+👉 Select H with:
+
+```text id="n2g8xr"
+Maximum inliers
+```
+
+---
+
+---
+
+## 🔹 Step 9 (VERY IMPORTANT)
+
+👉 Recompute H using:
+
+```text id="8c6rpa"
+ALL inliers (not just 4)
+```
+
+---
+
+---
+
+# 🔷 9. FINAL SOLUTION (LEAST SQUARES)
+
+---
+
+## 🔹 Problem
+
+👉 Now:
+
+[
+A H \approx 0
+]
+
+---
+
+---
+
+## 🔹 Goal
+
+[
+\min |AH|^2
+]
+
+---
+
+---
+
+# 🔷 10. SOLVING USING SVD (VERY IMPORTANT ⚠️)
+
+---
+
+## 🔹 Use
+
+👉 Singular Value Decomposition
+
+---
+
+[
+A = U \Sigma V^T
+]
+
+---
+
+---
+
+## 🔹 Key Idea
+
+👉 Solution =
+
+```text id="5r9b6h"
+Last column of V
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+👉 Corresponds to:
+
+```text id="9g7xq1"
+Smallest singular value
+```
+
+---
+
+---
+
+## 🔹 Final Step
+
+👉 Reshape vector → 3×3 matrix
+
+---
+
+---
+
+# 🔷 11. IMPORTANT INSIGHT
+
+---
+
+👉 Homography is:
+
+```text id="q4x8zc"
+Defined up to scale
+```
+
+---
+
+---
+
+## 🔹 Therefore
+
+👉 Normalize H
+
+---
+
+---
+
+# 🔷 12. COMPLETE PIPELINE
+
+---
+
+```text id="6x2qkt"
+Feature detection (SIFT)
+→ Matching
+→ RANSAC
+→ SVD (solve H)
+→ Warp image
+→ Stitch
+```
+
+---
+
+---
+
+# 🔷 13. IMAGE STITCHING (APPLICATION)
+
+---
+
+## 🔹 Steps
+
+1. Capture multiple images
+2. Choose reference (center image)
+3. Compute homographies
+4. Warp images
+5. Blend overlapping regions
+
+---
+
+---
+
+## 🔹 Overlap Handling
+
+* Average / median blending
+
+---
+
+---
+
+# 🔷 14. IMPORTANT INSIGHT
+
+---
+
+👉 We NEVER compute:
+
+* camera translation
+* camera rotation
+
+---
+
+---
+
+## 🔹 Instead
+
+```text id="z7k4m1"
+Direct image-to-image mapping
+```
+
+---
+
+---
+
+# 🔷 15. WHY THIS IS POWERFUL
+
+---
+
+👉 Avoids:
+
+* complex 3D reconstruction
+
+---
+
+👉 Enables:
+
+* panorama stitching
+* alignment
+* AR
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Homography:
+
+```text id="m5t3xk"
+AH = 0
+```
+
+---
+
+---
+
+👉 Minimum points:
+
+```text id="p2w8zc"
+4 correspondences
+```
+
+---
+
+---
+
+👉 RANSAC:
+
+```text id="t9f4vn"
+Handles outliers
+```
+
+---
+
+---
+
+👉 Final solution:
+
+```text id="q8n2bm"
+SVD → smallest singular vector
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="v7r2jq"
+Use inliers → refine model
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* 4 points → initial guess
+* RANSAC → find good points
+* SVD → best fit
+
+---
+
+👉 Homography =
+
+```text id="y6z1hp"
+Best mapping between two images
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Homography estimation
+* Linear formulation
+* RANSAC
+* SVD solution
+
+---
+
+---
+Perfect — this is **Week 8 – Video 5** 🔥🔥
+👉 **Rotational Homography + Camera Model + Intrinsics/Extrinsics + Perspective Projection (VERY IMPORTANT SHIFT)**
+
+This lecture is a **big conceptual jump**:
+👉 From *image-to-image mapping* → *how images are actually formed*
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 8 – VIDEO 5 (MASTER NOTES)
+
+---
+
+# 🔷 1. SPECIAL CASE: ROTATIONAL HOMOGRAPHY 🔥
+
+---
+
+## 🔹 Recall
+
+👉 General homography works when:
+
+```text
+Scene is planar
+```
+
+---
+
+## 🔹 New Question
+
+👉 Can we handle **3D scenes**?
+
+---
+
+## 🔹 Answer ✅
+
+👉 YES — under a condition:
+
+```text
+Pure rotation (NO translation)
+```
+
+---
+
+---
+
+## 🔹 Key Condition
+
+```text
+Translation = 0
+```
+
+---
+
+---
+
+## 🔹 Result
+
+👉 Homography becomes:
+
+[
+H = K R K^{-1}
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+* ( R ) → rotation
+* ( K ) → camera intrinsic matrix
+
+---
+
+---
+
+## 🔹 Important Insight
+
+👉 If camera only rotates:
+
+```text
+No parallax → homography valid
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+* Depth variation does NOT affect mapping
+* All rays rotate together
+
+---
+
+---
+
+## 🔹 When it fails ❌
+
+👉 If translation exists:
+
+```text
+Parallax occurs → single H fails
+```
+
+---
+
+---
+
+## 🔹 Practical Insight
+
+👉 Even with small translation:
+
+* If scene is far → approximation works
+
+---
+
+---
+
+# 🔷 2. TRANSITION TO CAMERA GEOMETRY
+
+---
+
+## 🔹 New Goal
+
+```text
+Understand how 3D points map to image
+```
+
+---
+
+---
+
+## 🔹 Important Shift
+
+👉 Earlier:
+
+* Image → Image mapping
+
+👉 Now:
+
+* 3D → Image projection
+
+---
+
+---
+
+# 🔷 3. CAMERA PARAMETERS
+
+---
+
+## 🔹 Two types
+
+---
+
+### 🔸 1. Intrinsic Parameters
+
+👉 Internal camera properties
+
+---
+
+### 🔸 2. Extrinsic Parameters
+
+👉 External position/orientation
+
+---
+
+---
+
+# 🔷 4. INTRINSIC PARAMETERS
+
+---
+
+## 🔹 Examples
+
+* Focal length
+* Principal point
+* Pixel scaling
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Determines:
+
+```text
+How camera converts 3D → 2D
+```
+
+---
+
+---
+
+# 🔷 5. EXTRINSIC PARAMETERS
+
+---
+
+## 🔹 Represent
+
+* Camera position
+* Camera orientation
+
+---
+
+---
+
+## 🔹 Components
+
+* Rotation (R)
+* Translation (T)
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text
+Where camera is in world
+```
+
+---
+
+---
+
+# 🔷 6. PINHOLE CAMERA MODEL (VERY IMPORTANT)
+
+---
+
+## 🔹 Idea
+
+👉 Simplest camera model
+
+---
+
+---
+
+## 🔹 Components
+
+* Camera center (optical center)
+* Image plane
+* Optical axis
+
+---
+
+---
+
+## 🔹 Important Definitions
+
+* Optical axis ⟂ image plane
+* Focal length = distance to image plane
+
+---
+
+---
+
+# 🔷 7. COORDINATE SYSTEM
+
+---
+
+## 🔹 Camera coordinates
+
+* Origin at camera center
+
+---
+
+## 🔹 Axes
+
+* ( Z ) → along optical axis
+* ( X, Y ) → parallel to image plane
+
+---
+
+---
+
+## 🔹 Important Insight
+
+```text
+Z = depth
+```
+
+---
+
+---
+
+# 🔷 8. IMAGE FORMATION
+
+---
+
+## 🔹 Setup
+
+* 3D point: ( (X_c, Y_c, Z_c) )
+* Image point: ( (x, y) )
+
+---
+
+---
+
+## 🔹 Using similar triangles
+
+---
+
+### X coordinate
+
+[
+x = \frac{f X_c}{Z_c}
+]
+
+---
+
+---
+
+### Y coordinate
+
+[
+y = \frac{f Y_c}{Z_c}
+]
+
+---
+
+---
+
+# 🔷 9. PERSPECTIVE PROJECTION (VERY IMPORTANT)
+
+---
+
+## 🔹 Final Equations
+
+[
+x = f \cdot \frac{X_c}{Z_c}
+]
+
+[
+y = f \cdot \frac{Y_c}{Z_c}
+]
+
+---
+
+---
+
+## 🔹 Key Insight
+
+👉 Division by ( Z_c ):
+
+```text
+Creates perspective effect
+```
+
+---
+
+---
+
+## 🔹 Effects
+
+* Far objects → smaller
+* Parallel lines → converge
+
+---
+
+---
+
+# 🔷 10. WHY THIS IS IMPORTANT
+
+---
+
+👉 Explains:
+
+* Vanishing points
+* Depth perception
+* Image distortion
+
+---
+
+---
+
+# 🔷 11. DEPTH ROLE (VERY IMPORTANT)
+
+---
+
+## 🔹 ( Z_c )
+
+👉 Controls:
+
+```text
+Scaling of projection
+```
+
+---
+
+---
+
+## 🔹 Insight
+
+* Large ( Z_c ) → small image
+* Small ( Z_c ) → large image
+
+---
+
+---
+
+# 🔷 12. INTERPRETATION
+
+---
+
+👉 Projection =
+
+```text
+Ray from point → intersects image plane
+```
+
+---
+
+---
+
+## 🔹 Important
+
+👉 Information loss:
+
+```text
+Depth lost in projection
+```
+
+---
+
+---
+
+# 🔷 13. WHY GEOMETRY MATTERS
+
+---
+
+👉 Enables:
+
+* Depth estimation
+* 3D reconstruction
+* Camera calibration
+
+---
+
+---
+
+# 🔷 14. CONNECTION TO PREVIOUS TOPICS
+
+---
+
+👉 Feature matching gives:
+
+* Correspondences
+
+---
+
+👉 Geometry gives:
+
+```text
+Meaning of those correspondences
+```
+
+---
+
+---
+
+# 🔷 15. KEY LIMITATION
+
+---
+
+👉 From one image:
+
+```text
+Cannot recover depth uniquely
+```
+
+---
+
+---
+
+# 🔷 16. NEXT STEP (COMING)
+
+---
+
+👉 Convert projection into:
+
+```text
+Matrix form (homogeneous)
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Rotational homography:
+
+```text
+Works for 3D if no translation
+```
+
+---
+
+---
+
+👉 Intrinsic:
+
+```text
+Camera internal parameters
+```
+
+---
+
+---
+
+👉 Extrinsic:
+
+```text
+Camera position & orientation
+```
+
+---
+
+---
+
+👉 Perspective projection:
+
+```text
+x = fX/Z , y = fY/Z
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text
+Divide by depth → perspective
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Image = projection of 3D world
+
+---
+
+👉 Camera acts like:
+
+```text
+Ray projector
+```
+
+---
+
+---
+
+👉 Key shift:
+
+```text
+2D transforms → 3D geometry → image formation
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Rotational homography
+* Camera parameters (intrinsic/extrinsic)
+* Pinhole camera model
+* Perspective projection
+
+---
+
+---
+
+## NEXT
+
+👉 Week 8 Video 6 (Camera matrix K, full projection equation 🔥🔥)
+Perfect — this is **Week 8 – Video 6** 🔥🔥
+👉 **Camera Intrinsic Matrix (K) + Projection Matrix (P) + Full Image Formation Model (VERY IMPORTANT — FINAL CORE TOPIC)**
+
+This lecture **completes camera geometry** → one of the **most important exam topics** ⚠️
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 8 – VIDEO 6 (MASTER NOTES)
+
+---
+
+# 🔷 1. RECAP: WHERE WE ARE
+
+---
+
+👉 Previously:
+
+* Perspective projection
+* Intrinsics vs Extrinsics
+* Pinhole camera
+
+---
+
+👉 Now we combine everything into:
+
+```text id="h1xg7m"
+Complete Camera Model
+```
+
+---
+
+---
+
+# 🔷 2. HOMOGENEOUS REPRESENTATION (RECAP)
+
+---
+
+## 🔹 Idea
+
+👉 Represent 2D point as:
+
+[
+(x, y) \rightarrow (x', y', z')
+]
+
+---
+
+## 🔹 Conversion
+
+[
+x = \frac{x'}{z'}, \quad y = \frac{y'}{z'}
+]
+
+---
+
+---
+
+## 🔹 Key Insight
+
+```text id="p7z2kn"
+Divide by last coordinate → actual image point
+```
+
+---
+
+---
+
+# 🔷 3. BASIC CAMERA MATRIX FORM
+
+---
+
+## 🔹 Step-wise multiplication
+
+---
+
+### Step 1: 3D → camera coordinates
+
+[
+(X_c, Y_c, Z_c)
+]
+
+---
+
+---
+
+### Step 2: Apply intrinsic matrix
+
+---
+
+[
+\begin{bmatrix}
+x' \
+y' \
+z'
+\end{bmatrix}
+=============
+
+K
+\begin{bmatrix}
+X_c \
+Y_c \
+Z_c
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Simplest intrinsic matrix
+
+[
+K =
+\begin{bmatrix}
+f & 0 & 0 \
+0 & f & 0 \
+0 & 0 & 1
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Result
+
+[
+(x', y', z') = (fX_c, fY_c, Z_c)
+]
+
+---
+
+👉 Divide by ( Z_c ) → get:
+
+[
+x = \frac{fX_c}{Z_c}, \quad y = \frac{fY_c}{Z_c}
+]
+
+---
+
+---
+
+# 🔷 4. CAMERA OFFSET (VERY IMPORTANT)
+
+---
+
+## 🔹 Problem
+
+👉 Optical center ≠ image center
+
+---
+
+---
+
+## 🔹 Solution
+
+👉 Add offsets:
+
+* ( P_x ) → x-offset
+* ( P_y ) → y-offset
+
+---
+
+---
+
+## 🔹 Updated intrinsic matrix
+
+[
+K =
+\begin{bmatrix}
+f & 0 & P_x \
+0 & f & P_y \
+0 & 0 & 1
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Result
+
+[
+x = \frac{fX_c}{Z_c} + P_x
+]
+
+[
+y = \frac{fY_c}{Z_c} + P_y
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text id="x7m9dp"
+Shifts image origin
+```
+
+---
+
+---
+
+# 🔷 5. PIXEL DENSITY (ASPECT RATIO) 🔥
+
+---
+
+## 🔹 Problem
+
+👉 Pixel spacing may differ in x and y
+
+---
+
+---
+
+## 🔹 Solution
+
+👉 Introduce scaling factor:
+
+```text id="v7n3qz"
+α (alpha)
+```
+
+---
+
+---
+
+## 🔹 Updated matrix
+
+[
+K =
+\begin{bmatrix}
+f & 0 & P_x \
+0 & \alpha f & P_y \
+0 & 0 & 1
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+* α > 1 → more dense in y
+* α < 1 → less dense
+
+---
+
+---
+
+# 🔷 6. SKEW (NON-ORTHOGONAL PIXELS) 🔥
+
+---
+
+## 🔹 Problem
+
+👉 Pixels may NOT be perfectly perpendicular
+
+---
+
+---
+
+## 🔹 Solution
+
+👉 Add skew term:
+
+```text id="1x7jzt"
+S (shear)
+```
+
+---
+
+---
+
+## 🔹 Final intrinsic matrix
+
+[
+K =
+\begin{bmatrix}
+f & S & P_x \
+0 & \alpha f & P_y \
+0 & 0 & 1
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Interpretation
+
+| Parameter | Meaning         |
+| --------- | --------------- |
+| f         | focal length    |
+| Px, Py    | principal point |
+| α         | pixel scaling   |
+| S         | skew            |
+
+---
+
+---
+
+## 🔹 Important Properties
+
+```text id="8y4c2m"
+Upper triangular + invertible
+```
+
+---
+
+---
+
+# 🔷 7. CAMERA EXTRINSICS (VERY IMPORTANT)
+
+---
+
+## 🔹 Problem
+
+👉 3D point given in **world coordinates**
+
+---
+
+---
+
+## 🔹 Need
+
+👉 Convert to **camera coordinates**
+
+---
+
+---
+
+## 🔹 Equation
+
+[
+X_c = R(X_w - C)
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+1. Translate (world → camera center)
+2. Rotate (align axes)
+
+---
+
+---
+
+## 🔹 Homogeneous form
+
+[
+X_c = [R \ | \ -RC] X_w
+]
+
+---
+
+---
+
+## 🔹 Alternative form
+
+[
+X_c = [R \ | \ T] X_w
+]
+
+---
+
+👉 where ( T = -RC )
+
+---
+
+---
+
+# 🔷 8. FULL CAMERA PROJECTION MATRIX 🔥🔥
+
+---
+
+# 🔥 FINAL EQUATION
+
+[
+x = P X_w
+]
+
+---
+
+---
+
+## 🔹 Where
+
+[
+P = K [R \ | \ T]
+]
+
+---
+
+---
+
+## 🔹 Dimensions
+
+* P → ( 3 × 4 )
+* ( X_w ) → ( 4 × 1 )
+* Result → ( 3 × 1 )
+
+---
+
+---
+
+## 🔹 Final Step
+
+👉 Normalize:
+
+```text id="y7x3pm"
+Divide by last coordinate
+```
+
+---
+
+---
+
+# 🔷 9. INTERPRETATION OF PROJECTION MATRIX
+
+---
+
+👉 P maps:
+
+```text id="q9w3df"
+3D world → 2D image
+```
+
+---
+
+---
+
+## 🔹 Important
+
+👉 This is NOT homography ❌
+
+---
+
+👉 Because:
+
+```text id="7n2mzt"
+Homography = image ↔ image  
+Projection = 3D → image
+```
+
+---
+
+---
+
+# 🔷 10. PARAMETERS COUNT (VERY IMPORTANT)
+
+---
+
+## 🔹 Intrinsics
+
+* 5 parameters
+
+---
+
+## 🔹 Extrinsics
+
+* 6 parameters (R + T)
+
+---
+
+---
+
+## 🔹 Total
+
+```text id="w3m5zt"
+11 unknowns (up to scale)
+```
+
+---
+
+---
+
+# 🔷 11. IMPORTANT INSIGHT
+
+---
+
+👉 Projection matrix:
+
+```text id="3z5ptu"
+Defined up to scale
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+👉 Homogeneous coordinates
+
+---
+
+---
+
+# 🔷 12. PIPELINE (FULL CAMERA MODEL)
+
+---
+
+```text id="z6y9xp"
+World Point (Xw)
+→ Apply [R | T]
+→ Camera Coordinates (Xc)
+→ Apply K
+→ Image (homogeneous)
+→ Normalize
+→ Final pixel (x, y)
+```
+
+---
+
+---
+
+# 🔷 13. WHY THIS IS CRITICAL
+
+---
+
+👉 Enables:
+
+* Stereo vision
+* 3D reconstruction
+* Camera calibration
+* AR / robotics
+
+---
+
+---
+
+# 🔷 14. PRACTICAL INSIGHT
+
+---
+
+👉 Each camera has:
+
+* Different K
+* Different R, T
+
+---
+
+---
+
+## 🔹 Therefore
+
+👉 Multi-camera systems require:
+
+```text id="6x9mrt"
+Calibration
+```
+
+---
+
+---
+
+# 🔷 15. FINAL DIFFERENCE
+
+---
+
+| Concept           | Meaning       |
+| ----------------- | ------------- |
+| Homography        | Image ↔ Image |
+| Projection Matrix | 3D → Image    |
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Intrinsic matrix:
+
+```text id="p9z7nr"
+K = camera internal parameters
+```
+
+---
+
+---
+
+👉 Extrinsic:
+
+```text id="x2n6rt"
+[R | T] = camera position
+```
+
+---
+
+---
+
+👉 Projection:
+
+```text id="w1x8dp"
+P = K[R|T]
+```
+
+---
+
+---
+
+👉 Final mapping:
+
+```text id="z8p2km"
+x = PX
+```
+
+---
+
+---
+
+👉 Normalize:
+
+```text id="q7x5lm"
+Divide by last coordinate
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Camera = transformation pipeline
+
+---
+
+👉 First:
+
+```text id="8n4v6z"
+Move world → camera frame
+```
+
+---
+
+👉 Then:
+
+```text id="c2r9yt"
+Project onto image plane
+```
+
+---
+
+---
+
+👉 Final idea:
+
+```text id="m7q2xp"
+3D world → 2D image via projection matrix
+```
+
+---
+
+---
+
+
+---
+
+You now understand:
+
+* Rotational homography
+* Perspective projection
+* Intrinsic matrix (K)
+* Extrinsic matrix (R, T)
+* Projection matrix (P)
+
+---
+
+---
+
+## NEXT
+
+👉 **Combine Week 8 (SUPER MASTER NOTES)** 🔥
+👉 OR Week 9 (next module)

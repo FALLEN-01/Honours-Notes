@@ -1,0 +1,4414 @@
+Perfect — this is **Week 9 – Video 1** 🔥🔥
+👉 **Introduction to Stereo Vision + Correspondence + Triangulation + Epipolar Geometry (VERY IMPORTANT START)**
+
+This is a **new major topic**:
+👉 Moving from *single camera → multi-view geometry*
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 9 – VIDEO 1 (MASTER NOTES)
+
+---
+
+# 🔷 1. TRANSITION FROM WEEK 8
+
+---
+
+👉 Previously:
+
+* Projection matrix
+* Camera model
+* 3D → 2D mapping
+
+---
+
+👉 Now we move to:
+
+```text id="u3r7xk"
+Stereo Vision (2 views → depth)
+```
+
+---
+
+---
+
+# 🔷 2. WHAT IS STEREO VISION?
+
+---
+
+## 🔹 Idea
+
+👉 Use **two cameras (or two views)** to estimate depth
+
+---
+
+## 🔹 Setup
+
+* Camera 1 → ( C )
+* Camera 2 → ( C' )
+
+---
+
+👉 These can be:
+
+* Two physical cameras
+* OR same camera moved
+
+---
+
+---
+
+## 🔹 Stereo Rig
+
+👉 Hardware setup with:
+
+* Two fixed cameras
+
+---
+
+👉 Ideally:
+
+```text id="f3d9a1"
+Pure translation between cameras
+```
+
+---
+
+---
+
+# 🔷 3. TYPES OF CAMERA CONFIGURATION
+
+---
+
+## 🔹 1. Parallel Cameras
+
+* Optical axes aligned
+* Easier mathematically
+
+---
+
+---
+
+## 🔹 2. Converging Cameras
+
+* Cameras rotated toward each other
+* More general (real-world case)
+
+---
+
+---
+
+## 🔹 Important Insight
+
+```text id="q9k2p1"
+Translation is necessary for depth
+```
+
+---
+
+---
+
+# 🔷 4. TYPES OF STEREO
+
+---
+
+## 🔹 1. Dense Stereo (VERY IMPORTANT)
+
+---
+
+👉 Goal:
+
+```text id="d4m8s2"
+Compute depth for EVERY pixel
+```
+
+---
+
+👉 Output:
+
+```text id="x8w1n3"
+Depth map (same size as image)
+```
+
+---
+
+---
+
+## 🔹 2. Sparse Stereo
+
+---
+
+👉 Only for:
+
+* Selected feature points
+
+---
+
+👉 Less computation
+
+---
+
+---
+
+# 🔷 5. GEOMETRIC SETUP
+
+---
+
+## 🔹 3D Point
+
+[
+X = (X, Y, Z)
+]
+
+---
+
+---
+
+## 🔹 Projection
+
+* Point projects to:
+
+  * ( x ) in image 1
+  * ( x' ) in image 2
+
+---
+
+---
+
+## 🔹 Rays
+
+👉 From each camera:
+
+```text id="v6k2qz"
+Ray passes through image point → 3D point
+```
+
+---
+
+---
+
+# 🔷 6. BASELINE (VERY IMPORTANT)
+
+---
+
+## 🔹 Definition
+
+👉 Line joining:
+
+```text id="n3j7hf"
+Two camera centers (C and C′)
+```
+
+---
+
+---
+
+## 🔹 Importance
+
+👉 Larger baseline → better depth estimation
+
+---
+
+---
+
+# 🔷 7. WHY STEREO IS NEEDED
+
+---
+
+## 🔹 Single View Problem
+
+```text id="f7r2md"
+Cannot determine depth uniquely
+```
+
+---
+
+---
+
+## 🔹 Stereo Solution
+
+👉 Two views:
+
+```text id="z1n9xp"
+Intersect rays → get 3D point
+```
+
+---
+
+👉 Called:
+
+```text id="x2k7lz"
+Triangulation
+```
+
+---
+
+---
+
+# 🔷 8. CORE PROBLEM IN STEREO
+
+---
+
+## 🔹 Given
+
+* Point ( x ) in image 1
+
+---
+
+## 🔹 Need
+
+```text id="p8z3lm"
+Find corresponding point x′ in image 2
+```
+
+---
+
+---
+
+## 🔹 Why hard?
+
+👉 Because:
+
+```text id="q3v6yt"
+We don’t know where x′ is
+```
+
+---
+
+---
+
+# 🔷 9. CORRESPONDENCE PROBLEM (VERY IMPORTANT)
+
+---
+
+## 🔹 Idea
+
+👉 Match same physical point across images
+
+---
+
+---
+
+## 🔹 Method
+
+* Take small patch around ( x )
+* Search in image 2
+
+---
+
+---
+
+## 🔹 Techniques
+
+* Correlation
+* Normalized cross-correlation
+
+---
+
+---
+
+## 🔹 Problem
+
+```text id="z8v1qx"
+Naively requires full 2D search
+```
+
+---
+
+👉 Very expensive
+
+---
+
+---
+
+# 🔷 10. TRIANGULATION (SECOND STEP)
+
+---
+
+## 🔹 After correspondence found
+
+👉 Use:
+
+* Ray from camera 1
+* Ray from camera 2
+
+---
+
+---
+
+## 🔹 Intersection
+
+```text id="y4k7pc"
+Gives 3D point
+```
+
+---
+
+---
+
+## 🔹 Ideal Case
+
+* Rays intersect exactly
+
+---
+
+---
+
+## 🔹 Real Case
+
+* Noise → approximate intersection
+
+---
+
+---
+
+# 🔷 11. TWO MAIN STEPS IN STEREO
+
+---
+
+```text id="z3p9lm"
+1. Correspondence Search  
+2. Triangulation
+```
+
+---
+
+---
+
+# 🔷 12. MAJOR CHALLENGE
+
+---
+
+👉 Correspondence is the hardest part ⚠️
+
+---
+
+---
+
+# 🔷 13. EPIPOLAR GEOMETRY (INTRO)
+
+---
+
+# 🔥 VERY IMPORTANT CONCEPT
+
+---
+
+## 🔹 Key Idea
+
+👉 Correspondence search can be reduced
+
+---
+
+---
+
+## 🔹 Instead of:
+
+```text id="r9m2xw"
+Searching entire 2D image
+```
+
+---
+
+---
+
+## 🔹 Use geometry:
+
+```text id="b6k1zt"
+Restrict search to a line
+```
+
+---
+
+---
+
+## 🔹 Result
+
+```text id="m8w2dp"
+2D search → 1D search
+```
+
+---
+
+👉 HUGE optimization
+
+---
+
+---
+
+# 🔷 14. WHY EPIPOLAR GEOMETRY WORKS
+
+---
+
+👉 Geometry constrains where point can lie
+
+---
+
+👉 Corresponding point:
+
+```text id="f9x6zn"
+Must lie on epipolar line
+```
+
+---
+
+---
+
+# 🔷 15. LEFT ↔ RIGHT SYMMETRY
+
+---
+
+👉 From left image:
+
+* Search in right image
+
+---
+
+👉 From right image:
+
+* Search in left image
+
+---
+
+👉 Both follow same principle
+
+---
+
+---
+
+# 🔷 16. FINAL PIPELINE (STEREO)
+
+---
+
+```text id="y7m2nx"
+Two images
+→ Find correspondences
+→ Apply epipolar constraint
+→ Triangulate
+→ Get depth
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Stereo:
+
+```text id="c2n9xp"
+Uses 2 views to compute depth
+```
+
+---
+
+---
+
+👉 Baseline:
+
+```text id="v7k1pw"
+Distance between cameras
+```
+
+---
+
+---
+
+👉 Problem:
+
+```text id="m4x2lp"
+Find corresponding points
+```
+
+---
+
+---
+
+👉 Solution:
+
+```text id="z6p8qw"
+Epipolar geometry → 1D search
+```
+
+---
+
+---
+
+👉 Final step:
+
+```text id="h9k3mr"
+Triangulation → 3D point
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* One camera → ray (infinite depth)
+* Two cameras → intersection (finite depth)
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="r5x9zt"
+Geometry reduces search complexity
+```
+
+---
+
+---
+
+👉 Stereo =
+
+```text id="d8m1yc"
+Match → Constrain → Triangulate → Depth
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Stereo setup
+* Dense vs sparse stereo
+* Correspondence problem
+* Triangulation
+* Epipolar intuition
+
+---
+
+---
+
+## NEXT
+
+👉 Week 9 Video 2 (Epipolar Geometry FULL — epipoles, epipolar lines 🔥🔥)
+
+Perfect — this is **Week 9 – Video 2** 🔥🔥
+👉 **Epipolar Geometry (FULL) + Epipoles + Epipolar Lines + Epipolar Planes (VERY IMPORTANT CORE TOPIC)**
+
+This is one of the **most important concepts in stereo vision** ⚠️
+👉 If you understand this, the rest (Fundamental Matrix, etc.) becomes easy.
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 9 – VIDEO 2 (MASTER NOTES)
+
+---
+
+# 🔷 1. RECAP: PROJECTION IN TWO CAMERAS
+
+---
+
+## 🔹 Left camera
+
+[
+\tilde{x} = P_L \tilde{X}
+]
+
+---
+
+## 🔹 Right camera
+
+[
+\tilde{x}' = P_R \tilde{X}
+]
+
+---
+
+## 🔹 Meaning
+
+* Same 3D point ( X )
+* Projects to:
+
+  * ( x ) (left image)
+  * ( x' ) (right image)
+
+---
+
+---
+
+## 🔹 Important Insight
+
+```text id="n1x8qp"
+Relation between images comes from SAME 3D point
+```
+
+---
+
+---
+
+# 🔷 2. CORE PROBLEM
+
+---
+
+👉 We know:
+
+* ( x ) in image 1
+
+---
+
+👉 Need:
+
+```text id="k7v2mp"
+Where is x′ in image 2?
+```
+
+---
+
+---
+
+# 🔷 3. BACK-PROJECTION IDEA
+
+---
+
+## 🔹 From image point
+
+👉 We get a **ray**
+
+---
+
+```text id="p8m4zr"
+x → ray in 3D space
+```
+
+---
+
+---
+
+## 🔹 Problem
+
+👉 Infinite points lie on that ray
+
+---
+
+👉 Any of them could map to image 2
+
+---
+
+---
+
+# 🔷 4. KEY OBSERVATION
+
+---
+
+👉 All these possible 3D points:
+
+```text id="y5t2zx"
+Project to a LINE in second image
+```
+
+---
+
+---
+
+# 🔷 5. EPIPOLAR LINE 🔥
+
+---
+
+## 🔹 Definition
+
+👉 Line in second image where:
+
+```text id="g9x3pw"
+Corresponding point MUST lie
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Instead of searching entire image:
+
+```text id="f2n7yd"
+Search only along this line
+```
+
+---
+
+---
+
+# 🔷 6. EPIPOLE 🔥
+
+---
+
+## 🔹 Definition
+
+👉 Projection of one camera center into the other image
+
+---
+
+---
+
+## 🔹 Formulas
+
+---
+
+### Right epipole
+
+[
+e' = P_R C
+]
+
+---
+
+---
+
+### Left epipole
+
+[
+e = P_L C'
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text id="d4k8zn"
+Where the other camera appears in the image
+```
+
+---
+
+---
+
+# 🔷 7. IMPORTANT PROPERTY
+
+---
+
+👉 All epipolar lines:
+
+```text id="v3p9qc"
+Pass through the epipole
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+👉 Because every ray includes camera center
+
+---
+
+---
+
+# 🔷 8. EPIPOLAR PLANE 🔥
+
+---
+
+## 🔹 Definition
+
+👉 Plane formed by:
+
+```text id="c6m8rz"
+C, C′, and 3D point X
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Each 3D point defines:
+
+* One epipolar plane
+
+---
+
+---
+
+# 🔷 9. EPIPOLAR LINE FROM PLANE
+
+---
+
+👉 Epipolar line =
+
+```text id="r2v5xt"
+Intersection of epipolar plane with image plane
+```
+
+---
+
+---
+
+## 🔹 Insight
+
+👉 Geometry → line constraint
+
+---
+
+---
+
+# 🔷 10. MULTIPLE POINTS → MULTIPLE PLANES
+
+---
+
+## 🔹 Each 3D point
+
+👉 Defines:
+
+* One epipolar plane
+* One epipolar line
+
+---
+
+---
+
+## 🔹 Collection
+
+👉 Forms:
+
+```text id="m7x2lw"
+Family of planes (Epipolar Pencil)
+```
+
+---
+
+---
+
+# 🔷 11. DISPARITY (VERY IMPORTANT)
+
+---
+
+## 🔹 Definition
+
+👉 Shift between:
+
+```text id="z3t9xp"
+x and x′
+```
+
+---
+
+---
+
+## 🔹 Relation to Depth
+
+---
+
+### Small depth (near object)
+
+👉 Large disparity
+
+---
+
+---
+
+### Large depth (far object)
+
+👉 Small disparity
+
+---
+
+---
+
+## 🔹 From projection equation
+
+[
+x = \frac{fX}{Z}
+]
+
+---
+
+👉 Smaller ( Z ) → larger movement
+
+---
+
+---
+
+# 🔷 12. SEARCH REDUCTION (KEY RESULT)
+
+---
+
+## 🔹 Without epipolar geometry
+
+```text id="k8x3qv"
+2D search
+```
+
+---
+
+---
+
+## 🔹 With epipolar geometry
+
+```text id="y2m7pq"
+1D search (along epipolar line)
+```
+
+---
+
+👉 HUGE improvement
+
+---
+
+---
+
+# 🔷 13. LEFT ↔ RIGHT SYMMETRY
+
+---
+
+👉 From left image:
+
+* search in right
+
+---
+
+👉 From right image:
+
+* search in left
+
+---
+
+👉 Both follow epipolar constraint
+
+---
+
+---
+
+# 🔷 14. PARALLEL vs CONVERGING CAMERAS
+
+---
+
+## 🔹 Parallel Cameras
+
+* Easier case
+* Epipolar lines are horizontal
+
+---
+
+---
+
+## 🔹 Converging Cameras
+
+* General case
+* Epipolar lines are tilted
+
+---
+
+---
+
+## 🔹 Important Insight
+
+```text id="p9x6vn"
+Real-world → converging cameras
+```
+
+---
+
+---
+
+# 🔷 15. IMPORTANT GEOMETRIC SUMMARY
+
+---
+
+👉 For any 3D point:
+
+```text id="v4r8zn"
+X → epipolar plane → epipolar line → corresponding point
+```
+
+---
+
+---
+
+# 🔷 16. WHAT WE NEED NEXT
+
+---
+
+👉 We understand geometry visually
+
+---
+
+👉 Next step:
+
+```text id="q7m2tp"
+Algebraic relation between x and x′
+```
+
+---
+
+👉 Leads to:
+
+* Fundamental Matrix
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Epipole:
+
+```text id="z6n1xp"
+Projection of camera center
+```
+
+---
+
+---
+
+👉 Epipolar line:
+
+```text id="k4p7yt"
+Line where match must lie
+```
+
+---
+
+---
+
+👉 Epipolar plane:
+
+```text id="x8v2mq"
+Plane through C, C′, X
+```
+
+---
+
+---
+
+👉 Key constraint:
+
+```text id="m2t7pz"
+Search reduces from 2D → 1D
+```
+
+---
+
+---
+
+👉 Disparity:
+
+```text id="y9x4lm"
+Inverse of depth
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* A point in one image
+  → becomes a line in the other
+
+---
+
+👉 Because:
+
+```text id="w3k8xp"
+We don’t know depth → get a ray → becomes a line
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="z8n5rq"
+Geometry constrains correspondence
+```
+
+---
+
+---
+
+👉 Stereo pipeline now:
+
+```text id="p2v7xm"
+Point → Ray → Plane → Line → Match → Depth
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Epipoles
+* Epipolar lines
+* Epipolar planes
+* Disparity
+* Search reduction
+
+---
+
+---
+
+## NEXT
+
+👉 Week 9 Video 3 (Fundamental Matrix 🔥🔥 MOST IMPORTANT)
+
+Perfect — this is **Week 9 – Video 3** 🔥🔥
+👉 **Fundamental Matrix + Algebraic Epipolar Geometry + Homogeneous Line/Point Representation (MOST IMPORTANT TOPIC ⚠️)**
+
+This is the **heart of stereo vision** — very frequently asked in exams.
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 9 – VIDEO 3 (MASTER NOTES)
+
+---
+
+# 🔷 1. FROM GEOMETRY → ALGEBRA
+
+---
+
+👉 Previously:
+
+* Epipolar lines
+* Epipoles
+* Epipolar planes
+
+---
+
+👉 Now we want:
+
+```text id="a1p7xm"
+Algebraic relation between x and x′
+```
+
+---
+
+👉 This leads to:
+
+```text id="z9k3pq"
+Fundamental Matrix (F)
+```
+
+---
+
+---
+
+# 🔷 2. WHAT IS THE Fundamental Matrix?
+
+---
+
+## 🔹 Definition
+
+👉 A matrix that relates:
+
+```text id="x7v2mn"
+Point in left image ↔ line in right image
+```
+
+---
+
+---
+
+## 🔹 Key Idea
+
+👉 Given ( x ):
+
+```text id="k8m4zt"
+F tells where to search in image 2
+```
+
+---
+
+---
+
+## 🔹 Important Insight
+
+```text id="p3w7nx"
+Encodes full epipolar geometry
+```
+
+---
+
+---
+
+# 🔷 3. WHY WE NEED F
+
+---
+
+👉 We know:
+
+* Correspondence lies on epipolar line
+
+---
+
+👉 But:
+
+```text id="v8k2mp"
+How to compute that line mathematically?
+```
+
+---
+
+👉 Answer:
+
+```text id="n4z7yt"
+Using Fundamental Matrix
+```
+
+---
+
+---
+
+# 🔷 4. STRATEGY TO DERIVE F
+
+---
+
+## 🔹 Step 1: Back-project point
+
+👉 From ( x ):
+
+```text id="q2x9vn"
+Get ray in 3D
+```
+
+---
+
+---
+
+## 🔹 Step 2: Pick two points on ray
+
+👉 Any two points on that ray
+
+---
+
+---
+
+## 🔹 Step 3: Project to second image
+
+👉 Gives:
+
+* Two points in image 2
+
+---
+
+---
+
+## 🔹 Step 4: Form line
+
+👉 Line through those two points =
+
+```text id="y5m8tr"
+Epipolar line
+```
+
+---
+
+---
+
+# 🔷 5. HOMOGENEOUS REPRESENTATION (VERY IMPORTANT)
+
+---
+
+## 🔹 Point
+
+[
+\tilde{x} = (x, y, 1)^T
+]
+
+---
+
+---
+
+## 🔹 Line
+
+[
+l = (l_1, l_2, l_3)^T
+]
+
+---
+
+---
+
+## 🔹 Line Equation
+
+[
+l_1 x + l_2 y + l_3 = 0
+]
+
+---
+
+---
+
+## 🔹 Compact Form
+
+[
+l^T x = 0
+]
+
+---
+
+👉 Meaning:
+
+```text id="f4k9xm"
+Point lies on line
+```
+
+---
+
+---
+
+# 🔷 6. LINE FROM TWO POINTS
+
+---
+
+## 🔹 Formula
+
+[
+l = p \times q
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Cross product gives:
+
+```text id="m3x8tp"
+Line passing through two points
+```
+
+---
+
+---
+
+## 🔹 Why it works
+
+👉 Orthogonality:
+
+* ( l \cdot p = 0 )
+* ( l \cdot q = 0 )
+
+---
+
+---
+
+# 🔷 7. INTERSECTION OF TWO LINES
+
+---
+
+## 🔹 Formula
+
+[
+x = l \times m
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Cross product gives:
+
+```text id="t6n2pv"
+Intersection point
+```
+
+---
+
+---
+
+# 🔷 8. KEY RELATION (VERY IMPORTANT)
+
+---
+
+👉 If ( x ) corresponds to ( x' ):
+
+---
+
+[
+x'^T F x = 0
+]
+
+---
+
+---
+
+# 🔥 THIS IS THE MOST IMPORTANT EQUATION
+
+---
+
+## 🔹 Interpretation
+
+👉 Point ( x' ) lies on epipolar line:
+
+[
+l' = F x
+]
+
+---
+
+---
+
+👉 Therefore:
+
+[
+x'^T l' = 0
+]
+
+---
+
+---
+
+## 🔹 Combined
+
+[
+x'^T F x = 0
+]
+
+---
+
+---
+
+# 🔷 9. GEOMETRIC MEANING OF F
+
+---
+
+## 🔹 Mapping
+
+---
+
+### Left → Right
+
+[
+l' = F x
+]
+
+---
+
+---
+
+### Right → Left
+
+[
+l = F^T x'
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text id="k7m3xn"
+Point → Line mapping
+```
+
+---
+
+---
+
+# 🔷 10. IMPORTANT PROPERTIES OF F
+
+---
+
+## 🔹 Rank
+
+```text id="q2z7lp"
+Rank = 2
+```
+
+---
+
+---
+
+## 🔹 DOF
+
+```text id="z5p8xn"
+7 DOF (up to scale)
+```
+
+---
+
+---
+
+## 🔹 Depends on
+
+* Camera intrinsics
+* Camera extrinsics
+
+---
+
+---
+
+## 🔹 Independent of
+
+```text id="x1k7zp"
+Scene structure
+```
+
+---
+
+---
+
+# 🔷 11. RELATION TO ESSENTIAL MATRIX
+
+---
+
+## 🔹 Essential Matrix
+
+---
+
+## 🔹 Difference
+
+| Matrix      | Requires calibration? |
+| ----------- | --------------------- |
+| Fundamental | ❌ No                  |
+| Essential   | ✅ Yes                 |
+
+---
+
+---
+
+## 🔹 Relation
+
+[
+E = K'^T F K
+]
+
+---
+
+---
+
+# 🔷 12. IMPORTANT INSIGHT
+
+---
+
+👉 Fundamental matrix:
+
+```text id="t4k8xn"
+Encodes camera geometry ONLY
+```
+
+---
+
+👉 NOT dependent on:
+
+* scene points
+
+---
+
+---
+
+# 🔷 13. WHY THIS IS POWERFUL
+
+---
+
+👉 Once F is known:
+
+---
+
+## 🔹 For any point ( x )
+
+```text id="r9k3xp"
+Compute epipolar line directly
+```
+
+---
+
+---
+
+👉 No need for:
+
+* 3D reconstruction
+* camera motion explicitly
+
+---
+
+---
+
+# 🔷 14. FINAL PIPELINE
+
+---
+
+```text id="y2m8xp"
+Detect features
+→ Match features
+→ Estimate F
+→ Use F for epipolar constraint
+→ Reduce search
+→ Triangulate
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Fundamental equation:
+
+```text id="x8n4zp"
+x′ᵀ F x = 0
+```
+
+---
+
+---
+
+👉 Mapping:
+
+```text id="v3k7xm"
+x → epipolar line (Fx)
+```
+
+---
+
+---
+
+👉 Line equation:
+
+```text id="p9m2xt"
+lᵀ x = 0
+```
+
+---
+
+---
+
+👉 Line from points:
+
+```text id="m2k8xp"
+l = p × q
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="q7z4xp"
+F encodes stereo geometry
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* A point → ray
+* Ray → plane
+* Plane → line
+
+---
+
+👉 F directly gives:
+
+```text id="k5m9xp"
+Line from point (shortcut)
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="z8k2xp"
+Geometry → algebra → efficient computation
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Fundamental matrix
+* Epipolar constraint (equation)
+* Point-line duality
+* Homogeneous geometry
+
+---
+
+---
+
+## NEXT
+
+👉 Week 9 Video 4 (Estimating Fundamental Matrix — 8-point algorithm 🔥🔥)
+Perfect — this is **Week 9 – Video 4** 🔥🔥
+👉 **Deriving the Fundamental Matrix + Back-Projection + Skew-Symmetric Matrix (DEEP THEORY ⚠️)**
+
+This lecture is **VERY IMPORTANT for derivations** — especially if your exam asks *“derive epipolar constraint”*.
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 9 – VIDEO 4 (MASTER NOTES)
+
+---
+
+# 🔷 1. GOAL OF THIS LECTURE
+
+---
+
+👉 We already know:
+
+* Epipolar geometry (intuitive)
+* Fundamental matrix equation
+
+---
+
+👉 Now we want:
+
+```text
+Derive F from camera geometry
+```
+
+---
+
+---
+
+# 🔷 2. RECAP: WHAT F DOES
+
+---
+
+👉 Homography:
+
+```text
+Point ↔ Point
+```
+
+---
+
+👉 Fundamental matrix:
+
+```text
+Point ↔ Epipolar Line
+```
+
+---
+
+👉 Key relation:
+
+[
+x'^T F x = 0
+]
+
+---
+
+---
+
+# 🔷 3. BACK-PROJECTION (VERY IMPORTANT)
+
+---
+
+## 🔹 Idea
+
+👉 From image point ( x ):
+
+```text
+Back-project → ray in 3D
+```
+
+---
+
+---
+
+## 🔹 Important Concept
+
+👉 Any point on this ray:
+
+```text
+Projects to SAME image point
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+👉 Because:
+
+```text
+Scaling in homogeneous coordinates
+```
+
+---
+
+---
+
+## 🔹 Representation
+
+[
+X(Z) = Z K^{-1} x
+]
+
+---
+
+👉 Meaning:
+
+* ( x ) → image point
+* ( K^{-1}x ) → direction
+* ( Z ) → depth
+
+---
+
+---
+
+## 🔹 Key Insight
+
+```text
+Infinite 3D points map to same image point
+```
+
+---
+
+---
+
+# 🔷 4. INTERPRETING BACK-PROJECTION
+
+---
+
+👉 Think:
+
+* Camera center ( C )
+* Image point ( (x, y) )
+
+---
+
+👉 Ray passes through:
+
+```text
+C → (x, y, 1)
+```
+
+---
+
+---
+
+## 🔹 Important
+
+👉 Any point on ray:
+
+```text
+X(Z)
+```
+
+---
+
+👉 After projection:
+
+```text
+Still maps to (x, y)
+```
+
+---
+
+---
+
+# 🔷 5. TWO CAMERA SETUP
+
+---
+
+## 🔹 Left camera
+
+[
+P_L = K_L [I | 0]
+]
+
+---
+
+---
+
+## 🔹 Right camera
+
+[
+P_R = K_R [R | T]
+]
+
+---
+
+---
+
+## 🔹 Same 3D point
+
+[
+X(Z)
+]
+
+---
+
+👉 Projects to:
+
+* ( x ) in left
+* ( x' ) in right
+
+---
+
+---
+
+# 🔷 6. KEY IDEA FOR DERIVATION
+
+---
+
+👉 Take:
+
+```text
+2 points on back-projected ray
+```
+
+---
+
+👉 Project them to right image
+
+---
+
+👉 Get:
+
+```text
+2 points → define a line
+```
+
+---
+
+👉 That line =
+
+```text
+Epipolar line
+```
+
+---
+
+---
+
+# 🔷 7. HOMOGENEOUS LINE REPRESENTATION (RECAP)
+
+---
+
+## 🔹 Line equation
+
+[
+l^T x = 0
+]
+
+---
+
+---
+
+## 🔹 Line from two points
+
+[
+l = p \times q
+]
+
+---
+
+---
+
+## 🔹 Intersection of lines
+
+[
+x = l \times m
+]
+
+---
+
+---
+
+# 🔷 8. EXAMPLE (IMPORTANT FOR UNDERSTANDING)
+
+---
+
+## 🔹 Lines:
+
+* ( y = 1 )
+* ( x = 2 )
+
+---
+
+---
+
+## 🔹 Homogeneous form:
+
+* ( l = (0, 1, -1) )
+* ( m = (1, 0, -2) )
+
+---
+
+---
+
+## 🔹 Intersection
+
+[
+p = l \times m = (2, 1, 1)
+]
+
+---
+
+👉 Normalize:
+
+```text
+(2, 1)
+```
+
+---
+
+---
+
+## 🔹 Insight
+
+👉 Cross product =
+
+```text
+Intersection point
+```
+
+---
+
+---
+
+# 🔷 9. SKEW-SYMMETRIC MATRIX (VERY IMPORTANT)
+
+---
+
+## 🔹 Problem
+
+👉 Cross product is nonlinear
+
+---
+
+---
+
+## 🔹 Solution
+
+👉 Represent as matrix multiplication
+
+---
+
+---
+
+## 🔹 For vector ( v = (v_1, v_2, v_3) )
+
+[
+[v]_\times =
+\begin{bmatrix}
+0 & -v_3 & v_2 \
+v_3 & 0 & -v_1 \
+-v_2 & v_1 & 0
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Property
+
+[
+v \times x = [v]_\times x
+]
+
+---
+
+---
+
+## 🔹 Important Insight
+
+```text
+Cross product → linear operation
+```
+
+---
+
+---
+
+## 🔹 Rank property
+
+```text
+Rank = 2
+```
+
+---
+
+---
+
+# 🔷 10. BUILDING THE FUNDAMENTAL MATRIX
+
+---
+
+## 🔹 Step 1
+
+👉 Take back-projected ray:
+
+[
+X(Z) = Z K_L^{-1} x
+]
+
+---
+
+---
+
+## 🔹 Step 2
+
+👉 Project into right camera:
+
+[
+x' = P_R X(Z)
+]
+
+---
+
+---
+
+## 🔹 Step 3
+
+👉 Use:
+
+```text
+Epipolar line from 2 projected points
+```
+
+---
+
+---
+
+## 🔹 Step 4
+
+👉 Use skew-symmetric representation
+
+---
+
+---
+
+## 🔹 Final Result
+
+[
+F = K_R^{-T} [T]_\times R K_L^{-1}
+]
+
+---
+
+---
+
+# 🔥 THIS IS THE FINAL DERIVED FORM
+
+---
+
+# 🔷 11. FINAL EPIPOLAR CONSTRAINT
+
+---
+
+[
+x'^T F x = 0
+]
+
+---
+
+---
+
+## 🔹 Interpretation
+
+👉 Point ( x' ) lies on line ( Fx )
+
+---
+
+---
+
+# 🔷 12. KEY INSIGHTS
+
+---
+
+## 🔹 F depends on:
+
+* Rotation ( R )
+* Translation ( T )
+* Intrinsics ( K_L, K_R )
+
+---
+
+---
+
+## 🔹 F does NOT depend on:
+
+```text
+Scene structure
+```
+
+---
+
+---
+
+# 🔷 13. GEOMETRIC MEANING
+
+---
+
+👉 Translation vector ( T ):
+
+```text
+Defines epipole direction
+```
+
+---
+
+---
+
+👉 Skew matrix ( [T]_\times ):
+
+```text
+Encodes cross product → epipolar constraint
+```
+
+---
+
+---
+
+👉 Rotation ( R ):
+
+```text
+Aligns coordinate systems
+```
+
+---
+
+---
+
+# 🔷 14. WHY THIS DERIVATION MATTERS
+
+---
+
+👉 Shows:
+
+```text
+Epipolar geometry comes from camera motion
+```
+
+---
+
+---
+
+👉 Explains:
+
+* Why F exists
+* What it represents
+* How it relates to R, T
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Back-projection:
+
+```text
+X(Z) = Z K⁻¹ x
+```
+
+---
+
+---
+
+👉 Cross product:
+
+```text
+v × x = [v]× x
+```
+
+---
+
+---
+
+👉 Fundamental matrix:
+
+```text
+F = Kᵣ⁻ᵀ [T]× R Kₗ⁻¹
+```
+
+---
+
+---
+
+👉 Constraint:
+
+```text
+x′ᵀ F x = 0
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text
+Point → Ray → Plane → Line → Constraint
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Image point → infinite 3D ray
+* Second camera sees that ray as a plane
+* Plane intersects image → line
+
+---
+
+---
+
+👉 Fundamental matrix:
+
+```text
+Direct shortcut for this geometry
+```
+
+---
+
+---
+
+👉 Biggest takeaway:
+
+```text
+F encodes camera motion algebraically
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Back-projection
+* Skew-symmetric matrix
+* Derivation of F
+* Relation to R, T, K
+
+---
+
+---
+
+## NEXT
+
+👉 Week 9 Video 5 (Estimating F — 8-point algorithm 🔥🔥)
+
+Perfect — this is **Week 9 – Video 5** 🔥🔥
+👉 **Final Derivation of Fundamental Matrix + Epipoles + Properties + View Synthesis (VERY IMPORTANT ⚠️)**
+
+This lecture **completes the theory of Fundamental Matrix** — including properties often asked in exams.
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 9 – VIDEO 5 (MASTER NOTES)
+
+---
+
+# 🔷 1. GOAL OF THIS LECTURE
+
+---
+
+👉 Complete derivation of:
+
+```text id="gq9x2m"
+Fundamental Matrix (F)
+```
+
+---
+
+👉 Understand:
+
+* Epipoles in algebraic form
+* Rank properties
+* Mapping interpretation
+
+---
+
+---
+
+# 🔷 2. KEY IDEA: PICK TWO POINTS ON RAY
+
+---
+
+👉 From previous lecture:
+
+[
+X(Z) = Z K^{-1} x
+]
+
+---
+
+👉 This defines a **ray**
+
+---
+
+---
+
+## 🔹 Choose two special points
+
+---
+
+### 🔸 Point 1: Camera Center
+
+[
+Z = 0 → X = (0,0,0,1)
+]
+
+---
+
+---
+
+### 🔸 Point 2: Point at Infinity
+
+[
+Z = \infty → X = (K^{-1}x, 0)
+]
+
+---
+
+---
+
+## 🔹 Why these two?
+
+```text id="r7v3mp"
+Easy to compute + define the ray fully
+```
+
+---
+
+---
+
+# 🔷 3. PROJECT INTO SECOND CAMERA
+
+---
+
+## 🔹 Camera model
+
+[
+P_R = K_R [R | T]
+]
+
+---
+
+---
+
+## 🔹 First point (camera center)
+
+[
+P_R (0,0,0,1)^T = K_R T
+]
+
+---
+
+👉 This gives:
+
+```text id="u8k3xn"
+Epipole (e′)
+```
+
+---
+
+---
+
+# 🔷 4. SECOND POINT PROJECTION
+
+---
+
+[
+P_R (K_L^{-1}x, 0)^T = K_R R K_L^{-1} x
+]
+
+---
+
+---
+
+## 🔹 Now we have two points:
+
+* Epipole ( e' = K_R T )
+* Second point ( K_R R K_L^{-1} x )
+
+---
+
+---
+
+# 🔷 5. EPIPOLAR LINE
+
+---
+
+👉 Line through these two points:
+
+[
+l' = e' \times (K_R R K_L^{-1} x)
+]
+
+---
+
+---
+
+# 🔷 6. USING SKEW-SYMMETRIC MATRIX
+
+---
+
+## 🔹 Replace cross product
+
+[
+e' \times y = [e']_\times y
+]
+
+---
+
+---
+
+## 🔹 Therefore
+
+[
+l' = [e']_\times (K_R R K_L^{-1} x)
+]
+
+---
+
+---
+
+# 🔷 7. FACTORING MATRICES
+
+---
+
+👉 Use identity:
+
+[
+M a × M b = M^{-T} (a × b)
+]
+
+---
+
+---
+
+## 🔹 Final simplification
+
+[
+l' = K_R^{-T} [T]_\times R K_L^{-1} x
+]
+
+---
+
+---
+
+# 🔥 FINAL RESULT
+
+---
+
+[
+F = K_R^{-T} [T]_\times R K_L^{-1}
+]
+
+---
+
+---
+
+## 🔹 So:
+
+[
+l' = F x
+]
+
+---
+
+---
+
+# 🔷 8. EPIPOLAR CONSTRAINT
+
+---
+
+👉 Since ( x' ) lies on line ( l' ):
+
+[
+x'^T l' = 0
+]
+
+---
+
+---
+
+## 🔹 Substitute:
+
+[
+x'^T F x = 0
+]
+
+---
+
+---
+
+# 🔥 THIS IS THE FINAL EQUATION
+
+---
+
+# 🔷 9. INTERPRETATION OF F
+
+---
+
+## 🔹 Mapping
+
+---
+
+### Left → Right
+
+```text id="2m9xqp"
+Point → Epipolar line
+```
+
+---
+
+---
+
+### Right → Left
+
+[
+l = F^T x'
+]
+
+---
+
+---
+
+## 🔹 Key Insight
+
+```text id="7k2xpm"
+F does NOT map point to point
+```
+
+---
+
+---
+
+# 🔷 10. EPIPOLE PROPERTIES (VERY IMPORTANT ⚠️)
+
+---
+
+## 🔹 Property 1
+
+[
+F e = 0
+]
+
+---
+
+👉 Epipole in left image is:
+
+```text id="m3z9qp"
+Null vector of F
+```
+
+---
+
+---
+
+## 🔹 Property 2
+
+[
+F^T e' = 0
+]
+
+---
+
+👉 Epipole in right image is:
+
+```text id="q6x2zp"
+Null vector of Fᵀ
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Epipoles lie in:
+
+```text id="y8m1qp"
+Null space of F
+```
+
+---
+
+---
+
+# 🔷 11. WHY THIS IS TRUE
+
+---
+
+👉 All epipolar lines pass through epipole
+
+---
+
+👉 Therefore:
+
+```text id="6k2xzp"
+Epipole lies on every epipolar line
+```
+
+---
+
+👉 So:
+
+[
+e'^T F x = 0 \quad \forall x
+]
+
+---
+
+👉 Implies:
+
+[
+F^T e' = 0
+]
+
+---
+
+---
+
+# 🔷 12. RANK OF FUNDAMENTAL MATRIX
+
+---
+
+## 🔹 Original
+
+* 3×3 matrix → 9 elements
+
+---
+
+---
+
+## 🔹 Constraints
+
+1. Scale ambiguity → −1 DOF
+2. Rank = 2 → −1 DOF
+
+---
+
+---
+
+## 🔹 Final
+
+```text id="r5x8qp"
+7 degrees of freedom
+```
+
+---
+
+---
+
+# 🔷 13. WHY RANK = 2?
+
+---
+
+👉 Because:
+
+```text id="p9x3mq"
+F has a null vector (epipole)
+```
+
+---
+
+---
+
+👉 Therefore:
+
+* One singular value = 0
+
+---
+
+---
+
+# 🔷 14. IMPORTANT SUMMARY
+
+---
+
+| Property    | Meaning            |
+| ----------- | ------------------ |
+| Rank(F) = 2 | One null direction |
+| DOF = 7     | After constraints  |
+| Fe = 0      | Left epipole       |
+| Fᵀe′ = 0    | Right epipole      |
+
+---
+
+---
+
+# 🔷 15. VIEW SYNTHESIS (ADVANCED INSIGHT)
+
+---
+
+## 🔹 Idea
+
+👉 If you know:
+
+* Depth map
+* Camera pose
+
+---
+
+👉 You can:
+
+```text id="z3m8qp"
+Generate new viewpoints
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+👉 Because:
+
+[
+x = K[R|T]X
+]
+
+---
+
+👉 If X known → can reproject anywhere
+
+---
+
+---
+
+## 🔹 Called
+
+```text id="q2x9mp"
+View synthesis / image warping
+```
+
+---
+
+---
+
+# 🔷 16. IMPORTANT INSIGHT
+
+---
+
+👉 Homography works for:
+
+```text id="k4x8qp"
+Planar scenes
+```
+
+---
+
+---
+
+👉 Full 3D requires:
+
+```text id="m8z2qp"
+Depth + camera pose
+```
+
+---
+
+---
+
+# 🔷 17. FINAL PIPELINE
+
+---
+
+```text id="x7m2qp"
+Stereo images
+→ Find F
+→ Epipolar constraint
+→ Correspondence
+→ Triangulation
+→ Depth map
+→ View synthesis (optional)
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Fundamental matrix:
+
+```text id="c9x4qp"
+F = Kᵣ⁻ᵀ [T]× R Kₗ⁻¹
+```
+
+---
+
+---
+
+👉 Constraint:
+
+```text id="v2x7qp"
+x′ᵀ F x = 0
+```
+
+---
+
+---
+
+👉 Epipoles:
+
+```text id="m7x2qp"
+Fe = 0 , Fᵀe′ = 0
+```
+
+---
+
+---
+
+👉 Rank:
+
+```text id="q5x9qp"
+Rank(F) = 2
+```
+
+---
+
+---
+
+👉 Meaning:
+
+```text id="p2x8qp"
+Point → Line mapping
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* One point → ray
+* Ray → plane
+* Plane → line
+
+---
+
+👉 Fundamental matrix:
+
+```text id="t8x3qp"
+Encodes this entire geometry in ONE equation
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="z4x9qp"
+F = algebraic representation of stereo geometry
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Full derivation of F
+* Epipole properties
+* Rank & DOF
+* Mapping behavior
+* View synthesis intuition
+
+---
+
+---
+
+## NEXT
+
+👉 Week 9 Video 6 (Estimating F — 8-point algorithm 🔥🔥)
+👉 OR “combine week 9” when done
+
+Perfect — this is **Week 9 – Video 6** 🔥🔥
+👉 **Special Cases of Epipolar Geometry + Parallel Cameras + Forward Motion + Rectification (VERY IMPORTANT for intuition + exams)**
+
+This lecture gives **deep intuition** about how epipolar geometry behaves in real setups.
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 9 – VIDEO 6 (MASTER NOTES)
+
+---
+
+# 🔷 1. GOAL OF THIS LECTURE
+
+---
+
+👉 Study **special camera configurations** to understand:
+
+```text id="g2x8qp"
+How epipolar geometry behaves in real cases
+```
+
+---
+
+👉 Two key cases:
+
+1. Parallel cameras
+2. Forward motion (converging cameras)
+
+---
+
+---
+
+# 🔷 2. PARALLEL CAMERA CASE 🔥🔥
+
+---
+
+## 🔹 Setup
+
+* Two cameras
+* Optical axes are **parallel**
+* Translation only along **x-axis**
+
+---
+
+## 🔹 Translation vector
+
+[
+T = (T_x, 0, 0)
+]
+
+---
+
+## 🔹 Rotation
+
+[
+R = I
+]
+
+---
+
+---
+
+## 🔹 Interpretation
+
+```text id="q4x8np"
+Pure horizontal shift (baseline)
+```
+
+---
+
+---
+
+# 🔷 3. FUNDAMENTAL MATRIX (SIMPLIFIED)
+
+---
+
+👉 Using simplifications:
+
+* ( K_L = K_R )
+* Ignore scale
+
+---
+
+👉 Final simplified form:
+
+[
+F =
+\begin{bmatrix}
+0 & 0 & 0 \
+0 & 0 & -1 \
+0 & 1 & 0
+\end{bmatrix}
+]
+
+---
+
+---
+
+# 🔷 4. EPIPOLAR LINE COMPUTATION
+
+---
+
+## 🔹 Take point
+
+[
+x = (x, y, 1)
+]
+
+---
+
+---
+
+## 🔹 Compute
+
+[
+l' = F x
+]
+
+---
+
+---
+
+## 🔹 Result
+
+[
+l' = (0,\ -1,\ y)
+]
+
+---
+
+---
+
+## 🔹 Line equation
+
+[
+-y' + y = 0
+]
+
+---
+
+---
+
+## 🔹 Final result
+
+```text id="z7k3xp"
+y' = y
+```
+
+---
+
+---
+
+# 🔥 KEY RESULT
+
+---
+
+👉 Corresponding point must lie:
+
+```text id="m2x9qp"
+On the SAME horizontal line
+```
+
+---
+
+---
+
+# 🔷 5. INTERPRETATION
+
+---
+
+👉 Search becomes:
+
+```text id="p8x4qp"
+1D search along same row
+```
+
+---
+
+---
+
+## 🔹 Practical Meaning
+
+* No vertical search needed
+* Only horizontal disparity
+
+---
+
+---
+
+## 🔹 This is why stereo rigs use this setup
+
+```text id="k3x9qp"
+Simplifies correspondence drastically
+```
+
+---
+
+---
+
+# 🔷 6. EPIPOLE IN PARALLEL CASE
+
+---
+
+## 🔹 Solve
+
+[
+F e = 0
+]
+
+---
+
+---
+
+## 🔹 Result
+
+```text id="v9x2qp"
+Epipole at infinity
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 All epipolar lines are parallel
+
+---
+
+---
+
+# 🔷 7. SUMMARY (PARALLEL CASE)
+
+---
+
+| Property       | Result        |
+| -------------- | ------------- |
+| Epipolar lines | Horizontal    |
+| Search         | 1D (row-wise) |
+| Epipole        | At infinity   |
+| Setup          | Ideal stereo  |
+
+---
+
+---
+
+# 🔷 8. FORWARD TRANSLATION CASE 🔥
+
+---
+
+## 🔹 Setup
+
+👉 Camera moves **forward along Z-axis**
+
+---
+
+---
+
+## 🔹 Translation
+
+[
+T = (0, 0, T_z)
+]
+
+---
+
+---
+
+## 🔹 Rotation
+
+[
+R = I
+]
+
+---
+
+---
+
+# 🔷 9. FUNDAMENTAL MATRIX (SIMPLIFIED)
+
+---
+
+👉 After simplification:
+
+[
+F =
+\begin{bmatrix}
+0 & -1 & 0 \
+1 & 0 & 0 \
+0 & 0 & 0
+\end{bmatrix}
+]
+
+---
+
+---
+
+# 🔷 10. EPIPOLAR LINE
+
+---
+
+## 🔹 Compute
+
+[
+l' = F x
+]
+
+---
+
+---
+
+## 🔹 Result
+
+[
+l' = (-y,\ x,\ 0)
+]
+
+---
+
+---
+
+## 🔹 Line equation
+
+[
+-x' y + x y' = 0
+]
+
+---
+
+---
+
+# 🔷 11. INTERPRETATION
+
+---
+
+👉 Correspondence satisfies:
+
+```text id="x2k9qp"
+x'/x = y'/y
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Points lie along:
+
+```text id="n4x8qp"
+Lines radiating from center
+```
+
+---
+
+---
+
+# 🔥 KEY RESULT
+
+---
+
+👉 Epipolar lines:
+
+```text id="q7x3qp"
+Radial lines passing through image center
+```
+
+---
+
+---
+
+# 🔷 12. EPIPOLE LOCATION
+
+---
+
+## 🔹 Solve
+
+[
+F e = 0
+]
+
+---
+
+---
+
+## 🔹 Result
+
+```text id="m8x1qp"
+Epipole = (0,0,1)
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Epipole at:
+
+```text id="y3x7qp"
+Image center
+```
+
+---
+
+---
+
+# 🔷 13. VISUAL INTUITION
+
+---
+
+👉 When camera moves forward:
+
+* Objects appear to expand outward
+* OR shrink inward
+
+---
+
+---
+
+👉 Known as:
+
+```text id="t6x9qp"
+Zoom effect / radial flow
+```
+
+---
+
+---
+
+# 🔷 14. COMPARISON OF CASES
+
+---
+
+| Case           | Epipolar Lines | Epipole  |
+| -------------- | -------------- | -------- |
+| Parallel       | Horizontal     | Infinity |
+| Forward motion | Radial         | Center   |
+
+---
+
+---
+
+# 🔷 15. CAMERA RECTIFICATION 🔥
+
+---
+
+## 🔹 Problem
+
+👉 Real cameras are not perfectly aligned
+
+---
+
+---
+
+## 🔹 Solution
+
+```text id="c8x4qp"
+Rectification
+```
+
+---
+
+---
+
+## 🔹 Definition
+
+👉 Transform images so that:
+
+```text id="p5x7qp"
+Epipolar lines become horizontal
+```
+
+---
+
+---
+
+## 🔹 How?
+
+👉 Using:
+
+* Rotation
+* Homography
+
+---
+
+---
+
+## 🔹 Important
+
+```text id="z9x2qp"
+No depth needed (pure rotation)
+```
+
+---
+
+---
+
+## 🔹 Result
+
+👉 Convert general stereo → parallel stereo
+
+---
+
+---
+
+# 🔷 16. WHY RECTIFICATION IS IMPORTANT
+
+---
+
+👉 Makes:
+
+```text id="k1x9qp"
+Correspondence search easy
+```
+
+---
+
+---
+
+👉 Used in:
+
+* Real stereo systems
+* Depth estimation pipelines
+
+---
+
+---
+
+# 🔷 17. VIEW SYNTHESIS (RECAP INSIGHT)
+
+---
+
+## 🔹 If depth known
+
+👉 Can map:
+
+```text id="r4x8qp"
+Point → Point (across views)
+```
+
+---
+
+---
+
+## 🔹 Important
+
+👉 This is NOT fundamental matrix
+
+---
+
+---
+
+## 🔹 Why?
+
+```text id="v7x3qp"
+Depth (Z) is explicitly used
+```
+
+---
+
+---
+
+# 🔷 18. KEY INSIGHT
+
+---
+
+👉 Fundamental matrix:
+
+```text id="q2x8qp"
+Point → Line (no depth)
+```
+
+---
+
+---
+
+👉 View synthesis:
+
+```text id="m6x9qp"
+Point → Point (with depth)
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Parallel cameras:
+
+```text id="x5x7qp"
+y' = y → horizontal search
+```
+
+---
+
+---
+
+👉 Forward motion:
+
+```text id="p8x3qp"
+Radial epipolar lines
+```
+
+---
+
+---
+
+👉 Epipole:
+
+```text id="z2x9qp"
+Null space of F
+```
+
+---
+
+---
+
+👉 Rectification:
+
+```text id="k7x4qp"
+Convert to parallel case
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="v4x8qp"
+Geometry determines search direction
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Geometry changes → search direction changes
+
+---
+
+👉 Parallel motion:
+
+```text id="m9x2qp"
+Straight horizontal search
+```
+
+---
+
+---
+
+👉 Forward motion:
+
+```text id="r2x7qp"
+Search along rays
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="z8x3qp"
+Epipolar geometry tells WHERE to search
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Special cases of F
+* Parallel vs forward motion
+* Epipole behavior
+* Rectification
+* Real-world implications
+
+---
+
+---
+
+## NEXT
+
+👉 Week 9 Video 7 (Depth from disparity 🔥🔥 FINAL STEP)
+Perfect — this is **Week 9 – Video 7 (ACTUAL FINAL LECTURE CONTINUATION)** 🔥🔥
+👉 **8-Point Algorithm (FULL) + Rank Enforcement + Depth Refinement + Calibration Insight ⚠️**
+
+This lecture is **VERY IMPORTANT** because it shows how everything is actually computed in practice.
+
+I’ve converted your transcript into a **FULL MASTER NOTE (deep, structured, exam-ready, no compression)**.
+
+Source:
+👉 
+
+---
+
+# 🧾 WEEK 9 – VIDEO 7 (FINAL MASTER NOTES)
+
+---
+
+# 🔷 1. IMPORTANT CLARIFICATION (DEPTH MAP CONCEPT)
+
+---
+
+## 🔹 Question
+
+👉 If we know depth map from left image:
+
+```text id="xk2mqp"
+Can we directly use same depth map for right image?
+```
+
+---
+
+## 🔹 Answer ❌
+
+👉 **NO**
+
+---
+
+## 🔹 Why?
+
+```text id="p7x9qp"
+Depth (Z) is same, but pixel locations are different
+```
+
+---
+
+---
+
+## 🔹 Key Insight
+
+* Depth = same physical property
+* But:
+
+```text id="m3x8qp"
+Projection changes across cameras
+```
+
+---
+
+👉 So:
+
+* You must **warp depth map**
+* Cannot reuse directly
+
+---
+
+---
+
+# 🔷 2. FUNDAMENTAL MATRIX ESTIMATION
+
+---
+
+## 🔹 Given
+
+👉 Correspondences:
+
+[
+x \leftrightarrow x'
+]
+
+---
+
+---
+
+## 🔹 Constraint
+
+[
+x'^T F x = 0
+]
+
+---
+
+---
+
+## 🔹 Expand equation
+
+👉 Each correspondence gives:
+
+```text id="z8x4qp"
+1 linear equation in F
+```
+
+---
+
+---
+
+## 🔹 Unknowns
+
+* F → 3×3 matrix → 9 elements
+* But:
+
+```text id="k9x2qp"
+Only 7 DOF (scale + rank constraint)
+```
+
+---
+
+---
+
+# 🔷 3. MATRIX FORMULATION
+
+---
+
+## 🔹 Build equation
+
+[
+A f = 0
+]
+
+---
+
+---
+
+## 🔹 Where
+
+* ( f ) = flattened F (9×1)
+* A = data matrix from correspondences
+
+---
+
+---
+
+## 🔹 One row of A
+
+From one correspondence:
+
+```text
+[x'x, x'y, x', y'x, y'y, y', x, y, 1]
+```
+
+---
+
+---
+
+# 🔷 4. 8-POINT ALGORITHM 🔥🔥
+
+---
+
+## 🔹 Why 8 points?
+
+```text id="q2x9qp"
+Need ≥ 8 equations to solve for F
+```
+
+---
+
+---
+
+## 🔹 Steps
+
+---
+
+### Step 1
+
+👉 Collect ≥ 8 correspondences
+
+---
+
+---
+
+### Step 2
+
+👉 Build matrix A (size m × 9)
+
+---
+
+---
+
+### Step 3
+
+👉 Solve:
+
+[
+A f = 0
+]
+
+---
+
+---
+
+### Step 4
+
+👉 Use SVD:
+
+```text id="p4x7qp"
+f = null space of A
+```
+
+---
+
+---
+
+### Step 5
+
+👉 Reshape f → 3×3 matrix F
+
+---
+
+---
+
+# 🔷 5. PROBLEM: RANK CONSTRAINT ⚠️
+
+---
+
+## 🔹 Issue
+
+👉 F obtained may NOT satisfy:
+
+```text id="v2x8qp"
+Rank(F) = 2
+```
+
+---
+
+---
+
+# 🔷 6. FIXING RANK USING SVD 🔥
+
+---
+
+## 🔹 Step 1
+
+👉 Decompose:
+
+[
+F = U \Sigma V^T
+]
+
+---
+
+---
+
+## 🔹 Step 2
+
+👉 Modify Σ:
+
+```text id="m7x2qp"
+Set smallest singular value = 0
+```
+
+---
+
+---
+
+## 🔹 Step 3
+
+👉 Reconstruct:
+
+[
+F_{hat} = U \Sigma' V^T
+]
+
+---
+
+---
+
+## 🔹 Result
+
+```text id="x5x9qp"
+Best rank-2 approximation of F
+```
+
+---
+
+---
+
+## 🔹 Important Theory
+
+👉 This minimizes:
+
+```text id="z3x8qp"
+Frobenius norm error
+```
+
+---
+
+---
+
+# 🔷 7. FINAL FUNDAMENTAL MATRIX
+
+---
+
+👉 After rank enforcement:
+
+```text id="k8x2qp"
+F_hat = final usable matrix
+```
+
+---
+
+---
+
+# 🔷 8. DEPTH COMPUTATION (REVISITED)
+
+---
+
+## 🔹 Setup
+
+* Parallel cameras
+* Baseline = ( B )
+* Focal length = ( f )
+
+---
+
+---
+
+## 🔹 Projection
+
+Left:
+
+[
+x = \frac{fX}{Z}
+]
+
+Right:
+
+[
+x' = \frac{f(X + B)}{Z}
+]
+
+---
+
+---
+
+## 🔹 Disparity
+
+[
+d = x' - x
+]
+
+---
+
+---
+
+## 🔹 Final
+
+[
+d = \frac{fB}{Z}
+]
+
+---
+
+---
+
+## 🔹 Depth
+
+[
+Z = \frac{fB}{d}
+]
+
+---
+
+---
+
+# 🔷 9. IMPORTANT INSIGHT (REPEATED BUT CRITICAL)
+
+---
+
+## 🔹 Relationship
+
+```text id="t6x9qp"
+Depth ∝ 1 / disparity
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+* Small disparity → far
+* Large disparity → near
+
+---
+
+---
+
+# 🔷 10. CAMERA CALIBRATION (VERY IMPORTANT)
+
+---
+
+## 🔹 What is calibration?
+
+👉 Estimating:
+
+```text id="y2x7qp"
+Intrinsic parameters (K)
+```
+
+---
+
+---
+
+## 🔹 Why needed?
+
+👉 To compute:
+
+* Accurate depth
+* Correct geometry
+
+---
+
+---
+
+## 🔹 Includes
+
+* Focal length
+* Principal point
+* Distortion parameters
+
+---
+
+---
+
+## 🔹 Example distortion
+
+* Fisheye effect
+
+---
+
+---
+
+## 🔹 Practical tools
+
+* OpenCV calibration
+
+---
+
+---
+
+# 🔷 11. FULL REAL-WORLD PIPELINE
+
+---
+
+```text id="w7x3qp"
+1. Camera calibration
+2. Capture stereo images
+3. Feature matching (SIFT/SURF)
+4. Estimate F (8-point + SVD)
+5. Rectification
+6. Correspondence (dense matching)
+7. Disparity computation
+8. Depth computation (Z = fB/d)
+9. Generate depth map
+```
+
+---
+
+---
+
+# 🔷 12. ADVANCED NOTE (IMPORTANT)
+
+---
+
+## 🔹 Correspondence is complex
+
+---
+
+👉 Methods include:
+
+* Patch matching
+* Optimization
+* Smoothness constraints
+
+---
+
+---
+
+## 🔹 Reason
+
+```text id="r4x8qp"
+Depth should be locally smooth
+```
+
+---
+
+---
+
+# 🔷 13. KEY FINAL INSIGHT
+
+---
+
+👉 Everything depends on:
+
+```text id="m9x2qp"
+Accurate correspondences
+```
+
+---
+
+---
+
+👉 Because:
+
+```text id="z8x3qp"
+Bad matches → wrong F → wrong depth
+```
+
+---
+
+---
+
+# 🔷 14. FINAL UNDERSTANDING
+
+---
+
+👉 You now connect:
+
+```text id="q7x2qp"
+Feature matching → Epipolar geometry → F → Disparity → Depth
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Fundamental equation:
+
+```text id="x2x9qp"
+x′ᵀ F x = 0
+```
+
+---
+
+---
+
+👉 8-point algorithm:
+
+```text id="p8x4qp"
+Solve Af = 0 using SVD
+```
+
+---
+
+---
+
+👉 Rank constraint:
+
+```text id="k3x7qp"
+Set smallest singular value = 0
+```
+
+---
+
+---
+
+👉 Depth:
+
+```text id="v5x2qp"
+Z = fB / d
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="m2x8qp"
+Geometry + matching → 3D reconstruction
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION (WEEK 9 COMPLETE)
+
+---
+
+* Images → points
+* Points → correspondences
+* Correspondences → geometry
+* Geometry → disparity
+* Disparity → depth
+
+---
+
+---
+
+👉 Entire Week 9 in ONE LINE:
+
+```text id="z4x9qp"
+Match → Constrain → Solve → Measure → Reconstruct 3D
+```
+
+---
+
+---
+
+# 🚀 FINAL STATUS
+
+## ✅ WEEK 9 = FULLY COMPLETED
+
+---
+
+You now fully understand:
+
+* Epipolar geometry
+* Fundamental matrix (derivation + estimation)
+* 8-point algorithm
+* Rank enforcement
+* Disparity → Depth
+* Full stereo pipeline
+
+---

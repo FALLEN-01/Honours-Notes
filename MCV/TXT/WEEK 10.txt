@@ -1,0 +1,4656 @@
+Perfect — this is **Week 10 – Video 1** 🔥🔥
+👉 **Structure from Motion (SFM) – Introduction + Multi-view Geometry + Motivation (VERY IMPORTANT START)**
+
+I’ve converted your transcript into a **clean MASTER NOTE (structured + exam-ready)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 10 – VIDEO 1 (MASTER NOTES)
+
+---
+
+# 🔷 1. WHAT IS STRUCTURE FROM MOTION (SFM)? 🔥
+
+---
+
+## 🔹 Definition
+
+```text
+Structure = 3D scene  
+Motion = Camera motion
+```
+
+---
+
+👉 So:
+
+```text
+Structure from Motion = Recover 3D + camera motion from images
+```
+
+---
+
+---
+
+## 🔹 Key Idea
+
+👉 Unlike stereo:
+
+* Stereo → camera setup known
+* SFM → camera motion UNKNOWN
+
+---
+
+```text
+We estimate BOTH:
+1. 3D structure
+2. Camera poses
+```
+
+---
+
+---
+
+# 🔷 2. HOW SFM DIFFERS FROM STEREO
+
+---
+
+## 🔹 Stereo (Week 9)
+
+* 2 cameras
+* Known baseline
+* Known geometry
+
+```text
+Depth = directly computed
+```
+
+---
+
+---
+
+## 🔹 SFM
+
+* 1 camera moving OR many images
+* Unknown positions
+* Unknown rotations
+
+```text
+More realistic, but harder
+```
+
+---
+
+---
+
+# 🔷 3. REAL-WORLD SCENARIO
+
+---
+
+👉 Example:
+
+* Take phone
+* Walk around an object (e.g., fort/building)
+* Capture multiple images
+
+---
+
+```text
+You get N views of the same scene
+```
+
+---
+
+---
+
+## 🔹 Setup
+
+* Camera positions:
+  ( P_1, P_2, P_3, ..., P_n )
+
+---
+
+```text
+Each position = different pose
+```
+
+---
+
+---
+
+## 🔹 Important
+
+```text
+Camera motion is NOT known
+```
+
+---
+
+---
+
+# 🔷 4. MULTI-VIEW GEOMETRY
+
+---
+
+## 🔹 Definition
+
+```text
+Using ≥ 3 images to reconstruct scene
+```
+
+---
+
+👉 Condition:
+
+```text
+Number of views ≥ 3
+```
+
+---
+
+---
+
+## 🔹 Special Case
+
+* 2 views → 2-view SFM
+* ≥ 3 views → Multi-view geometry
+
+---
+
+---
+
+# 🔷 5. CORE PROBLEM IN SFM
+
+---
+
+👉 Given:
+
+* Multiple images
+
+---
+
+👉 Unknown:
+
+```text
+1. Camera poses (R, T)
+2. 3D points
+```
+
+---
+
+---
+
+## 🔹 Key Insight
+
+```text
+Joint estimation problem
+```
+
+---
+
+👉 Must solve:
+
+```text
+Structure + Motion together
+```
+
+---
+
+---
+
+# 🔷 6. PIPELINE (HIGH LEVEL)
+
+---
+
+```text
+1. Estimate camera poses
+2. Reconstruct 3D points
+3. Dense reconstruction
+```
+
+---
+
+---
+
+# 🔷 7. WHY MULTIPLE VIEWS HELP 🔥
+
+---
+
+## 🔹 1. Robustness to Noise
+
+```text
+More views → better accuracy
+```
+
+---
+
+---
+
+## 🔹 2. Verification
+
+```text
+Extra views validate matches
+```
+
+---
+
+---
+
+## 🔹 3. Full 3D Reconstruction
+
+---
+
+👉 Each view gives:
+
+```text
+One depth map (view-dependent)
+```
+
+---
+
+👉 Combine:
+
+```text
+Multiple depth maps → full 3D
+```
+
+---
+
+---
+
+## 🔹 Output
+
+```text
+3D Point Cloud
+```
+
+---
+
+---
+
+# 🔷 8. DEPTH MAP INSIGHT
+
+---
+
+## 🔹 Important
+
+```text
+Depth is view-dependent
+```
+
+---
+
+👉 Meaning:
+
+* Different cameras → different depth maps
+
+---
+
+---
+
+## 🔹 Solution
+
+```text
+Fuse multiple depth maps
+```
+
+---
+
+👉 Result:
+
+```text
+Complete 3D structure
+```
+
+---
+
+---
+
+# 🔷 9. 3D POINT CLOUD
+
+---
+
+## 🔹 Definition
+
+```text
+Set of 3D points representing scene
+```
+
+---
+
+---
+
+## 🔹 Properties
+
+* Can rotate/view from any angle
+* Used in reconstruction
+
+---
+
+---
+
+## 🔹 Example
+
+```text
+PLY files / 3D models
+```
+
+---
+
+---
+
+# 🔷 10. FIELD OF VIEW PROBLEM
+
+---
+
+## 🔹 Single view limitation
+
+```text
+Cannot see hidden regions
+```
+
+---
+
+---
+
+## 🔹 Multi-view advantage
+
+```text
+Different views → more coverage
+```
+
+---
+
+---
+
+## 🔹 Key Idea
+
+```text
+Overlap between views helps reconstruction
+```
+
+---
+
+---
+
+# 🔷 11. OCCLUSION HANDLING
+
+---
+
+## 🔹 Problem
+
+* Some points hidden in one view
+
+---
+
+## 🔹 Solution
+
+```text
+Visible in another view
+```
+
+---
+
+---
+
+## 🔹 Result
+
+```text
+Better visibility + reconstruction
+```
+
+---
+
+---
+
+# 🔷 12. CHALLENGE IN SFM ⚠️
+
+---
+
+## 🔹 Major issue
+
+```text
+Camera motion unknown
+```
+
+---
+
+---
+
+## 🔹 Why difficult?
+
+* No fixed baseline
+* Arbitrary movement
+* Rotation + translation
+
+---
+
+---
+
+## 🔹 Nature
+
+```text
+Unstructured capture
+```
+
+---
+
+---
+
+# 🔷 13. TYPES OF SFM
+
+---
+
+## 🔹 1. 2-VIEW SFM
+
+* Simplest case
+* Only 2 images
+* Unknown pose
+
+---
+
+---
+
+## 🔹 2. MULTI-VIEW SFM
+
+* Many images
+* More accurate
+* More complex
+
+---
+
+---
+
+# 🔷 14. KEY INSIGHT
+
+---
+
+```text
+More views → better reconstruction
+```
+
+---
+
+---
+
+# 🔷 15. FINAL UNDERSTANDING
+
+---
+
+👉 SFM solves:
+
+```text
+Images → (Unknown motion + Unknown structure) → 3D
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 SFM:
+
+```text
+Estimate 3D + camera motion
+```
+
+---
+
+---
+
+👉 Difference from stereo:
+
+```text
+Stereo → known motion  
+SFM → unknown motion
+```
+
+---
+
+---
+
+👉 Multi-view:
+
+```text
+≥ 3 images
+```
+
+---
+
+---
+
+👉 Output:
+
+```text
+3D point cloud
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text
+Fuse multiple depth maps
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Stereo = controlled setup
+* SFM = real-world scenario
+
+---
+
+```text
+Move camera → capture views → reconstruct 3D
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text
+Unknown motion + multiple views → recover structure
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* What SFM is
+* Difference from stereo
+* Multi-view geometry
+* Why multiple views help
+* Real-world motivation
+
+---
+
+---
+
+## NEXT
+
+👉 Week 10 Video 2 (2-View SFM + Essential Matrix 🔥🔥)
+
+Perfect — this is **Week 10 – Video 2** 🔥🔥
+👉 **Essential Matrix + Pose Recovery (R, T) + Ambiguity + Chirality (VERY IMPORTANT ⚠️)**
+
+This is a **core lecture** — it tells you how to go from **F → E → (R, T)**, which is the heart of SFM.
+
+I’ve converted your transcript into a **clean MASTER NOTE (structured, exam-ready, no compression)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 10 – VIDEO 2 (MASTER NOTES)
+
+---
+
+# 🔷 1. STARTING POINT
+
+---
+
+👉 Assume:
+
+```text id="k2x8fm"
+Fundamental Matrix (F) is already known
+```
+
+---
+
+## 🔹 How do we get F?
+
+* Using **8-point algorithm**
+* From feature correspondences
+
+---
+
+---
+
+# 🔷 2. ESSENTIAL MATRIX (E) 🔥
+
+---
+
+## 🔹 Definition
+
+[
+E = [T]_\times R
+]
+
+---
+
+👉 Where:
+
+* ( T ) → translation
+* ( R ) → rotation
+
+---
+
+---
+
+## 🔹 Relation with F
+
+[
+E = K_R^T F K_L
+]
+
+---
+
+👉 Requires:
+
+```text id="c4x8qp"
+Camera intrinsics (K) known
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text id="z3x9qp"
+E = calibrated version of F
+```
+
+---
+
+---
+
+# 🔷 3. KEY DIFFERENCE: F vs E
+
+---
+
+| Matrix | Requires Calibration? |
+| ------ | --------------------- |
+| F      | ❌ No                  |
+| E      | ✅ Yes                 |
+
+---
+
+---
+
+# 🔷 4. PROPERTIES OF ESSENTIAL MATRIX 🔥
+
+---
+
+## 🔹 Special Constraint
+
+```text id="x8x2qp"
+Two singular values equal, third = 0
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+👉 Because:
+
+* ( [T]_\times ) → skew symmetric
+* ( R ) → rotation
+
+---
+
+---
+
+## 🔹 Important
+
+```text id="p9x4qp"
+E has more constraints than F
+```
+
+---
+
+---
+
+# 🔷 5. CORRECTING E (VERY IMPORTANT)
+
+---
+
+## 🔹 Step 1
+
+Compute:
+
+[
+E' = K_R^T F K_L
+]
+
+---
+
+---
+
+## 🔹 Step 2 (SVD)
+
+[
+E' = U \Sigma V^T
+]
+
+---
+
+---
+
+## 🔹 Step 3 (Fix Σ)
+
+```text id="k2x7qp"
+Make singular values equal
+```
+
+---
+
+---
+
+## 🔹 Final
+
+[
+E = U
+\begin{bmatrix}
+\sigma & 0 & 0 \
+0 & \sigma & 0 \
+0 & 0 & 0
+\end{bmatrix}
+V^T
+]
+
+---
+
+---
+
+# 🔷 6. BIG PROBLEM: RECOVER (R, T)
+
+---
+
+👉 We have:
+
+```text id="v7x9qp"
+E = [T]× R
+```
+
+---
+
+👉 Need:
+
+```text id="m2x4qp"
+Find R and T
+```
+
+---
+
+---
+
+# 🔷 7. SCALE AMBIGUITY ⚠️
+
+---
+
+## 🔹 Important concept
+
+```text id="z6x3qp"
+Translation is NOT absolute
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+👉 Because:
+
+* Same disparity can come from:
+
+  * Large motion + far object
+  * Small motion + near object
+
+---
+
+---
+
+## 🔹 Result
+
+```text id="p5x8qp"
+Depth recovered only up to scale
+```
+
+---
+
+---
+
+# 🔷 8. KEY INSIGHT
+
+---
+
+👉 Even with calibration:
+
+```text id="k8x2qp"
+Absolute depth is NOT known
+```
+
+---
+
+---
+
+# 🔷 9. DECOMPOSING E 🔥
+
+---
+
+## 🔹 SVD form
+
+[
+E = U
+\begin{bmatrix}
+1 & 0 & 0 \
+0 & 1 & 0 \
+0 & 0 & 0
+\end{bmatrix}
+V^T
+]
+
+---
+
+---
+
+## 🔹 Define matrices
+
+---
+
+### Z (Skew-symmetric)
+
+[
+Z =
+\begin{bmatrix}
+0 & 1 & 0 \
+-1 & 0 & 0 \
+0 & 0 & 0
+\end{bmatrix}
+]
+
+---
+
+---
+
+### W (Rotation)
+
+[
+W =
+\begin{bmatrix}
+0 & -1 & 0 \
+1 & 0 & 0 \
+0 & 0 & 1
+\end{bmatrix}
+]
+
+---
+
+---
+
+# 🔷 10. POSSIBLE SOLUTIONS
+
+---
+
+👉 From decomposition:
+
+```text id="y7x3qp"
+We get multiple (R, T) pairs
+```
+
+---
+
+---
+
+## 🔹 Translation
+
+```text id="p3x9qp"
+T = ± U₃ (third column of U)
+```
+
+---
+
+---
+
+## 🔹 Rotation
+
+Two options:
+
+```text id="m8x2qp"
+R = U W Vᵀ  
+R = U Wᵀ Vᵀ
+```
+
+---
+
+---
+
+# 🔥 TOTAL SOLUTIONS
+
+---
+
+```text id="z9x4qp"
+4 possible (R, T) combinations
+```
+
+---
+
+---
+
+# 🔷 11. WHY 4 SOLUTIONS?
+
+---
+
+👉 Because:
+
+* ± sign in translation
+* 2 rotation choices
+
+---
+
+---
+
+# 🔷 12. WHICH ONE IS CORRECT? ⚠️
+
+---
+
+👉 Use:
+
+```text id="k4x7qp"
+Chirality condition
+```
+
+---
+
+---
+
+# 🔷 13. CHIRALITY CONDITION 🔥
+
+---
+
+## 🔹 Idea
+
+```text id="x2x8qp"
+Points must lie in FRONT of camera
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Depth ( Z > 0 )
+
+---
+
+---
+
+## 🔹 Procedure
+
+1. Try all 4 solutions
+2. Triangulate 3D points
+3. Check depth
+
+---
+
+---
+
+## 🔹 Select
+
+```text id="p7x3qp"
+Solution where points have positive depth
+```
+
+---
+
+---
+
+## 🔹 Practical case
+
+```text id="m6x9qp"
+Pick solution with maximum valid points
+```
+
+---
+
+---
+
+# 🔷 14. IMPORTANT INSIGHT
+
+---
+
+👉 Some points may fail due to noise
+
+---
+
+👉 So:
+
+```text id="z3x8qp"
+Choose best among 4 solutions
+```
+
+---
+
+---
+
+# 🔷 15. FINAL OUTPUT
+
+---
+
+👉 After chirality:
+
+```text id="k9x2qp"
+Unique (R, T) solution
+```
+
+---
+
+---
+
+# 🔷 16. WHY WE NEED (R, T)
+
+---
+
+👉 To build camera matrix:
+
+[
+P = K [R | T]
+]
+
+---
+
+---
+
+## 🔹 Then:
+
+```text id="v2x7qp"
+We can triangulate 3D points
+```
+
+---
+
+---
+
+# 🔷 17. FULL PIPELINE (2-VIEW SFM)
+
+---
+
+```text id="x7x3qp"
+1. Detect correspondences  
+2. Estimate F  
+3. Compute E  
+4. Decompose E → (R, T)  
+5. Apply chirality check  
+6. Get correct pose  
+7. Triangulate points
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Essential matrix:
+
+```text id="c2x8qp"
+E = [T]× R
+```
+
+---
+
+---
+
+👉 Relation:
+
+```text id="p9x4qp"
+E = Kᵀ F K
+```
+
+---
+
+---
+
+👉 Translation:
+
+```text id="m3x7qp"
+T = ± U₃
+```
+
+---
+
+---
+
+👉 Solutions:
+
+```text id="z8x2qp"
+4 possible (R, T)
+```
+
+---
+
+---
+
+👉 Selection:
+
+```text id="k5x9qp"
+Chirality → positive depth
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="v8x3qp"
+Recover pose from E
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* F → geometry
+* E → calibrated geometry
+* E → gives motion
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="r2x8qp"
+E contains hidden R and T → must be extracted
+```
+
+---
+
+---
+
+👉 Critical insight:
+
+```text id="m7x4qp"
+Reconstruction is only up to scale
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Essential matrix
+* F → E conversion
+* SVD correction
+* Pose extraction
+* 4-solution ambiguity
+* Chirality constraint
+
+---
+
+---
+
+## NEXT
+
+👉 Week 10 Video 3 (Triangulation in SFM 🔥🔥)
+
+Perfect — this is **Week 10 – Video 3** 🔥🔥
+👉 **Triangulation in SFM (Algebraic Method) + Solving for 3D Point + Using SVD (VERY IMPORTANT ⚠️)**
+
+This lecture connects everything:
+👉 You now have **(R, T)** → now you compute **3D points**
+
+I’ve converted your transcript into a **clean MASTER NOTE (structured + exam-ready)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 10 – VIDEO 3 (MASTER NOTES)
+
+---
+
+# 🔷 1. GOAL OF THIS LECTURE
+
+---
+
+👉 Given:
+
+* Camera matrices ( P, P' )
+* Corresponding points ( x, x' )
+
+---
+
+👉 Find:
+
+```text id="x7f2qp"
+3D point X (triangulation)
+```
+
+---
+
+---
+
+# 🔷 2. IMPORTANT CLARIFICATION ⚠️
+
+---
+
+```text id="m3x9qp"
+This is NOT dense depth estimation
+```
+
+---
+
+👉 This is used for:
+
+```text id="p8x4qp"
+Estimating camera pose (R, T)
+```
+
+---
+
+👉 Only **sparse correspondences** used
+
+---
+
+---
+
+# 🔷 3. CORE IDEA OF TRIANGULATION
+
+---
+
+## 🔹 Key Property
+
+```text id="z2x7qp"
+Two vectors in same direction → cross product = 0
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Back-projected ray from image point:
+
+[
+x \sim P X
+]
+
+---
+
+👉 So:
+
+```text id="k5x8qp"
+x × (P X) = 0
+```
+
+---
+
+---
+
+# 🔷 4. EQUATION FOR ONE CAMERA
+
+---
+
+## 🔹 Form
+
+[
+\tilde{x} \times (P \tilde{X}) = 0
+]
+
+---
+
+---
+
+## 🔹 Dimensions
+
+* ( P ) → 3×4
+* ( X ) → 4×1
+* Result → 3 equations
+
+---
+
+---
+
+# 🔷 5. FOR TWO CAMERAS
+
+---
+
+## 🔹 Left camera
+
+[
+\tilde{x} \times (P \tilde{X}) = 0
+]
+
+---
+
+## 🔹 Right camera
+
+[
+\tilde{x}' \times (P' \tilde{X}) = 0
+]
+
+---
+
+---
+
+# 🔷 6. IMPORTANT OBSERVATION ⚠️
+
+---
+
+👉 Each gives 3 equations
+
+---
+
+👉 But:
+
+```text id="v4x8qp"
+Only 2 are linearly independent
+```
+
+---
+
+---
+
+## 🔹 Therefore
+
+```text id="q2x9qp"
+Total = 4 independent equations
+```
+
+---
+
+---
+
+# 🔷 7. EXPANDING EQUATIONS
+
+---
+
+## 🔹 Let:
+
+[
+P =
+\begin{bmatrix}
+p_1^T \
+p_2^T \
+p_3^T
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 From cross product
+
+We get:
+
+[
+y(p_3^T X) - (p_2^T X) = 0
+]
+
+[
+(p_1^T X) - x(p_3^T X) = 0
+]
+
+---
+
+---
+
+## 🔹 Similarly for second camera
+
+[
+y'(p_3'^T X) - (p_2'^T X) = 0
+]
+
+[
+(p_1'^T X) - x'(p_3'^T X) = 0
+]
+
+---
+
+---
+
+# 🔷 8. FINAL LINEAR SYSTEM
+
+---
+
+👉 Combine into:
+
+[
+A X = 0
+]
+
+---
+
+---
+
+## 🔹 Where A is:
+
+```text id="n6x2qp"
+4 × 4 matrix (from correspondences)
+```
+
+---
+
+---
+
+# 🔷 9. SOLVING USING SVD 🔥
+
+---
+
+## 🔹 Step
+
+👉 Solve:
+
+[
+A X = 0
+]
+
+---
+
+---
+
+## 🔹 Method
+
+```text id="k3x7qp"
+Use SVD
+```
+
+---
+
+---
+
+## 🔹 Solution
+
+```text id="m9x2qp"
+X = eigenvector with smallest singular value
+```
+
+---
+
+---
+
+## 🔹 Normalize
+
+[
+(X, Y, Z, W) → (X/W, Y/W, Z/W)
+]
+
+---
+
+---
+
+# 🔷 10. RESULT
+
+---
+
+👉 You get:
+
+```text id="z8x4qp"
+3D point in space
+```
+
+---
+
+---
+
+# 🔷 11. USING TRIANGULATION FOR POSE SELECTION
+
+---
+
+## 🔹 Recall
+
+👉 From previous lecture:
+
+```text id="p7x3qp"
+4 possible (R, T)
+```
+
+---
+
+---
+
+## 🔹 Strategy
+
+1. Try each configuration
+2. Triangulate points
+3. Check depth
+
+---
+
+---
+
+## 🔹 Condition
+
+```text id="x2x8qp"
+Z > 0 (point in front of camera)
+```
+
+---
+
+---
+
+## 🔹 Select
+
+```text id="k4x7qp"
+Configuration with max valid points
+```
+
+---
+
+---
+
+# 🔷 12. IMPORTANT INSIGHT
+
+---
+
+👉 Only few correspondences needed
+
+---
+
+```text id="v8x3qp"
+Sparse triangulation → pose estimation
+```
+
+---
+
+---
+
+# 🔷 13. WHAT HAPPENS NEXT
+
+---
+
+👉 After pose estimation:
+
+```text id="m7x4qp"
+Perform dense reconstruction
+```
+
+---
+
+---
+
+## 🔹 Methods
+
+* Plane sweep stereo
+* Multi-view reconstruction
+
+---
+
+---
+
+# 🔷 14. KEY POINT
+
+---
+
+```text id="r2x8qp"
+Triangulation here is NOT final goal
+```
+
+---
+
+👉 It is used for:
+
+```text id="c2x9qp"
+Choosing correct camera pose
+```
+
+---
+
+---
+
+# 🔷 15. FINAL PIPELINE UPDATE
+
+---
+
+```text id="z5x3qp"
+1. Estimate F  
+2. Compute E  
+3. Decompose → 4 poses  
+4. Triangulate (sparse)  
+5. Apply chirality  
+6. Get correct pose  
+7. Dense reconstruction later
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Triangulation equation:
+
+```text id="x8x2qp"
+x × (P X) = 0
+```
+
+---
+
+---
+
+👉 Linear system:
+
+```text id="p9x4qp"
+A X = 0
+```
+
+---
+
+---
+
+👉 Solve:
+
+```text id="m3x7qp"
+SVD → smallest singular vector
+```
+
+---
+
+---
+
+👉 Use:
+
+```text id="z8x2qp"
+Check Z > 0 for pose selection
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Image point → ray
+* Two rays → intersect → 3D
+
+---
+
+---
+
+👉 Algebra replaces geometry:
+
+```text id="k5x9qp"
+Cross product → linear equations → solve via SVD
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="v8x3qp"
+Triangulation converts correspondences into 3D
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Algebraic triangulation
+* Linear system formulation
+* SVD solution
+* Role in pose estimation
+
+---
+
+---
+
+## NEXT
+
+👉 Week 10 Video 4 (Uncalibrated SFM / Projective ambiguity 🔥🔥)
+Perfect — this is **Week 10 – Video 4** 🔥🔥
+👉 **Uncalibrated SFM + Projection Matrix from F + Structural Ambiguity (VERY IMPORTANT THEORY ⚠️)**
+
+This lecture is **concept-heavy and exam favorite** — especially **ambiguities in reconstruction**.
+
+I’ve converted your transcript into a **clean MASTER NOTE (structured + exam-ready)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 10 – VIDEO 4 (MASTER NOTES)
+
+---
+
+# 🔷 1. RECAP (WHERE WE ARE)
+
+---
+
+👉 So far (2-view SFM):
+
+```text
+F → E → (R, T) → Triangulation → 3D points
+```
+
+---
+
+👉 Assumption earlier:
+
+```text id="k2x8qp"
+Camera intrinsics (K) are known
+```
+
+---
+
+👉 Now we remove that assumption ⚠️
+
+---
+
+# 🔷 2. NEW PROBLEM
+
+---
+
+👉 What if:
+
+```text id="m3x9qp"
+Camera intrinsics are UNKNOWN?
+```
+
+---
+
+👉 Then:
+
+* Cannot compute Essential Matrix
+* Cannot directly get (R, T)
+
+---
+
+---
+
+# 🔷 3. KEY IDEA
+
+---
+
+👉 We only have:
+
+```text id="p8x4qp"
+Fundamental Matrix (F)
+```
+
+---
+
+👉 So we must:
+
+```text id="z2x7qp"
+Recover projection matrices from F
+```
+
+---
+
+---
+
+# 🔷 4. PROJECTION MATRICES (UNCALIBRATED CASE)
+
+---
+
+## 🔹 Choose (without loss of generality)
+
+[
+P_L = [I ;|; 0]
+]
+
+---
+
+---
+
+## 🔹 Right camera
+
+[
+P_R = [A ;|; B]
+]
+
+---
+
+👉 Where:
+
+* ( A ) → 3×3
+* ( B ) → 3×1
+
+---
+
+---
+
+## 🔹 Important
+
+```text id="k5x8qp"
+A and B absorb both intrinsic + extrinsic parameters
+```
+
+---
+
+---
+
+# 🔷 5. CONSTRUCTING ( P_R ) FROM F 🔥
+
+---
+
+## 🔹 One valid choice
+
+[
+P_R = \left[ [e']_\times F ;|; e' \right]
+]
+
+---
+
+👉 Where:
+
+* ( e' ) → epipole in right image
+
+---
+
+---
+
+## 🔹 Why this works
+
+```text id="v4x8qp"
+Satisfies epipolar constraint: x'ᵀ F x = 0
+```
+
+---
+
+---
+
+## 🔹 Important
+
+```text id="q2x9qp"
+This is NOT unique
+```
+
+---
+
+---
+
+# 🔷 6. GENERAL FORM ⚠️
+
+---
+
+[
+P_R = \left[ [e']_\times F + e' v^T ;|; \lambda e' \right]
+]
+
+---
+
+👉 Where:
+
+* ( v ) → arbitrary vector
+* ( \lambda ) → scalar
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text id="n6x2qp"
+Multiple valid projection matrices exist
+```
+
+---
+
+---
+
+# 🔷 7. KEY CONSEQUENCE
+
+---
+
+👉 Because intrinsics unknown:
+
+```text id="k3x7qp"
+Solution is NOT unique
+```
+
+---
+
+---
+
+# 🔷 8. STRUCTURAL AMBIGUITY 🔥🔥
+
+---
+
+## 🔹 Definition
+
+```text id="m9x2qp"
+Reconstructed 3D scene is NOT unique
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+👉 Because:
+
+```text id="z8x4qp"
+Different 3D structures produce same images
+```
+
+---
+
+---
+
+# 🔷 9. CALIBRATED CASE (IMPORTANT)
+
+---
+
+## 🔹 Even with intrinsics known
+
+👉 There is still ambiguity:
+
+```text id="p7x3qp"
+Similarity ambiguity
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Structure can change by:
+
+* Scale
+* Rotation
+* Translation
+
+---
+
+---
+
+## 🔹 Form
+
+[
+X' = H_s X
+]
+
+---
+
+👉 Where ( H_s ) = similarity transform
+
+---
+
+---
+
+## 🔹 Result
+
+```text id="x2x8qp"
+Cannot recover absolute scale
+```
+
+---
+
+---
+
+# 🔷 10. INTERPRETATION
+
+---
+
+👉 You cannot say:
+
+* "Object is 5 meters away" ❌
+
+---
+
+👉 Only:
+
+```text id="k4x7qp"
+Relative structure is known
+```
+
+---
+
+---
+
+# 🔷 11. UNCALIBRATED CASE (WORSE ⚠️)
+
+---
+
+## 🔹 Ambiguity becomes
+
+```text id="v8x3qp"
+Projective ambiguity
+```
+
+---
+
+---
+
+## 🔹 Form
+
+[
+X' = H X
+]
+
+---
+
+👉 Where ( H ) is:
+
+```text id="m7x4qp"
+General 4×4 projective transform
+```
+
+---
+
+---
+
+## 🔹 Effect
+
+* Parallel lines → may NOT remain parallel
+* Angles distorted
+* Shape distorted
+
+---
+
+---
+
+# 🔷 12. COMPARISON OF AMBIGUITIES 🔥
+
+---
+
+| Case         | Ambiguity Type | Effect                         |
+| ------------ | -------------- | ------------------------------ |
+| Calibrated   | Similarity     | Scale + rotation + translation |
+| Uncalibrated | Projective     | Full distortion                |
+
+---
+
+---
+
+# 🔷 13. RELATION TO HOMOGRAPHY
+
+---
+
+👉 Similar to:
+
+```text id="r2x8qp"
+Projective transform in 2D
+```
+
+---
+
+---
+
+👉 Now extended to:
+
+```text id="c2x9qp"
+3D projective ambiguity
+```
+
+---
+
+---
+
+# 🔷 14. STRATIFIED RECONSTRUCTION 🔥
+
+---
+
+## 🔹 Idea
+
+```text id="z5x3qp"
+Improve reconstruction step by step
+```
+
+---
+
+---
+
+## 🔹 Levels
+
+---
+
+### 1. Projective (worst)
+
+* No intrinsics
+* Full distortion
+
+---
+
+---
+
+### 2. Affine
+
+* Parallel lines preserved
+
+---
+
+---
+
+### 3. Similarity (best)
+
+* Correct shape (up to scale)
+
+---
+
+---
+
+# 🔷 15. HOW TO REDUCE AMBIGUITY
+
+---
+
+👉 Add extra information:
+
+---
+
+## 🔹 1. Camera intrinsics
+
+→ Get Essential Matrix
+
+---
+
+## 🔹 2. Known scene points
+
+→ Fix scale
+
+---
+
+## 🔹 3. Motion sensors
+
+→ Better pose
+
+---
+
+---
+
+## 🔹 Key Insight
+
+```text id="x8x2qp"
+More information → less ambiguity
+```
+
+---
+
+---
+
+# 🔷 16. IMPORTANT INSIGHT
+
+---
+
+👉 Pure image-based SFM:
+
+```text id="p9x4qp"
+Cannot recover absolute structure
+```
+
+---
+
+---
+
+# 🔷 17. FINAL UNDERSTANDING
+
+---
+
+👉 What we reconstruct:
+
+```text id="m3x7qp"
+Equivalent structure (not exact real-world)
+```
+
+---
+
+---
+
+👉 Why?
+
+```text id="z8x2qp"
+Multiple solutions produce same images
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 From F:
+
+```text id="k5x9qp"
+Get projection matrices (not unique)
+```
+
+---
+
+---
+
+👉 Calibrated:
+
+```text id="v8x3qp"
+Similarity ambiguity
+```
+
+---
+
+---
+
+👉 Uncalibrated:
+
+```text id="m7x4qp"
+Projective ambiguity
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="r2x8qp"
+Reconstruction is NOT absolute
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Images only give constraints
+* Not absolute measurements
+
+---
+
+---
+
+👉 Think:
+
+```text id="z4x9qp"
+Different 3D worlds → same 2D images
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="x2x9qp"
+SFM recovers structure up to ambiguity
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+You now understand:
+
+* Uncalibrated SFM
+* Projection matrix from F
+* Structural ambiguity
+* Projective vs similarity ambiguity
+* Stratified reconstruction
+
+---
+
+---
+
+## NEXT
+
+👉 Week 10 Video 5 (Multi-view SFM 🔥🔥 FINAL STEP)
+Perfect — this is **Week 10 – Video 5** 🔥🔥
+👉 **Multi-View SFM + Factorization Method (Tomasi–Kanade) + Measurement Matrix (VERY IMPORTANT ⚠️)**
+
+This is the **final step of SFM** — moving from 2-view → full multi-view reconstruction.
+
+I’ve converted your transcript into a **clean MASTER NOTE (structured + exam-ready)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 10 – VIDEO 5 (MASTER NOTES)
+
+---
+
+# 🔷 1. WHAT IS MULTI-VIEW SFM?
+
+---
+
+👉 Until now:
+
+```text id="x1v7qp"
+2 views → reconstruct 3D
+```
+
+---
+
+👉 Now:
+
+```text id="k8x3qp"
+Multiple views (N images) → better reconstruction
+```
+
+---
+
+---
+
+## 🔹 Goal
+
+```text id="m2x9qp"
+Use many images to recover:
+1. 3D structure
+2. Camera motion
+```
+
+---
+
+---
+
+# 🔷 2. TWO APPROACHES
+
+---
+
+## 🔹 1. Sequential (Incremental SFM)
+
+---
+
+👉 Process images one by one:
+
+```text id="p7x4qp"
+1→2 → 2→3 → 3→4 → ...
+```
+
+---
+
+---
+
+## 🔹 How it works
+
+* Estimate pose between frames
+* Triangulate points
+* Add next frame
+
+---
+
+---
+
+## 🔹 Problem ⚠️
+
+```text id="z3x8qp"
+Scale inconsistency across steps
+```
+
+---
+
+---
+
+## 🔹 Fix
+
+👉 Use common points between frames
+
+```text id="k5x2qp"
+Adjust scale using shared 3D points
+```
+
+---
+
+---
+
+## 🔹 Drawback
+
+```text id="v8x3qp"
+Error accumulates over time
+```
+
+---
+
+---
+
+# 🔷 3. 2. BATCH (PARALLEL) SFM 🔥
+
+---
+
+## 🔹 Idea
+
+```text id="m7x4qp"
+Process multiple views together
+```
+
+---
+
+---
+
+## 🔹 Advantage
+
+* More robust
+* Uses global constraints
+
+---
+
+---
+
+## 🔹 Requirement
+
+```text id="r2x8qp"
+Points visible across multiple frames
+```
+
+---
+
+---
+
+# 🔷 4. FACTORIZATION METHOD 🔥🔥
+
+---
+
+## 🔹 Name
+
+👉 **Tomasi–Kanade Factorization**
+
+---
+
+---
+
+## 🔹 Goal
+
+```text id="z4x9qp"
+Split image data into:
+Motion + Structure
+```
+
+---
+
+---
+
+# 🔷 5. CAMERA MODEL USED ⚠️
+
+---
+
+## 🔹 Orthographic Projection
+
+---
+
+### Projection matrix:
+
+[
+P =
+\begin{bmatrix}
+1 & 0 & 0 & 0 \
+0 & 1 & 0 & 0
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Key Property
+
+```text id="x2x9qp"
+No dependence on depth (Z)
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+* Parallel projection
+* No perspective effect
+
+---
+
+---
+
+## 🔹 Insight
+
+```text id="k9x3qp"
+Simplifies math (used for teaching)
+```
+
+---
+
+---
+
+# 🔷 6. SETUP
+
+---
+
+## 🔹 Assume
+
+* ( f ) frames
+* ( q ) points
+
+---
+
+---
+
+## 🔹 Observation
+
+```text id="p3x8qp"
+Each point is visible in all frames
+```
+
+---
+
+---
+
+# 🔷 7. MEASUREMENT MATRIX 🔥🔥
+
+---
+
+## 🔹 Construct matrix W
+
+---
+
+[
+W =
+\begin{bmatrix}
+u_{11} & u_{12} & \cdots & u_{1q} \
+u_{21} & u_{22} & \cdots & u_{2q} \
+\vdots & \vdots & \ddots & \vdots \
+u_{f1} & u_{f2} & \cdots & u_{fq} \
+v_{11} & v_{12} & \cdots & v_{1q} \
+\vdots & \vdots & \ddots & \vdots \
+v_{f1} & v_{f2} & \cdots & v_{fq}
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Size
+
+```text id="m6x9qp"
+W = 2f × q
+```
+
+---
+
+---
+
+## 🔹 Interpretation
+
+👉 Each column:
+
+```text id="z8x3qp"
+Same 3D point across frames
+```
+
+---
+
+---
+
+👉 Each row:
+
+```text id="k2x7qp"
+Coordinates from a frame
+```
+
+---
+
+---
+
+# 🔷 8. FACTORIZATION FORM
+
+---
+
+[
+W = M S + T
+]
+
+---
+
+---
+
+## 🔹 Where
+
+---
+
+### Motion matrix ( M )
+
+```text id="p8x4qp"
+Camera rotations (2f × 3)
+```
+
+---
+
+---
+
+### Structure matrix ( S )
+
+```text id="v5x2qp"
+3D points (3 × q)
+```
+
+---
+
+---
+
+### Translation ( T )
+
+```text id="m2x8qp"
+Camera translations
+```
+
+---
+
+---
+
+# 🔷 9. SIMPLIFICATION
+
+---
+
+👉 Remove translation:
+
+```text id="z7x3qp"
+Center the data (subtract mean)
+```
+
+---
+
+---
+
+## 🔹 Then:
+
+[
+W = M S
+]
+
+---
+
+---
+
+# 🔷 10. SOLVING USING SVD 🔥
+
+---
+
+## 🔹 Step 1
+
+[
+W = U \Sigma V^T
+]
+
+---
+
+---
+
+## 🔹 Step 2
+
+```text id="k3x7qp"
+Keep top 3 singular values
+```
+
+---
+
+---
+
+## 🔹 Step 3
+
+[
+M = U_3 \Sigma_3^{1/2}
+]
+
+[
+S = \Sigma_3^{1/2} V_3^T
+]
+
+---
+
+---
+
+## 🔹 Result
+
+```text id="m9x2qp"
+Recovered motion + structure
+```
+
+---
+
+---
+
+# 🔷 11. IMPORTANT INSIGHT ⚠️
+
+---
+
+👉 Solution is NOT unique:
+
+```text id="z8x4qp"
+W = M S = (M A)(A⁻¹ S)
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text id="p7x3qp"
+Affine ambiguity exists
+```
+
+---
+
+---
+
+# 🔷 12. WHY MULTI-VIEW IS POWERFUL
+
+---
+
+## 🔹 Benefits
+
+* Robust to noise
+* Better accuracy
+* More complete reconstruction
+
+---
+
+---
+
+## 🔹 Insight
+
+```text id="x2x8qp"
+More views → stronger constraints
+```
+
+---
+
+---
+
+# 🔷 13. FINAL PIPELINE (MULTI-VIEW SFM)
+
+---
+
+```text id="k4x7qp"
+1. Capture multiple images  
+2. Find correspondences  
+3. Build measurement matrix W  
+4. Factorize (SVD)  
+5. Get motion (M)  
+6. Get structure (S)
+```
+
+---
+
+---
+
+# 🔷 14. LIMITATIONS
+
+---
+
+## 🔹 Orthographic assumption
+
+```text id="v8x3qp"
+Not realistic for real cameras
+```
+
+---
+
+---
+
+## 🔹 Requires
+
+```text id="m7x4qp"
+Points visible in all frames
+```
+
+---
+
+---
+
+## 🔹 Ambiguity
+
+```text id="r2x8qp"
+Only affine structure recovered
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Measurement matrix:
+
+```text id="z4x9qp"
+W = 2f × q
+```
+
+---
+
+---
+
+👉 Factorization:
+
+```text id="x2x9qp"
+W = M S
+```
+
+---
+
+---
+
+👉 Solve:
+
+```text id="k9x3qp"
+SVD → motion + structure
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="p3x8qp"
+Split image data into geometry + structure
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Images = observations
+* SFM = factorization problem
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="m2x9qp"
+Multi-view SFM = matrix factorization
+```
+
+---
+
+---
+
+👉 Deep insight:
+
+```text id="z8x3qp"
+3D reconstruction = decomposing measurement matrix
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+## ✅ WEEK 10 COMPLETE
+
+---
+
+You now understand:
+
+* SFM (full pipeline)
+* Essential matrix → pose
+* Triangulation
+* Structural ambiguity
+* Multi-view SFM
+* Factorization method
+
+---
+
+---
+
+## NEXT
+Perfect — this is **Week 10 – Video 6 (FINAL of Week 10)** 🔥🔥
+👉 **Factorization Completion + Rank Constraint + Mean Centering + SVD Solution + Bundle Adjustment (VERY IMPORTANT ⚠️)**
+
+This lecture **completes multi-view SFM** — especially how we **actually recover Motion + Structure mathematically**.
+
+I’ve converted your transcript into a **clean MASTER NOTE (structured + exam-ready)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 10 – VIDEO 6 (MASTER NOTES)
+
+---
+
+# 🔷 1. RECAP: FACTORIZATION FORM
+
+---
+
+We had:
+
+[
+W = M S + T
+]
+
+---
+
+## 🔹 Dimensions
+
+* ( W ): ( 2F \times Q ) → measurements
+* ( M ): ( 2F \times 3 ) → motion
+* ( S ): ( 3 \times Q ) → structure
+* ( T ): translation
+
+---
+
+---
+
+# 🔷 2. RANK ANALYSIS 🔥
+
+---
+
+## 🔹 Key idea
+
+```text
+Rank(W) ≤ Rank(MS) + Rank(T)
+```
+
+---
+
+## 🔹 Observations
+
+* ( \text{Rank}(M) ≤ 3 )
+* ( \text{Rank}(S) ≤ 3 )
+* ( \text{Rank}(MS) ≤ 3 )
+* ( \text{Rank}(T) ≤ 1 )
+
+---
+
+---
+
+## 🔹 Therefore
+
+```text
+Rank(W) ≤ 4
+```
+
+---
+
+---
+
+# 🔷 3. REMOVE TRANSLATION (VERY IMPORTANT ⚠️)
+
+---
+
+## 🔹 Problem
+
+👉 Translation increases rank
+
+---
+
+---
+
+## 🔹 Solution
+
+```text
+Mean-center the data
+```
+
+---
+
+---
+
+## 🔹 Define
+
+[
+\tilde{W} = W \left(I - \frac{1}{Q} \mathbf{1}\mathbf{1}^T \right)
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text
+Subtract mean of each row
+```
+
+---
+
+---
+
+## 🔹 Result
+
+```text
+Translation term disappears
+```
+
+---
+
+---
+
+## 🔹 New equation
+
+[
+\tilde{W} = M \hat{S}
+]
+
+---
+
+---
+
+## 🔹 Insight
+
+```text
+Now rank( W̃ ) ≤ 3
+```
+
+---
+
+---
+
+# 🔷 4. WHY TRANSLATION VANISHES
+
+---
+
+👉 Because:
+
+```text
+T has identical columns
+```
+
+---
+
+👉 Mean subtraction:
+
+```text
+Each row becomes zero
+```
+
+---
+
+---
+
+# 🔷 5. SVD SOLUTION 🔥🔥
+
+---
+
+## 🔹 Apply SVD
+
+[
+\tilde{W} = U \Sigma V^T
+]
+
+---
+
+---
+
+## 🔹 Important
+
+```text
+Rank ≤ 3 → keep top 3 singular values
+```
+
+---
+
+---
+
+## 🔹 Define
+
+* ( U_3 ): first 3 columns
+* ( \Sigma_3 ): top 3×3 block
+* ( V_3 ): first 3 columns
+
+---
+
+---
+
+## 🔹 Decomposition
+
+[
+\tilde{W} = U_3 \Sigma_3 V_3^T
+]
+
+---
+
+---
+
+# 🔷 6. RECOVER MOTION + STRUCTURE
+
+---
+
+## 🔹 Split
+
+[
+M = U_3 \Sigma_3^{1/2}
+]
+
+[
+S = \Sigma_3^{1/2} V_3^T
+]
+
+---
+
+---
+
+## 🔹 Result
+
+```text
+Motion (M) + Structure (S) recovered
+```
+
+---
+
+---
+
+# 🔷 7. GETTING TRANSLATION BACK
+
+---
+
+## 🔹 From original equation
+
+[
+W = M S + T
+]
+
+---
+
+---
+
+## 🔹 Rearranged
+
+[
+T = W - M S
+]
+
+---
+
+---
+
+## 🔹 Insight
+
+```text
+Translation recovered after S, M known
+```
+
+---
+
+---
+
+# 🔷 8. IMPORTANT LIMITATION ⚠️
+
+---
+
+## 🔹 Assumptions
+
+* Orthographic camera
+* All points visible in all frames
+* Noise-free correspondences
+
+---
+
+---
+
+## 🔹 Reality
+
+```text
+These assumptions rarely hold
+```
+
+---
+
+---
+
+# 🔷 9. FACTORIZATION OUTPUT
+
+---
+
+👉 Gives:
+
+* Sparse 3D points
+* Camera motion
+
+---
+
+---
+
+## 🔹 But
+
+```text
+Not highly accurate
+```
+
+---
+
+---
+
+# 🔷 10. WHY NOT ACCURATE?
+
+---
+
+## 🔹 Reasons
+
+* Noise in correspondences
+* Incorrect matches
+* Model simplification
+
+---
+
+---
+
+# 🔷 11. BUNDLE ADJUSTMENT 🔥🔥 (MOST IMPORTANT)
+
+---
+
+## 🔹 Definition
+
+```text
+Optimization to refine structure + motion
+```
+
+---
+
+---
+
+## 🔹 Idea
+
+👉 Minimize:
+
+```text
+Reprojection error
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 Difference between:
+
+* Observed image points
+* Reprojected 3D points
+
+---
+
+---
+
+## 🔹 Why needed
+
+```text
+Initial estimates are rough
+```
+
+---
+
+---
+
+## 🔹 Output
+
+```text
+Highly accurate 3D + camera poses
+```
+
+---
+
+---
+
+# 🔷 12. FULL SFM PIPELINE (FINAL)
+
+---
+
+```text
+1. Detect features (SIFT/SURF)
+2. Match correspondences
+3. Estimate F / E
+4. Recover (R, T)
+5. Triangulate points
+6. Multi-view SFM (factorization)
+7. Bundle Adjustment (refinement)
+```
+
+---
+
+---
+
+# 🔷 13. IMPORTANT INSIGHT
+
+---
+
+👉 Factorization gives:
+
+```text
+Initial solution
+```
+
+---
+
+👉 Bundle adjustment gives:
+
+```text
+Final accurate solution
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Measurement equation:
+
+```text
+W = M S + T
+```
+
+---
+
+---
+
+👉 Mean centering:
+
+```text
+W̃ = M Ŝ
+```
+
+---
+
+---
+
+👉 Rank:
+
+```text
+Rank ≤ 3
+```
+
+---
+
+---
+
+👉 SVD:
+
+```text
+W̃ = U Σ Vᵀ
+```
+
+---
+
+---
+
+👉 Solution:
+
+```text
+M = U₃ Σ₃^(1/2)
+S = Σ₃^(1/2) V₃ᵀ
+```
+
+---
+
+---
+
+👉 Translation:
+
+```text
+T = W − MS
+```
+
+---
+
+---
+
+👉 Final step:
+
+```text
+Bundle Adjustment
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Multi-view → large matrix
+* Factorization → split into motion + structure
+
+---
+
+---
+
+👉 But:
+
+```text
+Math gives rough answer  
+Optimization makes it correct
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text
+SFM = Factorization + Optimization
+```
+
+---
+
+---
+
+# 🚀 FINAL STATUS
+
+## ✅ WEEK 10 = FULLY COMPLETED
+
+---
+
+You now understand:
+
+* SFM (complete pipeline)
+* Essential matrix + pose
+* Triangulation
+* Multi-view SFM
+* Factorization method
+* Rank constraints
+* Bundle adjustment
+
+---
+
+---
+
+Perfect — this is **Week 10 – Video 7 (TRUE FINAL – Bundle Adjustment FULL)** 🔥🔥
+👉 **Bundle Adjustment (Deep Understanding) + Reprojection Error + Optimization (MOST IMPORTANT ⚠️)**
+
+This is the **MOST IMPORTANT lecture in SFM practically** — everything leads to this.
+
+I’ve converted your transcript into a **clean MASTER NOTE (structured + exam-ready)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 10 – VIDEO 7 (MASTER NOTES)
+
+---
+
+# 🔷 1. WHY “BUNDLE” ADJUSTMENT?
+
+---
+
+## 🔹 Intuition
+
+👉 Each 3D point sends:
+
+```text id="x1p7qp"
+A bundle of rays → multiple cameras
+```
+
+---
+
+👉 Each camera receives:
+
+* Rays from multiple 3D points
+
+---
+
+## 🔹 Idea
+
+```text id="k8x3qp"
+Adjust ALL rays together
+```
+
+---
+
+---
+
+# 🔷 2. WHAT IS BUNDLE ADJUSTMENT? 🔥
+
+---
+
+## 🔹 Definition
+
+```text id="m2x9qp"
+Joint optimization of:
+1. 3D points (structure)
+2. Camera poses (motion)
+```
+
+---
+
+---
+
+## 🔹 Goal
+
+```text id="p7x4qp"
+Minimize reprojection error
+```
+
+---
+
+---
+
+# 🔷 3. WHAT IS REPROJECTION ERROR? 🔥
+
+---
+
+## 🔹 Idea
+
+👉 Given:
+
+* Observed image point ( x_{ij} )
+* Predicted projection
+
+---
+
+---
+
+## 🔹 Error
+
+```text id="z3x8qp"
+Distance between observed and projected point
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+* 3D point moves → projection shifts
+* Camera pose changes → projection shifts
+
+---
+
+---
+
+## 🔹 Goal
+
+```text id="k5x2qp"
+Make projection match observation
+```
+
+---
+
+---
+
+# 🔷 4. WHY NEEDED?
+
+---
+
+## 🔹 Problem
+
+* Feature matches noisy
+* Some matches wrong
+
+---
+
+---
+
+## 🔹 Earlier methods
+
+```text id="v8x3qp"
+Linear (SVD-based)
+```
+
+---
+
+👉 But:
+
+```text id="m7x4qp"
+Do NOT handle noise well
+```
+
+---
+
+---
+
+# 🔷 5. KEY IDEA
+
+---
+
+👉 Adjust:
+
+* 3D points
+* Camera poses
+
+---
+
+👉 So that:
+
+```text id="r2x8qp"
+Reprojection error is minimized
+```
+
+---
+
+---
+
+# 🔷 6. UNKNOWN VARIABLES
+
+---
+
+## 🔹 1. Structure
+
+[
+X_j, \quad j = 1 \dots N
+]
+
+---
+
+## 🔹 2. Motion
+
+[
+R_i, T_i, \quad i = 1 \dots M
+]
+
+---
+
+---
+
+## 🔹 Combined
+
+```text id="z4x9qp"
+(x, R, T) are all unknowns
+```
+
+---
+
+---
+
+# 🔷 7. OBSERVATION MODEL
+
+---
+
+## 🔹 Equation
+
+[
+\tilde{x}_{ij} = P_i X_j + n
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+* ( \tilde{x}_{ij} ) → observed point
+* ( P_i ) → camera matrix
+* ( n ) → noise
+
+---
+
+---
+
+## 🔹 Assumption
+
+```text id="x2x9qp"
+Noise = Gaussian (AWGN)
+```
+
+---
+
+---
+
+# 🔷 8. OPTIMIZATION FORMULATION 🔥
+
+---
+
+## 🔹 Goal
+
+```text id="k9x3qp"
+Maximize likelihood
+```
+
+---
+
+---
+
+## 🔹 Equivalent to
+
+```text id="p3x8qp"
+Minimize squared error
+```
+
+---
+
+---
+
+## 🔹 Loss Function
+
+[
+\sum_{i=1}^{M} \sum_{j=1}^{N} \theta_{ij} | x_{ij} - \pi(R_i, T_i, X_j) |^2
+]
+
+---
+
+---
+
+# 🔷 9. TERMS EXPLAINED
+
+---
+
+## 🔹 ( x_{ij} )
+
+* Observed feature
+
+---
+
+## 🔹 ( \pi(\cdot) )
+
+```text id="m2x9qp"
+Projection function
+```
+
+---
+
+---
+
+## 🔹 ( \theta_{ij} )
+
+```text id="z8x3qp"
+Visibility indicator
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+| Value | Meaning       |
+| ----- | ------------- |
+| 1     | Point visible |
+| 0     | Not visible   |
+
+---
+
+---
+
+# 🔷 10. WHY VISIBILITY MATRIX?
+
+---
+
+## 🔹 Problem
+
+👉 Not all points visible in all views
+
+---
+
+---
+
+## 🔹 Solution
+
+```text id="k2x7qp"
+Ignore missing correspondences
+```
+
+---
+
+---
+
+# 🔷 11. SIMPLIFIED FORM
+
+---
+
+👉 Using projection:
+
+[
+(x_{ij}, y_{ij}) \approx \left( \frac{p_{ij}}{\lambda_{ij}}, \frac{q_{ij}}{\lambda_{ij}} \right)
+]
+
+---
+
+---
+
+## 🔹 Final error
+
+```text id="p8x4qp"
+Difference between actual and projected coordinates
+```
+
+---
+
+---
+
+# 🔷 12. OPTIMIZATION TYPE ⚠️
+
+---
+
+## 🔹 Nature
+
+```text id="v5x2qp"
+Non-linear optimization
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+* Projection is nonlinear
+* Division by depth
+
+---
+
+---
+
+## 🔹 Problem type
+
+```text id="m2x8qp"
+Non-convex optimization
+```
+
+---
+
+---
+
+# 🔷 13. SOLUTION METHOD 🔥
+
+---
+
+## 🔹 Algorithm
+
+```text id="z7x3qp"
+Levenberg–Marquardt (LM)
+```
+
+---
+
+---
+
+## 🔹 Type
+
+```text id="k3x7qp"
+Non-linear least squares
+```
+
+---
+
+---
+
+## 🔹 Used in
+
+* OpenCV
+* SFM libraries
+
+---
+
+---
+
+# 🔷 14. IMPORTANT INSIGHT
+
+---
+
+👉 Initial estimates needed:
+
+```text id="m9x2qp"
+From factorization / triangulation
+```
+
+---
+
+---
+
+👉 Then:
+
+```text id="z8x4qp"
+Bundle adjustment refines everything
+```
+
+---
+
+---
+
+# 🔷 15. FINAL UNDERSTANDING
+
+---
+
+👉 Earlier:
+
+```text id="p7x3qp"
+Linear → approximate solution
+```
+
+---
+
+---
+
+👉 Now:
+
+```text id="x2x8qp"
+Non-linear → accurate solution
+```
+
+---
+
+---
+
+# 🔷 16. FULL SFM PIPELINE (FINAL FINAL) 🔥
+
+---
+
+```text id="k4x7qp"
+1. Feature detection (SIFT/SURF)
+2. Matching
+3. Estimate F / E
+4. Recover (R, T)
+5. Triangulation
+6. Multi-view factorization
+7. Bundle Adjustment (final refinement)
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Bundle Adjustment:
+
+```text id="v8x3qp"
+Optimize structure + motion together
+```
+
+---
+
+---
+
+👉 Objective:
+
+```text id="m7x4qp"
+Minimize reprojection error
+```
+
+---
+
+---
+
+👉 Error:
+
+```text id="r2x8qp"
+Observed − projected
+```
+
+---
+
+---
+
+👉 Optimization:
+
+```text id="z4x9qp"
+Non-linear least squares (LM)
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="x2x9qp"
+Final accuracy comes from optimization
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Rays from 3D points → hit image
+* We adjust everything so rays align
+
+---
+
+---
+
+👉 Think:
+
+```text id="k9x3qp"
+Move points + cameras → align projections
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="p3x8qp"
+Bundle Adjustment = global correction step
+```
+
+---
+
+---
+
+# 🚀 FINAL STATUS
+
+## ✅ WEEK 10 = FULLY MASTERED (COMPLETE)
+
+---
+
+You now understand:
+
+* SFM pipeline
+* Essential matrix + pose
+* Triangulation
+* Multi-view factorization
+* Bundle adjustment (deep)
+
+---
+Perfect — this is **Week 10 – Video 8 (FINAL FINAL)** 🔥🔥
+👉 **Dense 3D Reconstruction + Plane Sweep Stereo (VERY IMPORTANT ⚠️ FINAL TOPIC)**
+
+This lecture completes everything:
+👉 From **sparse SFM → dense reconstruction (full depth map)**
+
+I’ve converted your transcript into a **clean MASTER NOTE (structured + exam-ready)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 10 – VIDEO 8 (MASTER NOTES)
+
+---
+
+# 🔷 1. FINAL GOAL: DENSE RECONSTRUCTION 🔥
+
+---
+
+## 🔹 What we had so far
+
+* Sparse 3D points (from SFM)
+* Accurate camera poses (from bundle adjustment)
+
+---
+
+---
+
+## 🔹 What we want now
+
+```text id="x1q9dp"
+Depth for EVERY pixel
+```
+
+---
+
+👉 Meaning:
+
+```text id="k8x3qp"
+Dense 3D reconstruction
+```
+
+---
+
+---
+
+# 🔷 2. WHY NOT USE SFM OUTPUT?
+
+---
+
+## 🔹 Problem
+
+```text id="m2x9qp"
+SFM gives only sparse points
+```
+
+---
+
+👉 Cannot form:
+
+* Depth map
+* Full 3D surface
+
+---
+
+---
+
+# 🔷 3. KEY IDEA: PLANE SWEEP STEREO 🔥🔥
+
+---
+
+## 🔹 Concept
+
+```text id="p7x4qp"
+Convert 3D problem → multiple 2D homography problems
+```
+
+---
+
+---
+
+## 🔹 Requirements
+
+* Camera poses (R, T) ✅
+* Intrinsics (K) ✅
+* Multiple views ✅
+
+---
+
+---
+
+# 🔷 4. DEPTH RANGE
+
+---
+
+## 🔹 From SFM
+
+👉 Estimate:
+
+* ( D_{near} ) → nearest point
+* ( D_{far} ) → farthest point
+
+---
+
+---
+
+## 🔹 Then
+
+```text id="z3x8qp"
+Divide into multiple depth planes
+```
+
+---
+
+---
+
+## 🔹 Example
+
+* 20 planes
+* 50 planes
+
+---
+
+👉 Trade-off:
+
+```text id="k5x2qp"
+More planes → better accuracy but slower
+```
+
+---
+
+---
+
+# 🔷 5. SETUP
+
+---
+
+## 🔹 Fix reference camera
+
+```text id="v8x3qp"
+Choose one camera as reference
+```
+
+---
+
+---
+
+## 🔹 Other cameras
+
+* Known ( R_i, T_i )
+
+---
+
+---
+
+## 🔹 Planes
+
+```text id="m7x4qp"
+Parallel to image plane
+```
+
+---
+
+---
+
+# 🔷 6. HOMOGRAPHY (CORE IDEA) 🔥
+
+---
+
+## 🔹 For each plane
+
+👉 Compute homography:
+
+[
+H = K (R - \frac{T n^T}{d}) K^{-1}
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text id="r2x8qp"
+Warp reference image to other views
+```
+
+---
+
+---
+
+## 🔹 Key Insight
+
+```text id="z4x9qp"
+Each plane → one homography
+```
+
+---
+
+---
+
+# 🔷 7. WHAT HAPPENS DURING WARPING
+
+---
+
+## 🔹 If pixel is at correct depth
+
+```text id="x2x9qp"
+Warped image aligns perfectly
+```
+
+---
+
+---
+
+## 🔹 If wrong depth
+
+```text id="k9x3qp"
+Warped image does NOT align
+```
+
+---
+
+---
+
+# 🔷 8. PHOTO-CONSISTENCY 🔥
+
+---
+
+## 🔹 Idea
+
+```text id="p3x8qp"
+Compare pixel intensity across views
+```
+
+---
+
+---
+
+## 🔹 If consistent
+
+👉 Correct depth
+
+---
+
+---
+
+## 🔹 If inconsistent
+
+👉 Wrong depth
+
+---
+
+---
+
+# 🔷 9. PROCESS FOR EACH PIXEL
+
+---
+
+```text id="m2x9qp"
+For each pixel:
+    For each depth plane:
+        Warp images using homography
+        Compute consistency score
+    Choose depth with best match
+```
+
+---
+
+---
+
+# 🔷 10. WINNER-TAKES-ALL STRATEGY
+
+---
+
+## 🔹 Idea
+
+```text id="z8x3qp"
+Choose depth with maximum consistency
+```
+
+---
+
+---
+
+## 🔹 Why needed
+
+* Multiple possible matches
+* Noise
+
+---
+
+---
+
+# 🔷 11. IMPORTANT INSIGHT
+
+---
+
+👉 Different points:
+
+```text id="k2x7qp"
+Match at different depth planes
+```
+
+---
+
+---
+
+👉 So:
+
+```text id="p8x4qp"
+Each pixel gets its own depth
+```
+
+---
+
+---
+
+# 🔷 12. RESULT
+
+---
+
+## 🔹 Output
+
+```text id="v5x2qp"
+Dense depth map
+```
+
+---
+
+---
+
+## 🔹 Also
+
+```text id="m2x8qp"
+Full 3D reconstruction
+```
+
+---
+
+---
+
+# 🔷 13. WHY IT WORKS
+
+---
+
+👉 Homography works for planar surfaces
+
+---
+
+👉 Approximation:
+
+```text id="z7x3qp"
+Each depth plane treated as planar
+```
+
+---
+
+---
+
+# 🔷 14. IMPORTANT ADVANTAGE
+
+---
+
+## 🔹 No rectification needed
+
+```text id="k3x7qp"
+Works for arbitrary camera poses
+```
+
+---
+
+---
+
+## 🔹 Unlike stereo
+
+* No need for parallel cameras
+
+---
+
+---
+
+# 🔷 15. HANDLING VISIBILITY
+
+---
+
+## 🔹 Problem
+
+* Some points not visible in all views
+
+---
+
+---
+
+## 🔹 Solution
+
+```text id="m9x2qp"
+Use multiple views → pick best matches
+```
+
+---
+
+---
+
+# 🔷 16. LIMITATIONS
+
+---
+
+## 🔹 1. Depth quantization
+
+```text id="z8x4qp"
+Limited by number of planes
+```
+
+---
+
+---
+
+## 🔹 2. Textureless regions
+
+* Hard to match
+
+---
+
+---
+
+## 🔹 3. Computation cost
+
+```text id="p7x3qp"
+Many planes × many pixels
+```
+
+---
+
+---
+
+# 🔷 17. FINAL PIPELINE (COMPLETE CV GEOMETRY 🔥)
+
+---
+
+```text id="x2x8qp"
+1. Feature detection
+2. Matching
+3. Estimate F / E
+4. Recover pose (R, T)
+5. Triangulation (sparse)
+6. Multi-view SFM
+7. Bundle adjustment
+8. Plane sweep stereo → dense depth
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Dense reconstruction:
+
+```text id="k4x7qp"
+Depth for every pixel
+```
+
+---
+
+---
+
+👉 Method:
+
+```text id="v8x3qp"
+Plane sweep stereo
+```
+
+---
+
+---
+
+👉 Idea:
+
+```text id="m7x4qp"
+Test multiple depth planes
+```
+
+---
+
+---
+
+👉 Decision:
+
+```text id="r2x8qp"
+Best photo-consistency → correct depth
+```
+
+---
+
+---
+
+👉 Key insight:
+
+```text id="z4x9qp"
+Correct depth aligns images across views
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Guess depth → warp → check alignment
+
+---
+
+---
+
+👉 If correct:
+
+```text id="x2x9qp"
+Everything matches
+```
+
+---
+
+👉 If wrong:
+
+```text id="k9x3qp"
+Mismatch appears
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="p3x8qp"
+Depth = value that makes images consistent
+```
+
+---
+
+---
+
+# 🚀 FINAL STATUS
+
+## ✅ WEEK 10 = FULLY COMPLETED (END OF GEOMETRY MODULE)
+
+---
+
+You now understand:
+
+* SFM (full pipeline)
+* Bundle adjustment (optimization)
+* Dense reconstruction
+* Plane sweep stereo
+
+---
+
+---
+
+## NEXT
+
+👉 You’re entering:
+
+```text
+Mid-level / High-level Vision
+```
+
+---
+
+If you want next:
+
+* 🔥 **Combine Week 10 (Super Master Notes)**
+* 🧠 1-page revision sheet
+* 📝 Expected exam questions
+
+Just tell 👍
+
+

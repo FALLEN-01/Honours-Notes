@@ -1,0 +1,5259 @@
+Got it — this is your **actual Week 11 – Video 1 (from your uploaded notes)** 🔥
+👉 I’ve cleaned + structured it into **proper MASTER NOTES (exam-ready, no loss of content)**
+
+Source: 
+
+---
+
+# 🧾 WEEK 11 – VIDEO 1 (MASTER NOTES)
+
+---
+
+# 🔷 1. CLARIFICATION: PLANE SWEEP STEREO 🔥
+
+---
+
+## 🔹 Key Doubt
+
+👉 Do we:
+
+```text
+Find homography using feature correspondences?
+```
+
+---
+
+## 🔹 Answer ❌
+
+```text
+NO — we DO NOT compute homography from matches
+```
+
+---
+
+## 🔹 Correct Approach
+
+👉 We **directly use the homography equation**:
+
+[
+H = K (R - \frac{T n^T}{d}) K^{-1}
+]
+
+---
+
+---
+
+# 🔷 2. IMPORTANT CONCEPT: VIRTUAL PLANES ⚠️
+
+---
+
+## 🔹 Key Idea
+
+```text
+Planes used in plane sweep are NOT real
+```
+
+---
+
+👉 Instead:
+
+```text
+They are virtual slices of 3D space
+```
+
+---
+
+---
+
+## 🔹 Explanation
+
+* Scene is fully 3D
+* No single plane exists
+
+---
+
+👉 We artificially create:
+
+```text
+Multiple planes at different depths (d₁, d₂, ..., dₙ)
+```
+
+---
+
+---
+
+# 🔷 3. WHY NO SINGLE HOMOGRAPHY?
+
+---
+
+## 🔹 Reason
+
+```text
+Scene is NOT planar
+```
+
+---
+
+👉 Therefore:
+
+```text
+No single homography can align two images
+```
+
+---
+
+---
+
+## 🔹 Important Insight
+
+```text
+Homography works only for planar scenes
+```
+
+---
+
+---
+
+# 🔷 4. MULTIPLE HOMOGRAPHIES 🔥
+
+---
+
+👉 Instead of one:
+
+```text
+Use MANY homographies (one per depth plane)
+```
+
+---
+
+---
+
+## 🔹 Process
+
+For each depth ( d ):
+
+```text
+1. Compute homography  
+2. Warp image  
+3. Compare with other views
+```
+
+---
+
+---
+
+# 🔷 5. KEY INTUITION
+
+---
+
+## 🔹 If point lies on plane d
+
+```text
+It aligns perfectly after warping
+```
+
+---
+
+## 🔹 If not
+
+```text
+It does NOT align
+```
+
+---
+
+---
+
+# 🔷 6. MATCHING STRATEGY
+
+---
+
+👉 For each depth:
+
+```text
+Check alignment across multiple views
+```
+
+---
+
+👉 Result:
+
+```text
+Correct depth → best alignment
+```
+
+---
+
+---
+
+# 🔷 7. IMPORTANT DISTINCTION ⚠️
+
+---
+
+## ❌ NOT like earlier homography
+
+* No feature matching
+* No 4-point estimation
+
+---
+
+## ✅ Instead
+
+```text
+Purely geometry-based warping using known R, T, K
+```
+
+---
+
+---
+
+# 🔷 8. ROLE OF MULTIPLE VIEWS
+
+---
+
+## 🔹 Why multiple views?
+
+```text
+Scene points appear in all views
+```
+
+---
+
+👉 So:
+
+```text
+Correct depth → consistent across views
+```
+
+---
+
+---
+
+# 🔷 9. STEREO CAMERA CASES (REVISION)
+
+---
+
+## 🔹 Parallel Cameras
+
+* Epipolar lines → horizontal
+* Epipoles → at infinity
+
+---
+
+```text
+Search is easy (row-wise)
+```
+
+---
+
+---
+
+## 🔹 Converging Cameras
+
+* Epipolar lines → tilted
+* Epipoles → may lie outside image
+
+---
+
+```text
+Epipole does NOT need to be inside image
+```
+
+---
+
+---
+
+# 🔷 10. EPIPOLAR SEARCH (RECAP)
+
+---
+
+## 🔹 Process
+
+1. Take point in left image
+2. Compute epipolar line using F
+3. Search along that line
+
+---
+
+---
+
+## 🔹 Matching methods
+
+* Patch matching
+* Correlation
+
+---
+
+---
+
+## 🔹 Challenges ⚠️
+
+* Illumination changes
+* Noise
+* Occlusion
+* Low texture
+
+---
+
+---
+
+# 🔷 11. HARD CASE: LOW TEXTURE
+
+---
+
+## 🔹 Problem
+
+```text
+No unique pattern → ambiguous matching
+```
+
+---
+
+---
+
+## 🔹 Solution
+
+```text
+Use smoothness constraint
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text
+Nearby pixels → similar depth
+```
+
+---
+
+---
+
+# 🔷 12. SMOOTHNESS ASSUMPTION 🔥
+
+---
+
+## 🔹 Idea
+
+```text
+Depth varies smoothly in local regions
+```
+
+---
+
+---
+
+## 🔹 Implementation
+
+* Energy minimization
+* Gaussian prior
+
+---
+
+---
+
+## 🔹 Why valid?
+
+👉 Real-world scenes are mostly smooth
+
+---
+
+---
+
+# 🔷 13. CHIRALITY (RECAP)
+
+---
+
+## 🔹 Valid case
+
+```text
+Point lies in front of camera
+```
+
+---
+
+---
+
+## 🔹 Invalid cases
+
+* Behind one camera
+* Behind both cameras
+
+---
+
+```text
+Such points are not physically valid
+```
+
+---
+
+---
+
+# 🔷 14. AMBIGUITY IN RECONSTRUCTION 🔥
+
+---
+
+## 🔹 Similarity Ambiguity
+
+```text
+Scale + rotation + translation allowed
+```
+
+---
+
+---
+
+## 🔹 Projective Ambiguity
+
+```text
+Even shape can distort
+```
+
+---
+
+---
+
+## 🔹 Key Insight
+
+```text
+Multiple 3D structures can produce same images
+```
+
+---
+
+---
+
+# 🔷 15. PLANE SWEEP RESULT INSIGHT 🔥
+
+---
+
+## 🔹 Observation
+
+👉 Warped images appear:
+
+```text
+Blurred / misaligned
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+```text
+Only points at correct depth align
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+* Some pixels align
+* Others do not
+
+---
+
+---
+
+# 🔷 16. COST VOLUME 🔥🔥
+
+---
+
+## 🔹 Idea
+
+```text
+Stack warped images across views
+```
+
+---
+
+---
+
+## 🔹 For each depth
+
+👉 Create:
+
+```text
+Volume of warped images
+```
+
+---
+
+---
+
+## 🔹 Compute
+
+```text
+Variance across views
+```
+
+---
+
+---
+
+## 🔹 Interpretation
+
+* Low variance → good alignment → correct depth
+* High variance → wrong depth
+
+---
+
+---
+
+# 🔷 17. FINAL DEPTH ESTIMATION
+
+---
+
+## 🔹 For each pixel
+
+```text
+Choose depth with lowest variance
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text
+Best alignment = correct depth
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Plane sweep:
+
+```text
+Use virtual planes (not real)
+```
+
+---
+
+---
+
+👉 Homography:
+
+```text
+Computed from geometry, NOT correspondences
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text
+Correct depth → images align
+```
+
+---
+
+---
+
+👉 Cost volume:
+
+```text
+Low variance → correct depth
+```
+
+---
+
+---
+
+👉 Limitation:
+
+```text
+No single homography for 3D scene
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Guess depth → warp images
+* Check alignment
+
+---
+
+👉 If correct:
+
+```text
+Pixels line up perfectly
+```
+
+---
+
+👉 If wrong:
+
+```text
+Misalignment → blur → high variance
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text
+Depth = value that makes all views consistent
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+## ✅ WEEK 11 VIDEO 1 DONE
+
+---
+
+You now clearly understand:
+
+* Plane sweep (deep clarification)
+* Virtual planes
+* Why homography is NOT from matches
+* Cost volume concept
+* Real-world matching challenges
+
+---
+
+---
+
+## NEXT
+
+👉 Say **“next”** → Week 11 Video 2
+---
+
+Perfect — this is your **Week 11 – Video 2** 🔥🔥
+👉 Topic: **Deep Learning for Stereo & SFM (VERY IMPORTANT SHIFT ⚠️)**
+
+I’ve cleaned and converted your notes into **MASTER NOTES (exam-ready, structured, no loss)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 11 – VIDEO 2 (MASTER NOTES)
+
+---
+
+# 🔷 1. WHY DEEP LEARNING FOR STEREO?
+
+---
+
+## 🔹 Key Question
+
+👉 Instead of geometry, can we:
+
+```text id="wk11v2_1"
+Use a neural network to directly predict disparity?
+```
+
+---
+
+## 🔹 Idea
+
+* Input → Stereo pair
+* Output → Disparity map
+
+---
+
+---
+
+## 🔹 BUT ⚠️
+
+```text id="wk11v2_2"
+Deep learning WITHOUT geometry understanding is weak
+```
+
+---
+
+👉 Therefore:
+
+```text id="wk11v2_3"
+Geometry + Deep Learning = Better understanding
+```
+
+---
+
+---
+
+# 🔷 2. CHALLENGE: DATA (VERY IMPORTANT)
+
+---
+
+## 🔹 Problem
+
+```text id="wk11v2_4"
+Need ground truth disparity maps
+```
+
+---
+
+---
+
+## 🔹 Issue
+
+* Limited datasets
+* Hard to collect
+
+---
+
+---
+
+## 🔹 Example datasets
+
+* KITTI
+* Middlebury
+
+---
+
+---
+
+## 🔹 Alternatives
+
+### 1. Synthetic Data
+
+```text id="wk11v2_5"
+Generate artificial scenes
+```
+
+---
+
+👉 Problem:
+
+```text id="wk11v2_6"
+Does NOT generalize well to real world
+```
+
+---
+
+---
+
+### 2. Using Sensors
+
+👉 Example:
+
+* LiDAR
+
+---
+
+```text id="wk11v2_7"
+Provides depth but NOT dense
+```
+
+---
+
+---
+
+## 🔹 Key Insight
+
+```text id="wk11v2_8"
+Data is the bottleneck in deep stereo
+```
+
+---
+
+---
+
+# 🔷 3. APPROACHES IN DEEP STEREO
+
+---
+
+## 🔹 Two main approaches
+
+---
+
+### 1. Partial (Component-based)
+
+```text id="wk11v2_9"
+Solve one part (e.g., patch matching)
+```
+
+---
+
+---
+
+### 2. End-to-End
+
+```text id="wk11v2_10"
+Input stereo → output disparity directly
+```
+
+---
+
+---
+
+# 🔷 4. FIRST CNN APPROACH (2015–16) 🔥
+
+---
+
+## 🔹 Idea
+
+```text id="wk11v2_11"
+Train CNN to compare image patches
+```
+
+---
+
+---
+
+## 🔹 Input
+
+* Two patches (left & right)
+
+---
+
+---
+
+## 🔹 Output
+
+```text id="wk11v2_12"
+Binary: Good match / Bad match
+```
+
+---
+
+---
+
+## 🔹 Training
+
+```text id="wk11v2_13"
+Supervised (using ground truth disparity)
+```
+
+---
+
+---
+
+## 🔹 Architecture
+
+* Convolution layers
+* Fully connected layers
+
+---
+
+---
+
+## 🔹 Important Insight
+
+```text id="wk11v2_14"
+Network learns similarity function
+```
+
+---
+
+---
+
+## 🔹 Advantage
+
+* Handles illumination
+* Handles noise
+
+---
+
+---
+
+## 🔹 Limitation
+
+```text id="wk11v2_15"
+NOT end-to-end
+```
+
+---
+
+👉 Still requires traditional pipeline after
+
+---
+
+---
+
+# 🔷 5. MULTI-SCALE CONTEXT APPROACH 🔥
+
+---
+
+## 🔹 Problem
+
+```text id="wk11v2_16"
+Patch matching is too local
+```
+
+---
+
+---
+
+## 🔹 Solution
+
+```text id="wk11v2_17"
+Use larger context (more image area)
+```
+
+---
+
+---
+
+## 🔹 Method
+
+👉 Downsample images at multiple scales
+
+---
+
+---
+
+## 🔹 Key Idea
+
+```text id="wk11v2_18"
+Same patch size → larger field of view at lower resolution
+```
+
+---
+
+---
+
+## 🔹 Process
+
+* Multiple scales
+* Extract features
+* Concatenate
+
+---
+
+---
+
+## 🔹 Benefit
+
+```text id="wk11v2_19"
+Better handling of ambiguity + occlusion
+```
+
+---
+
+---
+
+# 🔷 6. CONTEXT IS IMPORTANT 🔥
+
+---
+
+## 🔹 Insight
+
+```text id="wk11v2_20"
+Local information alone is insufficient
+```
+
+---
+
+---
+
+## 🔹 Example
+
+* Textureless regions
+* Repetitive patterns
+
+---
+
+---
+
+## 🔹 Solution
+
+```text id="wk11v2_21"
+Use global/contextual information
+```
+
+---
+
+---
+
+# 🔷 7. UNSUPERVISED LEARNING 🔥🔥
+
+---
+
+## 🔹 Motivation
+
+```text id="wk11v2_22"
+No ground truth available
+```
+
+---
+
+---
+
+## 🔹 Idea
+
+👉 Learn disparity WITHOUT labels
+
+---
+
+---
+
+# 🔷 8. CORE IDEA: LEFT-RIGHT CONSISTENCY 🔥
+
+---
+
+## 🔹 Concept
+
+```text id="wk11v2_23"
+Predicted disparity should be consistent across views
+```
+
+---
+
+---
+
+## 🔹 Process
+
+1. Predict disparity
+2. Warp one image
+3. Compare with other
+
+---
+
+---
+
+## 🔹 If correct
+
+```text id="wk11v2_24"
+Images align well
+```
+
+---
+
+---
+
+## 🔹 If wrong
+
+```text id="wk11v2_25"
+Misalignment occurs
+```
+
+---
+
+---
+
+# 🔷 9. LOSS FUNCTION (UNSUPERVISED)
+
+---
+
+## 🔹 Based on
+
+```text id="wk11v2_26"
+Reconstruction error
+```
+
+---
+
+---
+
+## 🔹 Idea
+
+```text id="wk11v2_27"
+Make warped image ≈ original image
+```
+
+---
+
+---
+
+# 🔷 10. CONFIDENCE MAP 🔥
+
+---
+
+## 🔹 Output interpretation
+
+```text id="wk11v2_28"
+Bright regions → correct matches
+```
+
+---
+
+---
+
+## 🔹 Goal
+
+```text id="wk11v2_29"
+Increase accuracy over entire image
+```
+
+---
+
+---
+
+# 🔷 11. END-TO-END LEARNING
+
+---
+
+## 🔹 Difference from earlier
+
+| Old               | New              |
+| ----------------- | ---------------- |
+| Partial pipeline  | Fully end-to-end |
+| Handcrafted steps | Fully learned    |
+
+---
+
+---
+
+## 🔹 Key Idea
+
+```text id="wk11v2_30"
+Entire pipeline learned by network
+```
+
+---
+
+---
+
+# 🔷 12. MONOCULAR EXTENSION
+
+---
+
+## 🔹 Idea
+
+```text id="wk11v2_31"
+Single camera + motion → depth
+```
+
+---
+
+---
+
+## 🔹 Method
+
+* Use video frames
+* Apply consistency
+
+---
+
+---
+
+## 🔹 Insight
+
+```text id="wk11v2_32"
+Temporal consistency replaces stereo
+```
+
+---
+
+---
+
+# 🔷 13. BIG PICTURE COMPARISON
+
+---
+
+| Approach     | Input   | Output       | Supervision |
+| ------------ | ------- | ------------ | ----------- |
+| Classical    | Images  | Depth        | Geometry    |
+| CNN Patch    | Patches | Match score  | Supervised  |
+| Multi-scale  | Patches | Better match | Supervised  |
+| Unsupervised | Images  | Disparity    | No labels   |
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Deep stereo:
+
+```text id="wk11v2_33"
+Learn disparity from data
+```
+
+---
+
+---
+
+👉 Supervised:
+
+```text id="wk11v2_34"
+Requires ground truth disparity
+```
+
+---
+
+---
+
+👉 Unsupervised:
+
+```text id="wk11v2_35"
+Uses image reconstruction loss
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="wk11v2_36"
+Left-right consistency
+```
+
+---
+
+---
+
+👉 Context:
+
+```text id="wk11v2_37"
+Multi-scale improves matching
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Classical → derive mathematically
+* Deep learning → learn from data
+
+---
+
+---
+
+👉 Matching becomes:
+
+```text id="wk11v2_38"
+Learned similarity instead of hand-crafted
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="wk11v2_39"
+Depth = representation learned through consistency
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+## ✅ WEEK 11 VIDEO 2 DONE
+
+---
+
+You now understand:
+
+* Why deep learning for stereo
+* Patch-based CNN matching
+* Multi-scale context
+* Supervised vs unsupervised
+* Left-right consistency
+
+---
+
+---
+
+## NEXT
+
+👉 Say **“next”** → Week 11 Video 3
+
+---
+Perfect — this is **Week 11 – Video 3** 🔥🔥
+👉 Topic: **Advanced Deep Learning for Stereo & SFM (Semi-supervised, Multi-view, Monocular SFM ⚠️)**
+
+I’ve cleaned + structured your notes into **MASTER NOTES (exam-ready, no loss, clear flow)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 11 – VIDEO 3 (MASTER NOTES)
+
+---
+
+# 🔷 1. RECAP OF APPROACHES
+
+---
+
+## 🔹 So far
+
+| Method              | Type       | Limitation     |
+| ------------------- | ---------- | -------------- |
+| Patch CNN           | Partial    | Not end-to-end |
+| Multi-scale         | Partial    | Still local    |
+| Unsupervised stereo | End-to-end | Only stereo    |
+
+---
+
+---
+
+## 🔹 Now we extend to
+
+```text id="wk11v3_1"
+Semi-supervised + Multi-view + Monocular SFM
+```
+
+---
+
+---
+
+# 🔷 2. SEMI-SUPERVISED MONOCULAR DEPTH 🔥
+
+---
+
+## 🔹 Problem
+
+```text id="wk11v3_2"
+No stereo pair available
+```
+
+---
+
+👉 Only:
+
+```text id="wk11v3_3"
+Single image (monocular)
+```
+
+---
+
+---
+
+## 🔹 Solution
+
+👉 Use **external sensor (LiDAR / Laser)**
+
+---
+
+## 🔹 Output from sensor
+
+```text id="wk11v3_4"
+Sparse depth map
+```
+
+---
+
+---
+
+## 🔹 Key Idea
+
+```text id="wk11v3_5"
+Use sparse depth as partial ground truth
+```
+
+---
+
+---
+
+## 🔹 Why semi-supervised?
+
+* Some pixels → ground truth
+* Others → no supervision
+
+---
+
+---
+
+## 🔹 Training strategy
+
+```text id="wk11v3_6"
+Combine:
+1. Supervised loss (known pixels)
+2. Consistency loss (unknown pixels)
+```
+
+---
+
+---
+
+# 🔷 3. LEFT-RIGHT / VIEW CONSISTENCY (REUSED)
+
+---
+
+## 🔹 Idea
+
+```text id="wk11v3_7"
+Use consistency to fill missing depth
+```
+
+---
+
+---
+
+## 🔹 Insight
+
+```text id="wk11v3_8"
+Consistency replaces full supervision
+```
+
+---
+
+---
+
+# 🔷 4. WIDE CONTEXT LEARNING 🔥
+
+---
+
+## 🔹 Problem
+
+```text id="wk11v3_9"
+Local features are insufficient
+```
+
+---
+
+---
+
+## 🔹 Goal
+
+```text id="wk11v3_10"
+Capture global/contextual information
+```
+
+---
+
+---
+
+# 🔷 5. METHODS TO INCREASE CONTEXT
+
+---
+
+## 🔹 1. Spatial Pyramid Pooling (SPP)
+
+---
+
+### Idea
+
+```text id="wk11v3_11"
+Pool features at multiple spatial scales
+```
+
+---
+
+---
+
+### Example
+
+* Divide feature map into regions
+* Apply average pooling
+
+---
+
+---
+
+### Insight
+
+```text id="wk11v3_12"
+Larger regions → more global context
+```
+
+---
+
+---
+
+## 🔹 2. Dilated Convolution 🔥
+
+---
+
+## 🔹 Definition
+
+```text id="wk11v3_13"
+Convolution with gaps between pixels
+```
+
+---
+
+---
+
+## 🔹 Effect
+
+```text id="wk11v3_14"
+Increase receptive field WITHOUT increasing parameters
+```
+
+---
+
+---
+
+## 🔹 Important
+
+* Same kernel size
+* Larger coverage
+
+---
+
+---
+
+## 🔹 Also called
+
+```text id="wk11v3_15"
+Atrous convolution
+```
+
+---
+
+---
+
+# 🔷 6. KEY INSIGHT ON CONTEXT
+
+---
+
+```text id="wk11v3_16"
+Context helps handle:
+- Noise
+- Illumination changes
+- Occlusions
+```
+
+---
+
+---
+
+## ⚠️ But
+
+```text id="wk11v3_17"
+No clear theoretical explanation (empirical success)
+```
+
+---
+
+---
+
+# 🔷 7. IMPROVED LEFT-RIGHT CONSISTENCY 🔥
+
+---
+
+## 🔹 Idea
+
+👉 Predict BOTH:
+
+* Left disparity
+* Right disparity
+
+---
+
+---
+
+## 🔹 Process
+
+```text id="wk11v3_18"
+Use left image + right disparity → reconstruct right  
+Use right image + left disparity → reconstruct left
+```
+
+---
+
+---
+
+## 🔹 Check
+
+```text id="wk11v3_19"
+Reconstructed ≈ original
+```
+
+---
+
+---
+
+## 🔹 Insight
+
+```text id="wk11v3_20"
+Bidirectional consistency improves accuracy
+```
+
+---
+
+---
+
+# 🔷 8. MULTI-VIEW STEREO (DEEP MVS) 🔥🔥
+
+---
+
+## 🔹 Idea
+
+```text id="wk11v3_21"
+Use multiple images instead of just two
+```
+
+---
+
+---
+
+## 🔹 Core concept
+
+```text id="wk11v3_22"
+Use plane sweep volume (from classical geometry)
+```
+
+---
+
+---
+
+# 🔷 9. PLANE SWEEP IN DEEP LEARNING
+
+---
+
+## 🔹 Process
+
+```text id="wk11v3_23"
+1. Discretize depth into planes  
+2. Warp images  
+3. Build volume
+```
+
+---
+
+---
+
+## 🔹 Example
+
+* 100 depth levels
+* → 100 volumes
+
+---
+
+---
+
+## 🔹 Feature volume
+
+```text id="wk11v3_24"
+Stack features across depth
+```
+
+---
+
+---
+
+# 🔷 10. FEATURE AGGREGATION
+
+---
+
+## 🔹 1. Intra-volume aggregation
+
+```text id="wk11v3_25"
+Combine features within one view
+```
+
+---
+
+---
+
+## 🔹 2. Inter-volume aggregation
+
+```text id="wk11v3_26"
+Combine features across multiple views
+```
+
+---
+
+---
+
+## 🔹 Method
+
+* Max pooling
+* CNN layers
+
+---
+
+---
+
+# 🔷 11. TRAINING
+
+---
+
+## 🔹 Supervised
+
+```text id="wk11v3_27"
+Compare predicted disparity with ground truth
+```
+
+---
+
+---
+
+## 🔹 Dataset
+
+```text id="wk11v3_28"
+Synthetic datasets (MVS Synth)
+```
+
+---
+
+---
+
+## 🔹 Result
+
+```text id="wk11v3_29"
+Better than classical SFM (less noise)
+```
+
+---
+
+---
+
+# 🔷 12. DEEP LEARNING FOR SFM (MONOCULAR) 🔥🔥
+
+---
+
+## 🔹 Problem
+
+```text id="wk11v3_30"
+Only video sequence available
+```
+
+---
+
+---
+
+## 🔹 Goal
+
+```text id="wk11v3_31"
+Estimate:
+1. Depth
+2. Camera motion (ego-motion)
+```
+
+---
+
+---
+
+# 🔷 13. NETWORK ARCHITECTURE
+
+---
+
+## 🔹 Two networks
+
+---
+
+### 1. Depth CNN
+
+```text id="wk11v3_32"
+Predicts depth map
+```
+
+---
+
+---
+
+### 2. Pose CNN
+
+```text id="wk11v3_33"
+Predicts camera motion (R, T)
+```
+
+---
+
+---
+
+# 🔷 14. INPUT
+
+---
+
+## 🔹 Frames
+
+```text id="wk11v3_34"
+3 frames:
+t-1, t, t+1
+```
+
+---
+
+---
+
+# 🔷 15. VIEW SYNTHESIS 🔥
+
+---
+
+## 🔹 Idea
+
+```text id="wk11v3_35"
+Use depth + pose to reconstruct other views
+```
+
+---
+
+---
+
+## 🔹 Process
+
+```text id="wk11v3_36"
+1. Take reference frame  
+2. Warp using depth + pose  
+3. Compare with actual frame
+```
+
+---
+
+---
+
+## 🔹 Loss
+
+```text id="wk11v3_37"
+Reconstruction error
+```
+
+---
+
+---
+
+# 🔷 16. KEY INSIGHT
+
+---
+
+```text id="wk11v3_38"
+No ground truth needed → unsupervised
+```
+
+---
+
+---
+
+# 🔷 17. OUTPUT FLEXIBILITY 🔥
+
+---
+
+## 🔹 After training
+
+---
+
+### Option 1
+
+```text id="wk11v3_39"
+Use full system → depth + pose
+```
+
+---
+
+---
+
+### Option 2
+
+```text id="wk11v3_40"
+Use only depth CNN → monocular depth
+```
+
+---
+
+---
+
+### Option 3
+
+```text id="wk11v3_41"
+Use only pose CNN → ego-motion
+```
+
+---
+
+---
+
+# 🔷 18. FINAL INSIGHT
+
+---
+
+```text id="wk11v3_42"
+Deep learning mimics classical SFM:
+- Depth estimation
+- Pose estimation
+- View synthesis
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Semi-supervised:
+
+```text id="wk11v3_43"
+Sparse depth + consistency loss
+```
+
+---
+
+---
+
+👉 Context:
+
+```text id="wk11v3_44"
+SPP + Dilated convolution
+```
+
+---
+
+---
+
+👉 Multi-view:
+
+```text id="wk11v3_45"
+Plane sweep + feature volume
+```
+
+---
+
+---
+
+👉 Monocular SFM:
+
+```text id="wk11v3_46"
+Depth CNN + Pose CNN
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="wk11v3_47"
+Reconstruction error = training signal
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Classical SFM → explicit equations
+* Deep SFM → learn same behavior
+
+---
+
+---
+
+👉 Think:
+
+```text id="wk11v3_48"
+Network learns:
+"Which depth + pose best explains all views"
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="wk11v3_49"
+Learning replaces explicit geometry, but still uses its principles
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+## ✅ WEEK 11 VIDEO 3 DONE
+
+---
+
+You now understand:
+
+* Semi-supervised learning
+* Wide context learning
+* Deep multi-view stereo
+* Monocular SFM
+* Depth + pose networks
+
+---
+
+---
+
+## NEXT
+
+Perfect — this is **Week 11 – Video 4** 🔥🔥
+👉 Topic: **Optical Flow (Introduction + Concepts + Intuition ⚠️ VERY IMPORTANT)**
+
+This is where you officially enter **Mid-Level Vision**.
+
+I’ve converted your notes into **clean MASTER NOTES (exam-ready, structured)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 11 – VIDEO 4 (MASTER NOTES)
+
+---
+
+# 🔷 1. SHIFT TO MID-LEVEL VISION 🔥
+
+---
+
+## 🔹 Course progression
+
+| Level      | Topics                 |
+| ---------- | ---------------------- |
+| Low-level  | Edges, features        |
+| Geometry   | SFM, stereo            |
+| Mid-level  | Optical Flow (current) |
+| High-level | Detection (YOLO, etc.) |
+
+---
+
+---
+
+## 🔹 Current focus
+
+```text id="wk11v4_1"
+Optical Flow
+```
+
+---
+
+---
+
+# 🔷 2. WHAT IS OPTICAL FLOW? 🔥
+
+---
+
+## 🔹 Definition
+
+```text id="wk11v4_2"
+Apparent motion of brightness patterns in an image
+```
+
+---
+
+---
+
+## 🔹 Key word ⚠️
+
+```text id="wk11v4_3"
+"Apparent"
+```
+
+---
+
+👉 Because:
+
+* It may NOT equal real motion
+* It depends on intensity changes
+
+---
+
+---
+
+# 🔷 3. WHY MOTION IS IMPORTANT
+
+---
+
+## 🔹 Insight
+
+```text id="wk11v4_4"
+Motion is one of the strongest cues in vision
+```
+
+---
+
+---
+
+## 🔹 Applications
+
+* Tracking
+* Action recognition
+* Depth estimation
+* Segmentation
+
+---
+
+---
+
+# 🔷 4. SPATIO-TEMPORAL DATA 🔥
+
+---
+
+## 🔹 Earlier
+
+```text id="wk11v4_5"
+I(x, y)
+```
+
+---
+
+## 🔹 Now
+
+```text id="wk11v4_6"
+I(x, y, t)
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text id="wk11v4_7"
+Images changing over time (video)
+```
+
+---
+
+---
+
+# 🔷 5. THREE IMPORTANT CONCEPTS ⚠️
+
+---
+
+## 🔹 1. Scene Flow
+
+```text id="wk11v4_8"
+Actual 3D motion of points
+```
+
+---
+
+---
+
+## 🔹 2. Motion Field
+
+```text id="wk11v4_9"
+Projection of 3D motion onto image plane
+```
+
+---
+
+---
+
+## 🔹 3. Optical Flow
+
+```text id="wk11v4_10"
+Motion of brightness patterns
+```
+
+---
+
+---
+
+## 🔹 Relationship
+
+```text id="wk11v4_11"
+Scene Flow → Motion Field → Optical Flow (observed)
+```
+
+---
+
+---
+
+# 🔷 6. KEY LIMITATION ⚠️
+
+---
+
+👉 We CANNOT observe motion field directly
+
+---
+
+```text id="wk11v4_12"
+We only observe image intensities
+```
+
+---
+
+👉 So:
+
+```text id="wk11v4_13"
+Optical flow is used to estimate motion field
+```
+
+---
+
+---
+
+# 🔷 7. IMPORTANT EXCEPTIONS 🔥
+
+---
+
+## 🔹 Case 1: Motion WITHOUT optical flow
+
+👉 Example:
+
+* Rotating uniform sphere
+
+---
+
+```text id="wk11v4_14"
+Motion exists, but intensity does NOT change
+```
+
+---
+
+---
+
+## 🔹 Case 2: Optical flow WITHOUT motion
+
+👉 Example:
+
+* Moving light source
+
+---
+
+```text id="wk11v4_15"
+Intensity changes, but object is static
+```
+
+---
+
+---
+
+## 🔹 Conclusion
+
+```text id="wk11v4_16"
+Optical flow ≠ Motion field (always)
+```
+
+---
+
+👉 But:
+
+```text id="wk11v4_17"
+Works in MOST real cases
+```
+
+---
+
+---
+
+# 🔷 8. WHAT DOES OPTICAL FLOW GIVE?
+
+---
+
+## 🔹 For each pixel
+
+```text id="wk11v4_18"
+Velocity vector (u, v)
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+* Length → speed
+* Direction → motion direction
+
+---
+
+---
+
+# 🔷 9. TYPES OF MOTION PATTERNS 🔥
+
+---
+
+## 🔹 1. Zoom
+
+```text id="wk11v4_19"
+Vectors move inward/outward
+```
+
+---
+
+---
+
+## 🔹 2. Translation
+
+```text id="wk11v4_20"
+All vectors same direction
+```
+
+---
+
+---
+
+## 🔹 3. Forward motion
+
+```text id="wk11v4_21"
+Vectors radiate outward
+```
+
+---
+
+---
+
+## 🔹 4. Rotation
+
+```text id="wk11v4_22"
+Circular vector pattern
+```
+
+---
+
+---
+
+## 🔹 5. Parallax
+
+```text id="wk11v4_23"
+Closer objects move faster than distant ones
+```
+
+---
+
+---
+
+# 🔷 10. IMPORTANT INSIGHT: PARALLAX 🔥
+
+---
+
+## 🔹 Idea
+
+```text id="wk11v4_24"
+Depth affects motion magnitude
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+* Near objects → large motion
+* Far objects → small motion
+
+---
+
+---
+
+# 🔷 11. DYNAMIC VS STATIC SCENE
+
+---
+
+## 🔹 Dynamic scene
+
+```text id="wk11v4_25"
+Multiple objects move independently
+```
+
+---
+
+---
+
+## 🔹 Static scene
+
+* Only camera moves
+
+---
+
+---
+
+## 🔹 Important
+
+```text id="wk11v4_26"
+Image change ≠ dynamic scene
+```
+
+---
+
+---
+
+# 🔷 12. APPLICATIONS OF OPTICAL FLOW 🔥
+
+---
+
+## 🔹 1. Tracking
+
+* Follow objects
+
+---
+
+---
+
+## 🔹 2. Segmentation
+
+```text id="wk11v4_27"
+Group pixels with similar motion
+```
+
+---
+
+---
+
+## 🔹 3. Depth estimation
+
+```text id="wk11v4_28"
+Using parallax
+```
+
+---
+
+---
+
+## 🔹 4. Structure from Motion
+
+```text id="wk11v4_29"
+Already used implicitly earlier
+```
+
+---
+
+---
+
+## 🔹 5. Compression
+
+* Video encoding
+
+---
+
+---
+
+# 🔷 13. IMPORTANT CONNECTION 🔥
+
+---
+
+👉 Factorization method (Week 10)
+
+```text id="wk11v4_30"
+Was actually using optical flow implicitly
+```
+
+---
+
+---
+
+# 🔷 14. SEGMENTATION USING FLOW
+
+---
+
+## 🔹 Idea
+
+```text id="wk11v4_31"
+Same object → similar flow vectors
+```
+
+---
+
+---
+
+## 🔹 Result
+
+* Separate objects
+* Detect motion
+
+---
+
+---
+
+# 🔷 15. FINAL INTUITION
+
+---
+
+👉 Optical flow =
+
+```text id="wk11v4_32"
+How pixels move between frames
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="wk11v4_33"
+Motion = change in intensity patterns over time
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Optical flow:
+
+```text id="wk11v4_34"
+Apparent motion of brightness patterns
+```
+
+---
+
+---
+
+👉 Observed:
+
+```text id="wk11v4_35"
+Intensity only
+```
+
+---
+
+---
+
+👉 Output:
+
+```text id="wk11v4_36"
+Velocity vector per pixel
+```
+
+---
+
+---
+
+👉 Limitation:
+
+```text id="wk11v4_37"
+Not always equal to real motion
+```
+
+---
+
+---
+
+👉 Key cue:
+
+```text id="wk11v4_38"
+Parallax → depth information
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* We don’t see motion directly
+* We infer it from brightness
+
+---
+
+---
+
+👉 Think:
+
+```text id="wk11v4_39"
+Pixels shift → intensity changes → motion inferred
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="wk11v4_40"
+Optical flow bridges image changes and real-world motion
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+## ✅ WEEK 11 VIDEO 4 DONE
+
+---
+
+You now understand:
+
+* Optical flow basics
+* Scene flow vs motion field
+* Parallax
+* Motion patterns
+* Applications
+
+---
+
+---
+
+## NEXT
+
+👉 Say **“next”** → Week 11 Video 5 (Optical Flow Equations – Lucas-Kanade 🔥)
+
+Perfect — this is **Week 11 – Video 5** 🔥🔥
+👉 Topic: **Optical Flow Equation + Brightness Constancy + Aperture Problem (VERY IMPORTANT ⚠️)**
+
+This is the **core mathematical foundation** of optical flow — highly exam-relevant.
+
+I’ve converted your notes into **clean MASTER NOTES (structured, no loss, exam-ready)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 11 – VIDEO 5 (MASTER NOTES)
+
+---
+
+# 🔷 1. BRIGHTNESS CONSTANCY ASSUMPTION 🔥
+
+---
+
+## 🔹 Core Idea
+
+```text id="wk11v5_1"
+Pixel intensity remains constant across small motion
+```
+
+---
+
+## 🔹 Mathematical Form
+
+[
+I(x + \Delta x, y + \Delta y, t + \Delta t) = I(x, y, t)
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 A moving point:
+
+* Changes position
+* But NOT brightness
+
+---
+
+---
+
+## 🔹 Motion relation
+
+[
+\Delta x = u \Delta t, \quad \Delta y = v \Delta t
+]
+
+---
+
+👉 Where:
+
+```text id="wk11v5_2"
+(u, v) = optical flow (velocity)
+```
+
+---
+
+---
+
+# 🔷 2. TAYLOR SERIES EXPANSION 🔥
+
+---
+
+## 🔹 Expand LHS
+
+[
+I(x,y,t) + I_x \Delta x + I_y \Delta y + I_t \Delta t
+]
+
+---
+
+---
+
+## 🔹 Cancel terms
+
+👉 Subtract ( I(x,y,t) )
+
+---
+
+---
+
+## 🔹 Divide by ( \Delta t )
+
+[
+\frac{\Delta x}{\Delta t} I_x + \frac{\Delta y}{\Delta t} I_y + I_t = 0
+]
+
+---
+
+---
+
+## 🔹 Final Equation
+
+[
+u I_x + v I_y + I_t = 0
+]
+
+---
+
+---
+
+# 🔷 3. OPTICAL FLOW EQUATION 🔥🔥
+
+---
+
+## 🔹 Final form
+
+```text id="wk11v5_3"
+u I_x + v I_y + I_t = 0
+```
+
+---
+
+---
+
+## 🔹 Vector form
+
+[
+[I_x ; I_y]
+\begin{bmatrix}
+u \
+v
+\end{bmatrix}
+= -I_t
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+* ( I_x, I_y ) → spatial gradients
+* ( I_t ) → temporal gradient
+* ( (u,v) ) → optical flow
+
+---
+
+---
+
+# 🔷 4. WHAT CAN WE COMPUTE?
+
+---
+
+## 🔹 Known
+
+```text id="wk11v5_4"
+I_x, I_y → from image  
+I_t → from frame difference
+```
+
+---
+
+---
+
+## 🔹 Unknown
+
+```text id="wk11v5_5"
+u, v (optical flow)
+```
+
+---
+
+---
+
+# 🔷 5. BIG PROBLEM ⚠️
+
+---
+
+## 🔹 Issue
+
+```text id="wk11v5_6"
+1 equation, 2 unknowns
+```
+
+---
+
+👉 Result:
+
+```text id="wk11v5_7"
+Infinite solutions
+```
+
+---
+
+---
+
+## 🔹 Interpretation
+
+👉 Optical flow lies on a **line in (u,v) space**
+
+---
+
+---
+
+# 🔷 6. GEOMETRIC INTERPRETATION 🔥
+
+---
+
+## 🔹 Equation
+
+[
+I_x u + I_y v = -I_t
+]
+
+---
+
+👉 Represents:
+
+```text id="wk11v5_8"
+A line in velocity space
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+👉 True motion:
+
+```text id="wk11v5_9"
+Somewhere on this line (unknown exact point)
+```
+
+---
+
+---
+
+# 🔷 7. NORMAL FLOW 🔥🔥
+
+---
+
+## 🔹 Idea
+
+👉 Normalize gradient:
+
+[
+\frac{[I_x ; I_y]}{\sqrt{I_x^2 + I_y^2}}
+]
+
+---
+
+---
+
+## 🔹 Interpretation
+
+```text id="wk11v5_10"
+Unit vector along brightness gradient
+```
+
+---
+
+---
+
+## 🔹 Dot product
+
+👉 Gives:
+
+```text id="wk11v5_11"
+Component of flow along gradient direction
+```
+
+---
+
+---
+
+## 🔹 Result
+
+```text id="wk11v5_12"
+Normal flow can be determined exactly
+```
+
+---
+
+---
+
+# 🔷 8. PARALLEL FLOW ⚠️
+
+---
+
+## 🔹 Definition
+
+```text id="wk11v5_13"
+Flow along edge direction
+```
+
+---
+
+---
+
+## 🔹 Problem
+
+```text id="wk11v5_14"
+Cannot be determined
+```
+
+---
+
+---
+
+# 🔷 9. APERTURE PROBLEM 🔥🔥🔥
+
+---
+
+## 🔹 Definition
+
+```text id="wk11v5_15"
+Ambiguity in motion when viewed locally
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+👉 Small window (aperture):
+
+```text id="wk11v5_16"
+Only sees local motion
+```
+
+---
+
+---
+
+## 🔹 Result
+
+```text id="wk11v5_17"
+Cannot determine full motion vector
+```
+
+---
+
+---
+
+## 🔹 Key Insight
+
+```text id="wk11v5_18"
+Only normal component is visible
+```
+
+---
+
+---
+
+# 🔷 10. INTUITION
+
+---
+
+👉 Motion along edge:
+
+```text id="wk11v5_19"
+Looks identical → ambiguous
+```
+
+---
+
+👉 Motion perpendicular to edge:
+
+```text id="wk11v5_20"
+Detectable
+```
+
+---
+
+---
+
+# 🔷 11. HUMAN VISION CONNECTION
+
+---
+
+## 🔹 Important
+
+```text id="wk11v5_21"
+Aperture problem exists in human vision too
+```
+
+---
+
+---
+
+## 🔹 Example
+
+* Misinterpreted motion
+* Illusions
+
+---
+
+---
+
+# 🔷 12. KEY CONCLUSION 🔥
+
+---
+
+## 🔹 From equation
+
+```text id="wk11v5_22"
+Only 1 constraint → insufficient
+```
+
+---
+
+---
+
+## 🔹 Therefore
+
+```text id="wk11v5_23"
+Need additional constraints (next lecture)
+```
+
+---
+
+---
+
+# 🔷 13. SUMMARY OF FLOW COMPONENTS
+
+---
+
+| Component     | Can we compute? |
+| ------------- | --------------- |
+| Normal flow   | ✅ Yes           |
+| Parallel flow | ❌ No            |
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Optical flow equation:
+
+```text id="wk11v5_24"
+u I_x + v I_y + I_t = 0
+```
+
+---
+
+---
+
+👉 Assumption:
+
+```text id="wk11v5_25"
+Brightness constancy
+```
+
+---
+
+---
+
+👉 Problem:
+
+```text id="wk11v5_26"
+1 equation, 2 unknowns
+```
+
+---
+
+---
+
+👉 Solution (partial):
+
+```text id="wk11v5_27"
+Normal flow can be computed
+```
+
+---
+
+---
+
+👉 Limitation:
+
+```text id="wk11v5_28"
+Aperture problem
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* We observe brightness
+* Infer motion from changes
+
+---
+
+---
+
+👉 But:
+
+```text id="wk11v5_29"
+We only see motion perpendicular to edges
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="wk11v5_30"
+Optical flow alone is under-constrained → needs more info
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+## ✅ WEEK 11 VIDEO 5 DONE
+
+---
+
+You now understand:
+
+* Brightness constancy
+* Optical flow equation
+* Normal vs parallel flow
+* Aperture problem
+
+---
+
+---
+
+## NEXT
+
+👉 Say **“next”** → Week 11 Video 6 (Lucas–Kanade Method 🔥🔥)
+
+Perfect — this is **Week 11 – Video 6** 🔥🔥
+👉 Topic: **Lucas–Kanade Method (Solving Aperture Problem) + Matrix Form + Eigenvalue Insight ⚠️ VERY IMPORTANT**
+
+This is one of the **most important derivations in optical flow** (very likely exam question).
+
+I’ve converted your notes into **clean MASTER NOTES (structured + exam-ready)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 11 – VIDEO 6 (MASTER NOTES)
+
+---
+
+# 🔷 1. RECAP: THE PROBLEM 🔥
+
+---
+
+From previous lecture:
+
+[
+u I_x + v I_y + I_t = 0
+]
+
+---
+
+## 🔹 Issue
+
+```text id="wk11v6_1"
+1 equation, 2 unknowns → underdetermined
+```
+
+---
+
+👉 This leads to:
+
+```text id="wk11v6_2"
+Aperture problem
+```
+
+---
+
+---
+
+# 🔷 2. IDEA OF LUCAS–KANADE 🔥🔥
+
+---
+
+## 🔹 Solution
+
+```text id="wk11v6_3"
+Use multiple pixels instead of one
+```
+
+---
+
+---
+
+## 🔹 Assumption (VERY IMPORTANT)
+
+```text id="wk11v6_4"
+Optical flow is constant within a small window
+```
+
+---
+
+👉 This is:
+
+```text id="wk11v6_5"
+Spatial coherence / local smoothness
+```
+
+---
+
+---
+
+# 🔷 3. WINDOW-BASED APPROACH
+
+---
+
+## 🔹 Take small window
+
+* Size: ( m \times m )
+* Around a pixel
+
+---
+
+---
+
+## 🔹 For each pixel in window
+
+[
+u I_x + v I_y + I_t = 0
+]
+
+---
+
+---
+
+## 🔹 Total equations
+
+```text id="wk11v6_6"
+m² equations, 2 unknowns
+```
+
+---
+
+👉 Now solvable ✅
+
+---
+
+---
+
+# 🔷 4. MATRIX FORMULATION 🔥
+
+---
+
+## 🔹 Write as
+
+[
+A \begin{bmatrix} u \ v \end{bmatrix} = b
+]
+
+---
+
+---
+
+## 🔹 Where
+
+[
+A =
+\begin{bmatrix}
+I_{x1} & I_{y1} \
+I_{x2} & I_{y2} \
+\vdots & \vdots \
+I_{xm^2} & I_{ym^2}
+\end{bmatrix}
+]
+
+---
+
+---
+
+[
+b =
+\begin{bmatrix}
+
+* I_{t1} \
+* I_{t2} \
+  \vdots \
+* I_{tm^2}
+  \end{bmatrix}
+  ]
+
+---
+
+---
+
+# 🔷 5. SOLUTION USING LEAST SQUARES 🔥
+
+---
+
+## 🔹 Solve
+
+[
+A^T A , u = A^T b
+]
+
+---
+
+---
+
+## 🔹 Final solution
+
+[
+\begin{bmatrix} u \ v \end{bmatrix}
+= (A^T A)^{-1} A^T b
+]
+
+---
+
+---
+
+# 🔷 6. IMPORTANT MATRIX: ( A^T A ) 🔥🔥
+
+---
+
+## 🔹 Form
+
+[
+A^T A =
+\begin{bmatrix}
+\sum I_x^2 & \sum I_x I_y \
+\sum I_x I_y & \sum I_y^2
+\end{bmatrix}
+]
+
+---
+
+---
+
+## 🔹 Interpretation
+
+```text id="wk11v6_7"
+Gradient covariance matrix
+```
+
+---
+
+---
+
+## 🔹 IMPORTANT CONNECTION
+
+```text id="wk11v6_8"
+Same as Harris Corner matrix
+```
+
+---
+
+---
+
+# 🔷 7. EIGENVALUE ANALYSIS 🔥🔥
+
+---
+
+Let eigenvalues be:
+
+[
+\lambda_1, \lambda_2
+]
+
+---
+
+---
+
+## 🔹 Case 1: Both small ⚠️
+
+```text id="wk11v6_9"
+Flat region (low texture)
+```
+
+👉 Problem:
+
+```text id="wk11v6_10"
+Flow unreliable (noise dominates)
+```
+
+---
+
+---
+
+## 🔹 Case 2: One large, one small ⚠️
+
+```text id="wk11v6_11"
+Edge region
+```
+
+👉 Problem:
+
+```text id="wk11v6_12"
+Still ambiguous (aperture problem)
+```
+
+---
+
+---
+
+## 🔹 Case 3: Both large ✅
+
+```text id="wk11v6_13"
+Corner / textured region
+```
+
+👉 Result:
+
+```text id="wk11v6_14"
+Reliable optical flow
+```
+
+---
+
+---
+
+# 🔷 8. KEY INSIGHT 🔥
+
+---
+
+```text id="wk11v6_15"
+Good flow requires strong gradients in BOTH directions
+```
+
+---
+
+---
+
+# 🔷 9. CONDITION FOR GOOD FLOW
+
+---
+
+## 🔹 Ideal case
+
+```text id="wk11v6_16"
+λ₁, λ₂ both large and similar
+```
+
+---
+
+---
+
+## 🔹 Bad cases
+
+| Region | Problem      |
+| ------ | ------------ |
+| Flat   | No info      |
+| Edge   | 1D info only |
+
+---
+
+---
+
+# 🔷 10. INTUITION
+
+---
+
+## 🔹 Flat region
+
+```text id="wk11v6_17"
+No texture → no motion info
+```
+
+---
+
+---
+
+## 🔹 Edge
+
+```text id="wk11v6_18"
+Motion along edge unknown
+```
+
+---
+
+---
+
+## 🔹 Corner
+
+```text id="wk11v6_19"
+Motion fully observable
+```
+
+---
+
+---
+
+# 🔷 11. REAL-WORLD INSIGHT
+
+---
+
+👉 Human vision behaves similarly
+
+---
+
+```text id="wk11v6_20"
+We detect motion better in textured regions
+```
+
+---
+
+---
+
+# 🔷 12. FINAL UNDERSTANDING
+
+---
+
+👉 Lucas–Kanade:
+
+```text id="wk11v6_21"
+Uses multiple equations → solves ambiguity
+```
+
+---
+
+---
+
+👉 BUT:
+
+```text id="wk11v6_22"
+Still depends on texture quality
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Equation:
+
+```text id="wk11v6_23"
+A u = b → u = (AᵀA)⁻¹ Aᵀb
+```
+
+---
+
+---
+
+👉 Key assumption:
+
+```text id="wk11v6_24"
+Constant flow in local window
+```
+
+---
+
+---
+
+👉 Matrix:
+
+```text id="wk11v6_25"
+AᵀA = gradient matrix
+```
+
+---
+
+---
+
+👉 Good regions:
+
+```text id="wk11v6_26"
+Corners / high texture
+```
+
+---
+
+---
+
+👉 Bad regions:
+
+```text id="wk11v6_27"
+Edges, flat areas
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* One pixel → ambiguous
+* Many pixels → solvable
+
+---
+
+---
+
+👉 But:
+
+```text id="wk11v6_28"
+Only works if region has enough variation
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="wk11v6_29"
+Lucas–Kanade converts underdetermined problem into overdetermined system
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+## ✅ WEEK 11 VIDEO 6 DONE
+
+---
+
+You now understand:
+
+* Lucas–Kanade derivation
+* Matrix formulation
+* Eigenvalue conditions
+* Texture importance
+
+---
+
+---
+
+## NEXT
+
+👉 Say **“next”** → Week 11 Video 7 (Advanced Optical Flow / Horn–Schunck 🔥)
+Perfect — this is **Week 11 – Video 7** 🔥🔥
+👉 Topic: **Large Motion Problem + Pyramidal Lucas–Kanade (Multi-Resolution Optical Flow) ⚠️ VERY IMPORTANT**
+
+This lecture completes optical flow practically — **how to handle real-world motion**.
+
+I’ve converted your notes into **MASTER NOTES (clean + exam-ready)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 11 – VIDEO 7 (MASTER NOTES)
+
+---
+
+# 🔷 1. RECAP (WHERE WE ARE)
+
+---
+
+We learned:
+
+* Optical flow equation
+* Lucas–Kanade method
+
+---
+
+## 🔹 Key assumption
+
+```text id="wk11v7_1"
+Motion must be small
+```
+
+---
+
+👉 Because:
+
+* Taylor expansion assumes small displacement
+
+---
+
+---
+
+# 🔷 2. PROBLEM: LARGE MOTION ⚠️
+
+---
+
+## 🔹 What happens?
+
+```text id="wk11v7_2"
+Large displacement violates assumption
+```
+
+---
+
+---
+
+## 🔹 Result
+
+* Incorrect optical flow
+* Poor estimation
+
+---
+
+---
+
+## 🔹 Example
+
+```text id="wk11v7_3"
+Object moves many pixels between frames
+```
+
+---
+
+👉 Lucas–Kanade fails ❌
+
+---
+
+---
+
+# 🔷 3. SOLUTION: PYRAMIDAL APPROACH 🔥🔥
+
+---
+
+## 🔹 Idea
+
+```text id="wk11v7_4"
+Convert large motion → small motion
+```
+
+---
+
+---
+
+## 🔹 Method
+
+```text id="wk11v7_5"
+Use multi-resolution (image pyramid)
+```
+
+---
+
+---
+
+# 🔷 4. IMAGE PYRAMID
+
+---
+
+## 🔹 Concept
+
+* Create smaller versions of image
+* Downsample repeatedly
+
+---
+
+---
+
+## 🔹 Structure
+
+```text id="wk11v7_6"
+Original → Half → Quarter → ...
+```
+
+---
+
+---
+
+## 🔹 Key insight
+
+```text id="wk11v7_7"
+Motion reduces at lower resolution
+```
+
+---
+
+---
+
+## 🔹 Example
+
+* 5 pixel motion →
+* 2.5 → 1.25 → small motion
+
+---
+
+---
+
+# 🔷 5. CORE ALGORITHM 🔥
+
+---
+
+## 🔹 Step-by-step
+
+```text id="wk11v7_8"
+1. Build image pyramid  
+2. Start at lowest resolution  
+3. Compute optical flow (small motion valid)  
+4. Upsample flow  
+5. Warp image  
+6. Refine flow at next level  
+7. Repeat until highest resolution
+```
+
+---
+
+---
+
+# 🔷 6. IMPORTANT STEPS EXPLAINED
+
+---
+
+## 🔹 Upsampling
+
+```text id="wk11v7_9"
+Scale flow by factor (e.g., ×2)
+```
+
+---
+
+---
+
+## 🔹 Warping
+
+```text id="wk11v7_10"
+Align image using estimated flow
+```
+
+---
+
+👉 Purpose:
+
+```text id="wk11v7_11"
+Reduce remaining motion
+```
+
+---
+
+---
+
+## 🔹 Iteration
+
+```text id="wk11v7_12"
+Refine flow progressively
+```
+
+---
+
+---
+
+# 🔷 7. KEY INTUITION 🔥
+
+---
+
+👉 At low resolution:
+
+```text id="wk11v7_13"
+Motion appears small → easy to compute
+```
+
+---
+
+---
+
+👉 Then:
+
+```text id="wk11v7_14"
+Refine details at higher resolution
+```
+
+---
+
+---
+
+# 🔷 8. WHY WARPING IS IMPORTANT
+
+---
+
+## 🔹 Without warping
+
+```text id="wk11v7_15"
+Residual motion remains large
+```
+
+---
+
+---
+
+## 🔹 With warping
+
+```text id="wk11v7_16"
+Residual motion becomes small
+```
+
+---
+
+---
+
+# 🔷 9. COARSE-TO-FINE STRATEGY 🔥
+
+---
+
+## 🔹 Idea
+
+```text id="wk11v7_17"
+Solve roughly first → refine gradually
+```
+
+---
+
+---
+
+## 🔹 Benefits
+
+* Handles large motion
+* More accurate
+
+---
+
+---
+
+# 🔷 10. COMPARISON
+
+---
+
+## 🔹 Without pyramid
+
+```text id="wk11v7_18"
+Fails for large motion
+```
+
+---
+
+---
+
+## 🔹 With pyramid
+
+```text id="wk11v7_19"
+Accurate optical flow
+```
+
+---
+
+---
+
+# 🔷 11. IMPORTANT INSIGHT
+
+---
+
+```text id="wk11v7_20"
+Low-resolution estimates guide high-resolution computation
+```
+
+---
+
+---
+
+# 🔷 12. REAL-WORLD EXAMPLE
+
+---
+
+## 🔹 Scenario
+
+* Tree close to camera
+* Large motion
+
+---
+
+---
+
+## 🔹 Observation
+
+* Without pyramid → incorrect flow
+* With pyramid → correct flow
+
+---
+
+---
+
+# 🔷 13. LIMITATION STILL EXISTS ⚠️
+
+---
+
+## 🔹 Assumption still holds
+
+```text id="wk11v7_21"
+Local smoothness + small motion (per level)
+```
+
+---
+
+---
+
+## 🔹 But improved via
+
+```text id="wk11v7_22"
+Multi-scale processing
+```
+
+---
+
+---
+
+# 🔷 14. IMPORTANT CONCEPT 🔥
+
+---
+
+## 🔹 Optical flow without motion
+
+👉 Illusion case
+
+---
+
+```text id="wk11v7_23"
+Intensity changes → perceived motion
+```
+
+---
+
+---
+
+## 🔹 Insight
+
+```text id="wk11v7_24"
+Optical flow depends on perception, not actual motion
+```
+
+---
+
+---
+
+# 🔷 15. FINAL TRANSITION
+
+---
+
+👉 Optical flow → segmentation
+
+---
+
+```text id="wk11v7_25"
+Flow can be used to group moving objects
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Problem:
+
+```text id="wk11v7_26"
+Large motion breaks Lucas–Kanade
+```
+
+---
+
+---
+
+👉 Solution:
+
+```text id="wk11v7_27"
+Pyramidal optical flow
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="wk11v7_28"
+Coarse-to-fine refinement
+```
+
+---
+
+---
+
+👉 Steps:
+
+```text id="wk11v7_29"
+Downsample → compute → upsample → warp → refine
+```
+
+---
+
+---
+
+👉 Insight:
+
+```text id="wk11v7_30"
+Small motion assumption restored at low resolution
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Big motion → hard
+* Small motion → easy
+
+---
+
+---
+
+👉 Trick:
+
+```text id="wk11v7_31"
+Make big motion look small
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="wk11v7_32"
+Pyramid transforms difficult problem into solvable one
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+## ✅ WEEK 11 VIDEO 7 DONE
+
+---
+
+You now understand:
+
+* Large motion issue
+* Pyramidal Lucas–Kanade
+* Coarse-to-fine estimation
+* Warping concept
+
+---
+
+---
+
+## NEXT
+Perfect — this is **Week 11 – Video 8** 🔥🔥
+👉 Topic: **Image Segmentation + Clustering + K-Means (VERY IMPORTANT ⚠️ NEW MODULE)**
+
+This starts a **new core topic in mid-level vision**.
+
+I’ve converted your notes into **MASTER NOTES (clean + structured + exam-ready)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 11 – VIDEO 8 (MASTER NOTES)
+
+---
+
+# 🔷 1. WHAT IS IMAGE SEGMENTATION? 🔥
+
+---
+
+## 🔹 Definition
+
+```text id="wk11v8_1"
+Divide image into meaningful regions (groups)
+```
+
+---
+
+## 🔹 Key idea
+
+```text id="wk11v8_2"
+Group pixels that share common properties
+```
+
+---
+
+---
+
+## 🔹 Equivalent view
+
+```text id="wk11v8_3"
+Segmentation = Clustering problem
+```
+
+---
+
+---
+
+# 🔷 2. WHAT DEFINES A “GROUP”?
+
+---
+
+## 🔹 Based on features
+
+* Intensity
+* Color
+* Texture
+* Any feature space
+
+---
+
+---
+
+## 🔹 Important
+
+```text id="wk11v8_4"
+No fixed rule → depends on application
+```
+
+---
+
+---
+
+## 🔹 Example (Tiger)
+
+👉 Cannot segment using:
+
+* Only color ❌
+
+---
+
+👉 Need:
+
+```text id="wk11v8_5"
+Texture-based segmentation
+```
+
+---
+
+---
+
+# 🔷 3. GOAL OF SEGMENTATION
+
+---
+
+## 🔹 Final output
+
+```text id="wk11v8_6"
+Assign label to each pixel
+```
+
+---
+
+---
+
+## 🔹 Example labels
+
+* Tiger
+* Grass
+* Water
+* Ground
+
+---
+
+---
+
+## 🔹 Simplest case
+
+```text id="wk11v8_7"
+Foreground vs Background
+```
+
+---
+
+---
+
+# 🔷 4. REAL-WORLD APPLICATIONS 🔥
+
+---
+
+## 🔹 1. Background removal
+
+* Google Meet blur
+* Virtual backgrounds
+
+---
+
+---
+
+## 🔹 2. Alpha Matting
+
+```text id="wk11v8_8"
+Blend foreground with new background
+```
+
+---
+
+---
+
+## 🔹 Challenge
+
+```text id="wk11v8_9"
+Hair, transparency → difficult
+```
+
+---
+
+---
+
+## 🔹 3. Better classification
+
+```text id="wk11v8_10"
+Remove background → reduce confusion
+```
+
+---
+
+---
+
+# 🔷 5. HUMAN PERCEPTION (GESTALT THEORY) 🔥
+
+---
+
+## 🔹 Idea
+
+```text id="wk11v8_11"
+Humans group based on:
+- Similarity
+- Proximity
+- Continuity
+```
+
+---
+
+---
+
+## 🔹 Insight
+
+```text id="wk11v8_12"
+Brain fills missing information
+```
+
+---
+
+---
+
+## 🔹 Limitation
+
+```text id="wk11v8_13"
+Hard to convert into algorithms
+```
+
+---
+
+---
+
+# 🔷 6. CLUSTERING APPROACH 🔥
+
+---
+
+## 🔹 Idea
+
+```text id="wk11v8_14"
+Group similar pixels automatically
+```
+
+---
+
+---
+
+## 🔹 Type
+
+```text id="wk11v8_15"
+Unsupervised learning
+```
+
+---
+
+---
+
+# 🔷 7. K-MEANS CLUSTERING 🔥🔥
+
+---
+
+## 🔹 Given
+
+```text id="wk11v8_16"
+Data points: x₁, x₂, ..., xₙ
+```
+
+---
+
+## 🔹 Goal
+
+```text id="wk11v8_17"
+Divide into K clusters
+```
+
+---
+
+---
+
+## 🔹 Each cluster has
+
+```text id="wk11v8_18"
+Centroid (mean): μ₁, μ₂, ..., μₖ
+```
+
+---
+
+---
+
+# 🔷 8. CORE IDEA OF K-MEANS
+
+---
+
+## 🔹 Assignment rule
+
+[
+k^* = \arg\min_k | x_i - \mu_k |^2
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text id="wk11v8_19"
+Assign each point to nearest centroid
+```
+
+---
+
+---
+
+# 🔷 9. ALGORITHM (STEP-BY-STEP) 🔥
+
+---
+
+```text id="wk11v8_20"
+1. Initialize K centroids randomly  
+2. Assign each point to nearest centroid  
+3. Compute error (SSE)  
+4. Recompute centroids  
+5. Reassign points  
+6. Repeat until convergence
+```
+
+---
+
+---
+
+## 🔹 Convergence condition
+
+```text id="wk11v8_21"
+No change in assignments
+```
+
+---
+
+---
+
+# 🔷 10. KEY CONCEPT: SSE (ERROR)
+
+---
+
+## 🔹 Definition
+
+```text id="wk11v8_22"
+Sum of squared distances from centroids
+```
+
+---
+
+---
+
+## 🔹 Goal
+
+```text id="wk11v8_23"
+Minimize SSE
+```
+
+---
+
+---
+
+# 🔷 11. IMPORTANT PROPERTY ⚠️
+
+---
+
+## 🔹 Hard Assignment
+
+```text id="wk11v8_24"
+Each point belongs to ONLY one cluster
+```
+
+---
+
+---
+
+## 🔹 Limitation
+
+```text id="wk11v8_25"
+No probabilistic assignment
+```
+
+---
+
+---
+
+# 🔷 12. KEY PROBLEM: INITIALIZATION ⚠️
+
+---
+
+## 🔹 Issue
+
+```text id="wk11v8_26"
+Different initial centroids → different results
+```
+
+---
+
+---
+
+## 🔹 Solution
+
+```text id="wk11v8_27"
+Run multiple times → choose lowest SSE
+```
+
+---
+
+---
+
+# 🔷 13. LIMITATIONS OF K-MEANS 🔥
+
+---
+
+## 🔹 1. Need K
+
+```text id="wk11v8_28"
+Must know number of clusters beforehand
+```
+
+---
+
+---
+
+## 🔹 2. Shape assumption
+
+```text id="wk11v8_29"
+Works best for spherical clusters
+```
+
+---
+
+---
+
+## 🔹 3. Sensitive to initialization
+
+---
+
+## 🔹 4. Hard boundaries
+
+---
+
+## 🔹 5. Struggles with complex shapes
+
+---
+
+---
+
+# 🔷 14. FAILURE CASE 🔥
+
+---
+
+## 🔹 Example
+
+👉 Non-spherical clusters
+
+---
+
+```text id="wk11v8_30"
+K-means splits incorrectly
+```
+
+---
+
+---
+
+## 🔹 Why?
+
+```text id="wk11v8_31"
+Uses Euclidean distance only
+```
+
+---
+
+---
+
+# 🔷 15. STRENGTHS
+
+---
+
+## 🔹 Advantages
+
+```text id="wk11v8_32"
+Simple  
+Fast  
+Easy to implement
+```
+
+---
+
+---
+
+# 🔷 16. FINAL UNDERSTANDING
+
+---
+
+👉 Segmentation =
+
+```text id="wk11v8_33"
+Assign labels to pixels using features
+```
+
+---
+
+---
+
+👉 K-means =
+
+```text id="wk11v8_34"
+Basic clustering method for segmentation
+```
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 Segmentation:
+
+```text id="wk11v8_35"
+Grouping pixels into meaningful regions
+```
+
+---
+
+---
+
+👉 K-means:
+
+```text id="wk11v8_36"
+Assign to nearest centroid
+```
+
+---
+
+---
+
+👉 Objective:
+
+```text id="wk11v8_37"
+Minimize SSE
+```
+
+---
+
+---
+
+👉 Key issue:
+
+```text id="wk11v8_38"
+Need K + sensitive to initialization
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* Segmentation = grouping
+* K-means = simple grouping rule
+
+---
+
+---
+
+👉 Think:
+
+```text id="wk11v8_39"
+"Which pixels are similar → put together"
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="wk11v8_40"
+Segmentation = clustering in feature space
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+## ✅ WEEK 11 VIDEO 8 DONE
+
+---
+
+You now understand:
+
+* Segmentation basics
+* Clustering concept
+* K-means algorithm
+* Limitations + intuition
+
+---
+
+---
+
+## NEXT
+
+👉 Say **“next”** → Week 11 Video 9
+Perfect — this is **Week 11 – Video 9** 🔥🔥
+👉 Topic: **GMM (Gaussian Mixture Model) + EM Algorithm + Mean Shift ⚠️ VERY IMPORTANT**
+
+This is a **direct upgrade over K-means** and highly exam-relevant.
+
+I’ve converted your notes into **MASTER NOTES (clean + structured + exam-ready)**
+👉 Source: 
+
+---
+
+# 🧾 WEEK 11 – VIDEO 9 (MASTER NOTES)
+
+---
+
+# 🔷 1. LIMITATION OF K-MEANS (RECAP)
+
+---
+
+## 🔹 Problems
+
+```text id="wk11v9_1"
+Hard assignment  
+Spherical clusters  
+No uncertainty modeling
+```
+
+---
+
+---
+
+# 🔷 2. GMM (GAUSSIAN MIXTURE MODEL) 🔥🔥
+
+---
+
+## 🔹 Key Idea
+
+```text id="wk11v9_2"
+Probabilistic version of K-means
+```
+
+---
+
+---
+
+## 🔹 Model
+
+👉 Data is generated from:
+
+```text id="wk11v9_3"
+Mixture of multiple Gaussian distributions
+```
+
+---
+
+---
+
+## 🔹 Each cluster has
+
+* Mean (μ)
+* Covariance (Σ)
+* Weight (π)
+
+---
+
+---
+
+# 🔷 3. PROBABILITY MODEL
+
+---
+
+[
+P(x) = \sum_{c=1}^{K} \pi_c , \mathcal{N}(x; \mu_c, \Sigma_c)
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text id="wk11v9_4"
+Each point comes from one Gaussian (unknown)
+```
+
+---
+
+---
+
+## 🔹 π₍c₎ (IMPORTANT)
+
+```text id="wk11v9_5"
+Probability of choosing cluster c
+```
+
+---
+
+---
+
+# 🔷 4. KEY ADVANTAGES OVER K-MEANS 🔥
+
+---
+
+## 🔹 1. Soft assignment
+
+```text id="wk11v9_6"
+Point belongs to multiple clusters with probabilities
+```
+
+---
+
+---
+
+## 🔹 2. Flexible shapes
+
+```text id="wk11v9_7"
+Elliptical clusters (not just spherical)
+```
+
+---
+
+---
+
+## 🔹 3. More expressive
+
+```text id="wk11v9_8"
+Captures uncertainty
+```
+
+---
+
+---
+
+# 🔷 5. LATENT VARIABLE 🔥
+
+---
+
+## 🔹 Problem
+
+```text id="wk11v9_9"
+We don’t know which Gaussian generated x
+```
+
+---
+
+---
+
+## 🔹 Solution
+
+```text id="wk11v9_10"
+Introduce hidden variable Z
+```
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text id="wk11v9_11"
+Z = cluster identity (unknown)
+```
+
+---
+
+---
+
+# 🔷 6. EM ALGORITHM 🔥🔥🔥
+
+---
+
+## 🔹 Purpose
+
+```text id="wk11v9_12"
+Estimate parameters with hidden variables
+```
+
+---
+
+---
+
+# 🔷 7. E-STEP (EXPECTATION) 🔥
+
+---
+
+## 🔹 Compute responsibility
+
+[
+R_{ic} =
+\frac{\pi_c , \mathcal{N}(x_i;\mu_c,\Sigma_c)}
+{\sum_{c'} \pi_{c'} , \mathcal{N}(x_i;\mu_{c'},\Sigma_{c'})}
+]
+
+---
+
+---
+
+## 🔹 Meaning
+
+```text id="wk11v9_13"
+How much cluster c explains point xᵢ
+```
+
+---
+
+---
+
+## 🔹 Property
+
+```text id="wk11v9_14"
+Sum over c = 1
+```
+
+---
+
+---
+
+# 🔷 8. M-STEP (MAXIMIZATION) 🔥
+
+---
+
+## 🔹 Compute effective count
+
+[
+M_c = \sum_i R_{ic}
+]
+
+---
+
+---
+
+## 🔹 Update parameters
+
+---
+
+### Weight
+
+[
+\pi_c = \frac{M_c}{N}
+]
+
+---
+
+---
+
+### Mean
+
+[
+\mu_c = \frac{1}{M_c} \sum_i R_{ic} x_i
+]
+
+---
+
+---
+
+### Covariance
+
+[
+\Sigma_c = \frac{1}{M_c} \sum_i R_{ic} (x_i - \mu_c)^2
+]
+
+---
+
+---
+
+# 🔷 9. ITERATION
+
+---
+
+```text id="wk11v9_15"
+Repeat:
+E-step → M-step → until convergence
+```
+
+---
+
+---
+
+## 🔹 Goal
+
+```text id="wk11v9_16"
+Maximize likelihood of data
+```
+
+---
+
+---
+
+# 🔷 10. CONNECTION TO K-MEANS 🔥
+
+---
+
+| K-Means         | GMM               |
+| --------------- | ----------------- |
+| Hard assignment | Soft assignment   |
+| Mean only       | Mean + covariance |
+| Spherical       | Elliptical        |
+| Distance-based  | Probability-based |
+
+---
+
+---
+
+## 🔹 Insight
+
+```text id="wk11v9_17"
+GMM = Soft version of K-means
+```
+
+---
+
+---
+
+# 🔷 11. IMPORTANT INTUITION
+
+---
+
+👉 If:
+
+```text id="wk11v9_18"
+Rᵢc ≈ 1 → strong membership  
+Rᵢc ≈ 0 → weak membership
+```
+
+---
+
+---
+
+# 🔷 12. LIMITATIONS ⚠️
+
+---
+
+## 🔹 Still requires K
+
+```text id="wk11v9_19"
+Number of clusters must be known
+```
+
+---
+
+---
+
+## 🔹 Local optima
+
+```text id="wk11v9_20"
+Depends on initialization
+```
+
+---
+
+---
+
+# 🔷 13. FEATURE SPACE (VERY IMPORTANT)
+
+---
+
+## 🔹 Choice matters
+
+```text id="wk11v9_21"
+Segmentation depends on features used
+```
+
+---
+
+---
+
+## 🔹 Examples
+
+* Grayscale
+* RGB
+* RGB + (x, y)
+* Texture
+
+---
+
+---
+
+## 🔹 Insight
+
+```text id="wk11v9_22"
+Better features → better segmentation
+```
+
+---
+
+---
+
+# 🔷 14. MEAN SHIFT (ADVANCED) 🔥🔥
+
+---
+
+## 🔹 Key Idea
+
+```text id="wk11v9_23"
+Find clusters without knowing K
+```
+
+---
+
+---
+
+## 🔹 Type
+
+```text id="wk11v9_24"
+Non-parametric clustering
+```
+
+---
+
+---
+
+## 🔹 Advantages
+
+```text id="wk11v9_25"
+No K required  
+No shape assumption  
+Handles complex clusters
+```
+
+---
+
+---
+
+## 🔹 Why needed?
+
+👉 K-means & GMM fail for:
+
+```text id="wk11v9_26"
+Arbitrary shapes
+```
+
+---
+
+---
+
+# 🔷 15. FINAL COMPARISON 🔥
+
+---
+
+| Method     | Type           | Limitation            |
+| ---------- | -------------- | --------------------- |
+| K-Means    | Hard           | Spherical, needs K    |
+| GMM        | Soft           | Needs K               |
+| Mean Shift | Non-parametric | Computationally heavy |
+
+---
+
+---
+
+# 🔥 CORE UNDERSTANDING (EXAM GOLD)
+
+---
+
+👉 GMM:
+
+```text id="wk11v9_27"
+Probabilistic clustering using Gaussians
+```
+
+---
+
+---
+
+👉 EM algorithm:
+
+```text id="wk11v9_28"
+E-step → compute responsibilities  
+M-step → update parameters
+```
+
+---
+
+---
+
+👉 Key idea:
+
+```text id="wk11v9_29"
+Soft assignment replaces hard assignment
+```
+
+---
+
+---
+
+👉 Mean shift:
+
+```text id="wk11v9_30"
+Clustering without knowing K
+```
+
+---
+
+---
+
+# 🧠 FINAL INTUITION
+
+---
+
+* K-means → simple grouping
+* GMM → probabilistic grouping
+* Mean shift → flexible grouping
+
+---
+
+---
+
+👉 Think:
+
+```text id="wk11v9_31"
+Data points are generated from hidden distributions → we try to recover them
+```
+
+---
+
+---
+
+👉 Biggest idea:
+
+```text id="wk11v9_32"
+Segmentation improves as we model uncertainty better
+```
+
+---
+
+---
+
+# 🚀 STATUS
+
+## ✅ WEEK 11 VIDEO 9 DONE
+
+---
+
+You now understand:
+
+* GMM (deep concept)
+* EM algorithm
+* Soft clustering
+* Mean shift intuition
+
+---
+
+---
+
