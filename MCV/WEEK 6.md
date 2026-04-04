@@ -348,7 +348,7 @@ Extrema in 3D space (x, y, σ)
 Normalization:
 
 
-$σ² ∇²L → makes detection scale invariant&
+$σ² ∇²L → makes detection scale invariant$
 
 
 # 🧠 FINAL INTUITION
